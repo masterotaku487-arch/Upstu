@@ -54,15 +54,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.graphics.drawscope.clipPath
-import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -845,49 +842,17 @@ private fun ToolsSheet(title: String, tools: List<Triple<String, String, String>
     }
 }
 
-/** The photographs in the frames at the top of Edit. */
-private val HERO_PHOTOS = intArrayOf(
-    R.drawable.home_custom,
-).toList()
-
 /**
- * The picture at the top of Edit, our own: a cyan-to-violet wash with a few tilted frames, as of
- * clips on a timeline, fading to the page's colour at the bottom. The frames hold public domain
- * photographs (CREDITS.md).
+ * A única imagem de destaque da Home, sem mosaico, molduras diagonais ou sobreposição azul.
  */
 @Composable
 private fun HeroArt(modifier: Modifier) {
-    val page = Home.Background
-    val photos = HERO_PHOTOS.map { androidx.compose.ui.graphics.ImageBitmap.imageResource(it) }
+    val image = androidx.compose.ui.graphics.ImageBitmap.imageResource(R.drawable.home_custom)
     Canvas(modifier) {
-        val w = size.width
-        val h = size.height
-        drawRect(Brush.linearGradient(listOf(Color(0xFF27B9D9), Color(0xFF5C9CF0), Color(0xFF8B7CF2)), Offset.Zero, Offset(w, h * 0.8f)))
-        drawCircle(Brush.radialGradient(listOf(Color(0x66FFFFFF), Color.Transparent), Offset(w * 0.85f, h * 0.12f), w * 0.5f), w * 0.5f, Offset(w * 0.85f, h * 0.12f))
-        drawCircle(Brush.radialGradient(listOf(Color(0x40FFE4F2), Color.Transparent), Offset(w * 0.1f, h * 0.45f), w * 0.45f), w * 0.45f, Offset(w * 0.1f, h * 0.45f))
-        // a strip of frames running up the picture
-        rotate(-14f, Offset(w * 0.6f, h * 0.3f)) {
-            val fw = w * 0.2f
-            val fh = fw * 0.62f
-            for (row in 0 until 2) {
-                for (i in -1 until 6) {
-                    val x = i * (fw + w * 0.025f) + row * fw * 0.5f
-                    val y = h * 0.16f + row * (fh + w * 0.03f)
-                    val photo = photos[(i + 1 + row * 5) % photos.size]
-                    val frame = androidx.compose.ui.geometry.RoundRect(x, y, x + fw, y + fh, CornerRadius(fw * 0.08f))
-                    clipPath(androidx.compose.ui.graphics.Path().apply { addRoundRect(frame) }) {
-                        drawImage(
-                            photo,
-                            dstOffset = androidx.compose.ui.unit.IntOffset(x.roundToInt(), y.roundToInt()),
-                            dstSize = androidx.compose.ui.unit.IntSize(fw.roundToInt(), fh.roundToInt()),
-                            alpha = 0.92f,
-                        )
-                    }
-                }
-            }
-        }
-        // the page coming up under the cards
-        drawRect(Brush.verticalGradient(listOf(page.copy(alpha = 0f), page), startY = h * 0.68f, endY = h))
+        drawImage(
+            image,
+            dstSize = androidx.compose.ui.unit.IntSize(size.width.roundToInt(), size.height.roundToInt()),
+        )
     }
 }
 
