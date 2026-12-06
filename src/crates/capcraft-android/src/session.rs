@@ -668,16 +668,19 @@ impl MobileSession {
         let start = seconds(at_us).max(0.0);
         let length = self.media_length(&media_id);
         let timeline = self.timeline();
-        let audio_lanes = lanes::rows(&timeline)
+        let audio_lanes = timeline
+            .tracks
             .iter()
-            .filter(|row| row.kind == RowKind::Audio)
+            .enumerate()
+            .filter(|(index, _)| lanes::role(&timeline, *index) == Some(RowKind::Audio))
             .count();
         if audio_lanes >= MAX_AUDIO_TRACKS
             && lanes::free_lane(&timeline, RowKind::Audio, start, length).is_none()
         {
             return Err(format!(
                 "Limite de {MAX_AUDIO_TRACKS} faixas de áudio atingido"
-            ));
+            )
+            .into());
         }
         self.place(RowKind::Audio, start, length, |track_id| Command::AddClip {
             media_id,
