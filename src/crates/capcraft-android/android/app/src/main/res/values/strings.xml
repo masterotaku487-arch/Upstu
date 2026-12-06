@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">UP DUB+ Studio</string>
+    <string name="share_label">Editar no UP DUB+ Studio</string>
+    <string name="widget_description">Comece um vídeo, uma foto ou uma gravação</string>
+    <string name="widget_new">Novo vídeo</string>
+    <string name="widget_photo">Editar foto</string>
+    <string name="widget_shoot">Filmar</string>
+    <string name="widget_record">Gravar tela</string>
+</resources>
