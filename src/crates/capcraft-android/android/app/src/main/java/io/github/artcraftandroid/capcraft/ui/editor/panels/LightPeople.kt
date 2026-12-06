@@ -58,7 +58,7 @@ fun LightPeoplePanel(vm: EditorViewModel) {
     val listener = remember {
         object : SpeechListener {
             override fun onProgress(fraction: Float, stage: String) {
-                scope.launch(Dispatchers.Main) { job = (if (stage == "download") "Downloading the model" else "Finding the people") + " ${(fraction * 100).roundToInt()}%" }
+                scope.launch(Dispatchers.Main) { job = (if (stage == "download") "Baixando o modelo" else "Encontrando pessoas") + " ${(fraction * 100).roundToInt()}%" }
             }
 
             override fun onDone(result: TimelineView?) {
@@ -129,10 +129,10 @@ fun LightPeoplePanel(vm: EditorViewModel) {
         vm.patch(copy, JSONObject().put("videoEffects", next), "light-people")
     }
 
-    PanelFrame("Light people", vm, height = 240.dp, left = {
+    PanelFrame("Iluminar pessoas", vm, height = 240.dp, left = {
         if (on && job == null) {
             Text(
-                "Take off",
+                "Remover",
                 style = Type.Small.copy(color = Palette.DockText),
                 modifier = Modifier.clickable {
                     said = null
@@ -154,11 +154,11 @@ fun LightPeoplePanel(vm: EditorViewModel) {
                 label = { "${it.roundToInt()}" },
                 onChange = { strength = it; scale(it) },
                 onDone = { vm.endGesture() },
-                title = "Strength",
+                title = "Intensidade",
             )
         }
         Spacer(Modifier.weight(1f))
-        Box(Modifier.padding(horizontal = 16.dp, vertical = 10.dp)) { WideButton(if (on) "Look again here" else "Light people", job == null) { look() } }
+        Box(Modifier.padding(horizontal = 16.dp, vertical = 10.dp)) { WideButton(if (on) "Look again here" else "Iluminar pessoas", job == null) { look() } }
         Spacer(Modifier.height(2.dp))
     }
 }

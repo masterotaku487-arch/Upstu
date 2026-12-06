@@ -48,8 +48,8 @@ import org.json.JSONObject
 /** Where the timeline keeps each blurred copy's original and settings (the bridge's `BLURRED`). */
 private const val BLURRED = "capcraftBlurred"
 
-private val DIRECTIONS = listOf("Both", "Forward", "Backward")
-private val TIMES = listOf("Once", "Twice")
+private val DIRECTIONS = listOf("Both", "Para frente", "Para trás")
+private val TIMES = listOf("Uma vez", "Duas vezes")
 
 /**
  * Motion blur: what moves in the clip leaves a trail, the frames around each blended into it. Blur
@@ -104,7 +104,7 @@ fun MotionBlurPanel(vm: EditorViewModel) {
     }
     val changed = saved != null || blur > 0f || blend > 0f
     PanelFrame(
-        "Motion blur",
+        "Desfoque de movimento",
         vm,
         height = 330.dp,
         titleOnTop = true,
@@ -122,22 +122,22 @@ fun MotionBlurPanel(vm: EditorViewModel) {
                 val tint = if (changed) Palette.DockText else Palette.Disabled
                 Glyph(LucideIcons.RotateCcw, tint, size = 16.dp)
                 Spacer(Modifier.width(6.dp))
-                Text("Reset", style = Type.Small.copy(color = tint))
+                Text("Redefinir", style = Type.Small.copy(color = tint))
             }
         },
         onDone = { if (blur > 0f && blend > 0f) run(blur, blend) else if (saved != null) run(0f, 0f) else vm.panel = null },
     ) {
         Column(Modifier.fillMaxWidth().padding(top = 8.dp)) {
             BlurSlider("Blur", blur) { blur = it }
-            BlurSlider("Blend", blend) { blend = it }
-            Choice("Direction", DIRECTIONS, direction) { direction = it }
-            Choice("Times", TIMES, times) { times = it }
+            BlurSlider("Mistura", blend) { blend = it }
+            Choice("Direção", DIRECTIONS, direction) { direction = it }
+            Choice("Vezes", TIMES, times) { times = it }
             val p = progress
             if (p != null) {
                 Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text("Blurring… ${(p * 100).roundToInt()}%", style = Type.Small.copy(color = Palette.Text), modifier = Modifier.weight(1f))
                     Text(
-                        "Cancel",
+                        "Cancelar",
                         style = Type.Small.copy(color = Palette.Text),
                         modifier = Modifier.clickable { runCatching { cancelMotionBlur() } }.padding(8.dp),
                     )

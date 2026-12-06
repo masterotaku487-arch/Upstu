@@ -121,17 +121,17 @@ private fun run(property: String, vararg stops: Pair<Double, Double>) = stops.ma
 private fun backwards(name: String, of: Anim) = Anim(name, of.category, of.ease) { b -> of.keys(b).map { (p, at, v) -> Triple(p, 1.0 - at, v) } }
 
 private val IN = MODERN_IN + listOf(
-    Anim("Fade in", "Basic") { b -> run("opacity", 0.0 to 0.0, 1.0 to b.opacity) },
-    Anim("Zoom in", "Basic") { b -> run("scale", 0.0 to b.scale * 0.6, 1.0 to b.scale) + run("opacity", 0.0 to 0.0, 0.5 to b.opacity) },
-    Anim("Zoom out", "Basic") { b -> run("scale", 0.0 to b.scale * 1.5, 1.0 to b.scale) },
-    Anim("Rise", "Basic") { b -> run("offsetY", 0.0 to b.y + 0.3, 1.0 to b.y) + run("opacity", 0.0 to 0.0, 0.6 to b.opacity) },
-    Anim("Pop", "Basic") { b -> run("scale", 0.0 to b.scale * 0.3, 0.6 to b.scale * 1.12, 1.0 to b.scale) + run("opacity", 0.0 to 0.0, 0.3 to b.opacity) },
+    Anim("Fade in", "Básico") { b -> run("opacity", 0.0 to 0.0, 1.0 to b.opacity) },
+    Anim("Zoom in", "Básico") { b -> run("scale", 0.0 to b.scale * 0.6, 1.0 to b.scale) + run("opacity", 0.0 to 0.0, 0.5 to b.opacity) },
+    Anim("Zoom out", "Básico") { b -> run("scale", 0.0 to b.scale * 1.5, 1.0 to b.scale) },
+    Anim("Rise", "Básico") { b -> run("offsetY", 0.0 to b.y + 0.3, 1.0 to b.y) + run("opacity", 0.0 to 0.0, 0.6 to b.opacity) },
+    Anim("Pop", "Básico") { b -> run("scale", 0.0 to b.scale * 0.3, 0.6 to b.scale * 1.12, 1.0 to b.scale) + run("opacity", 0.0 to 0.0, 0.3 to b.opacity) },
     Anim("Slide right", "Slide") { b -> run("offsetX", 0.0 to b.x - 1.0, 1.0 to b.x) },
     Anim("Slide left", "Slide") { b -> run("offsetX", 0.0 to b.x + 1.0, 1.0 to b.x) },
     Anim("Slide up", "Slide") { b -> run("offsetY", 0.0 to b.y + 1.0, 1.0 to b.y) },
     Anim("Slide down", "Slide") { b -> run("offsetY", 0.0 to b.y - 1.0, 1.0 to b.y) },
     Anim("Swipe in", "Slide") { b -> run("offsetX", 0.0 to b.x - 1.0, 1.0 to b.x) + run("rotation", 0.0 to b.rotation - 20, 1.0 to b.rotation) },
-    Anim("Rotate", "Spin") { b -> run("rotation", 0.0 to b.rotation - 90, 1.0 to b.rotation) + run("opacity", 0.0 to 0.0, 0.6 to b.opacity) },
+    Anim("Girar", "Spin") { b -> run("rotation", 0.0 to b.rotation - 90, 1.0 to b.rotation) + run("opacity", 0.0 to 0.0, 0.6 to b.opacity) },
     Anim("Spin in", "Spin") { b -> run("rotation", 0.0 to b.rotation - 360, 1.0 to b.rotation) + run("scale", 0.0 to b.scale * 0.2, 1.0 to b.scale) },
     Anim("Twist", "Spin") { b -> run("rotation", 0.0 to b.rotation - 30, 1.0 to b.rotation) + run("scale", 0.0 to b.scale * 1.3, 1.0 to b.scale) + run("opacity", 0.0 to 0.0, 0.4 to b.opacity) },
     Anim("Bounce in", "Bounce") { b -> run("scale", 0.0 to 0.0, 0.5 to b.scale * 1.2, 0.7 to b.scale * 0.9, 0.85 to b.scale * 1.05, 1.0 to b.scale) },
@@ -141,10 +141,10 @@ private val IN = MODERN_IN + listOf(
         (0..10).map { i -> Triple("offsetX", i / 10.0, b.x + (if (i % 2 == 0) 1 else -1) * 0.05 * (1.0 - i / 10.0)) } + run("opacity", 0.0 to 0.0, 0.3 to b.opacity)
     },
     Anim("Rock in", "Shake") { b -> run("rotation", 0.0 to b.rotation - 15, 0.25 to b.rotation + 12, 0.5 to b.rotation - 8, 0.75 to b.rotation + 4, 1.0 to b.rotation) },
-    Anim("Fade up", "Basic") { b -> run("offsetY", 0.0 to b.y + 0.06, 1.0 to b.y) + run("opacity", 0.0 to 0.0, 1.0 to b.opacity) },
-    Anim("Grow", "Basic") { b -> run("scale", 0.0 to b.scale * 0.85, 1.0 to b.scale) + run("opacity", 0.0 to 0.0, 0.7 to b.opacity) },
-    Anim("Shrink in", "Basic") { b -> run("scale", 0.0 to b.scale * 1.25, 1.0 to b.scale) + run("opacity", 0.0 to 0.0, 0.7 to b.opacity) },
-    Anim("Float in", "Basic") { b -> run("offsetY", 0.0 to b.y + 0.12, 0.7 to b.y - 0.01, 1.0 to b.y) + run("opacity", 0.0 to 0.0, 0.5 to b.opacity) },
+    Anim("Fade up", "Básico") { b -> run("offsetY", 0.0 to b.y + 0.06, 1.0 to b.y) + run("opacity", 0.0 to 0.0, 1.0 to b.opacity) },
+    Anim("Grow", "Básico") { b -> run("scale", 0.0 to b.scale * 0.85, 1.0 to b.scale) + run("opacity", 0.0 to 0.0, 0.7 to b.opacity) },
+    Anim("Shrink in", "Básico") { b -> run("scale", 0.0 to b.scale * 1.25, 1.0 to b.scale) + run("opacity", 0.0 to 0.0, 0.7 to b.opacity) },
+    Anim("Float in", "Básico") { b -> run("offsetY", 0.0 to b.y + 0.12, 0.7 to b.y - 0.01, 1.0 to b.y) + run("opacity", 0.0 to 0.0, 0.5 to b.opacity) },
     Anim("Glide", "Slide") { b -> run("offsetX", 0.0 to b.x - 0.3, 1.0 to b.x) + run("opacity", 0.0 to 0.0, 0.6 to b.opacity) },
     Anim("Slide in corner", "Slide") { b -> run("offsetX", 0.0 to b.x - 0.7, 1.0 to b.x) + run("offsetY", 0.0 to b.y + 0.7, 1.0 to b.y) },
     Anim("Zoom spin", "Spin") { b -> run("scale", 0.0 to b.scale * 2.0, 1.0 to b.scale) + run("rotation", 0.0 to b.rotation + 90, 1.0 to b.rotation) + run("opacity", 0.0 to 0.0, 0.5 to b.opacity) },
@@ -171,7 +171,7 @@ private val OUT = MODERN_OUT + listOf(
     backwards("Slide up", inNamed("Slide down")),
     backwards("Slide down", inNamed("Slide up")),
     backwards("Swipe out", inNamed("Swipe in")),
-    backwards("Rotate", inNamed("Rotate")),
+    backwards("Girar", inNamed("Girar")),
     backwards("Spin out", inNamed("Spin in")),
     backwards("Twist out", inNamed("Twist")),
     backwards("Bounce out", inNamed("Bounce in")),
@@ -194,10 +194,10 @@ private val OUT = MODERN_OUT + listOf(
 )
 
 private val COMBO = listOf(
-    Anim("Drift", "Basic") { b -> run("scale", 0.0 to b.scale, 1.0 to b.scale * 1.15) },
-    Anim("Float", "Basic") { b -> run("offsetY", 0.0 to b.y, 0.25 to b.y - 0.03, 0.5 to b.y, 0.75 to b.y + 0.03, 1.0 to b.y) },
-    Anim("Pulse", "Basic") { b -> run("scale", 0.0 to b.scale, 0.25 to b.scale * 1.08, 0.5 to b.scale, 0.75 to b.scale * 1.08, 1.0 to b.scale) },
-    Anim("Heartbeat", "Basic") { b -> (0..8).map { i -> Triple("scale", i / 8.0, b.scale * if (i % 2 == 1) 1.12 else 1.0) } },
+    Anim("Drift", "Básico") { b -> run("scale", 0.0 to b.scale, 1.0 to b.scale * 1.15) },
+    Anim("Float", "Básico") { b -> run("offsetY", 0.0 to b.y, 0.25 to b.y - 0.03, 0.5 to b.y, 0.75 to b.y + 0.03, 1.0 to b.y) },
+    Anim("Pulse", "Básico") { b -> run("scale", 0.0 to b.scale, 0.25 to b.scale * 1.08, 0.5 to b.scale, 0.75 to b.scale * 1.08, 1.0 to b.scale) },
+    Anim("Heartbeat", "Básico") { b -> (0..8).map { i -> Triple("scale", i / 8.0, b.scale * if (i % 2 == 1) 1.12 else 1.0) } },
     Anim("Swing", "Motion") { b -> run("rotation", 0.0 to b.rotation - 8, 0.25 to b.rotation + 8, 0.5 to b.rotation - 8, 0.75 to b.rotation + 8, 1.0 to b.rotation) },
     Anim("Wobble", "Motion") { b ->
         run("rotation", 0.0 to b.rotation, 0.25 to b.rotation + 5, 0.5 to b.rotation - 5, 0.75 to b.rotation + 5, 1.0 to b.rotation) +
@@ -212,7 +212,7 @@ private val COMBO = listOf(
         (0..8).map { i -> Triple("offsetX", i / 8.0, b.x + 0.02 * kotlin.math.cos(i / 8.0 * 2 * Math.PI)) } +
             (0..8).map { i -> Triple("offsetY", i / 8.0, b.y + 0.02 * kotlin.math.sin(i / 8.0 * 2 * Math.PI)) }
     },
-    Anim("Zoom pulse", "Basic") { b -> run("scale", 0.0 to b.scale, 0.5 to b.scale * 1.15, 1.0 to b.scale) },
+    Anim("Zoom pulse", "Básico") { b -> run("scale", 0.0 to b.scale, 0.5 to b.scale * 1.15, 1.0 to b.scale) },
     Anim("Jump", "Motion") { b ->
         run("offsetY", 0.0 to b.y, 0.2 to b.y - 0.08, 0.4 to b.y, 0.5 to b.y, 0.7 to b.y - 0.08, 0.9 to b.y, 1.0 to b.y)
     },
@@ -220,8 +220,8 @@ private val COMBO = listOf(
 
 /** A title's or sticker's loops: a motion that ends where it began, played round and round. */
 private val LOOP = COMBO.filter { it.name != "Drift" } + listOf(
-    Anim("Blink", "Basic") { b -> run("opacity", 0.0 to b.opacity, 0.5 to b.opacity * 0.2, 1.0 to b.opacity) },
-    Anim("Breathe", "Basic") { b -> run("scale", 0.0 to b.scale, 0.5 to b.scale * 0.92, 1.0 to b.scale) + run("opacity", 0.0 to b.opacity, 0.5 to b.opacity * 0.7, 1.0 to b.opacity) },
+    Anim("Blink", "Básico") { b -> run("opacity", 0.0 to b.opacity, 0.5 to b.opacity * 0.2, 1.0 to b.opacity) },
+    Anim("Breathe", "Básico") { b -> run("scale", 0.0 to b.scale, 0.5 to b.scale * 0.92, 1.0 to b.scale) + run("opacity", 0.0 to b.opacity, 0.5 to b.opacity * 0.7, 1.0 to b.opacity) },
 )
 
 /** The package that brings a title's words in one by one, or lights them one by one. */
@@ -256,7 +256,7 @@ fun AnimationPanel(vm: EditorViewModel) {
     // a search and the kept ones ahead of the tabs, as the reference's bar has them
     var query by remember { mutableStateOf<String?>(null) }
     var kept by remember { mutableStateOf(false) }
-    PanelFrame("Animations", vm, tall = true, titleOnTop = true, header = {
+    PanelFrame("Animações", vm, tall = true, titleOnTop = true, header = {
         AnimHeader(third, tab, query, kept, onTab = { tab = it; kept = false }, onQuery = { query = it }, onKept = { kept = true })
     }) {
         AnimationChoices(vm, clip.id, fixedTab = tab, query = query.orEmpty(), kept = kept)
@@ -276,9 +276,9 @@ private fun AnimHeader(
 ) {
     if (query != null) {
         Row(verticalAlignment = Alignment.CenterVertically, modifier = Modifier.padding(start = 10.dp)) {
-            Box(Modifier.weight(1f)) { SearchField(query, { onQuery(it) }, "Search animations", autoFocus = true) }
+            Box(Modifier.weight(1f)) { SearchField(query, { onQuery(it) }, "Pesquisar animações", autoFocus = true) }
             Text(
-                "Cancel",
+                "Cancelar",
                 style = Type.Body.copy(color = Palette.DockText, fontSize = 14.sp),
                 modifier = Modifier.clickable { onQuery(null) }.padding(horizontal = 10.dp, vertical = 8.dp),
             )
@@ -289,7 +289,7 @@ private fun AnimHeader(
         Box(
             Modifier.size(32.dp).clip(CircleShape).background(Color(0xFF3A3A3A)).clickable { onQuery("") },
             contentAlignment = Alignment.Center,
-        ) { Glyph(LucideIcons.Search, Palette.DockText, size = 16.dp, description = "Search animations") }
+        ) { Glyph(LucideIcons.Search, Palette.DockText, size = 16.dp, description = "Pesquisar animações") }
         Box(Modifier.padding(horizontal = 8.dp).size(1.dp, 16.dp).background(Color(0xFF444444)))
         Box(Modifier.size(32.dp).clickable(onClick = onKept), contentAlignment = Alignment.Center) {
             Glyph(LucideIcons.Bookmark, if (kept) Palette.Text else Palette.TextSecondary, size = 18.dp, description = "Favorites")
@@ -453,7 +453,7 @@ fun AnimationChoices(vm: EditorViewModel, clipId: String, fixedTab: Int? = null,
         }
         // word by word only for a title: a sticker loops like one but has no words
         val shelf = when (tab) { 0 -> if (clip.kind == "text") IN + WORD_INS else IN; 1 -> OUT; else -> if (looping) LOOP else COMBO }
-        val categories = remember(tab) { listOf("All") + shelf.map { it.category }.distinct() }
+        val categories = remember(tab) { listOf("Todos") + shelf.map { it.category }.distinct() }
         var category by remember(tab) { mutableIntStateOf(0) }
         // the clip's own panel sorts them into kinds; a title's tab shows them all, as the reference's
         if (query.isBlank() && !kept && fixedTab != null) Tabs(categories, category) { category = it }
@@ -472,11 +472,11 @@ fun AnimationChoices(vm: EditorViewModel, clipId: String, fixedTab: Int? = null,
         }
         val none = if (query.isBlank() && !kept) 1 else 0
         if (kept && list.isEmpty()) {
-            Text("Press and hold one to keep it here", style = Type.Small, modifier = Modifier.padding(24.dp))
+            Text("Pressione e segure um item para mantê-lo aqui", style = Type.Small, modifier = Modifier.padding(24.dp))
         }
         ChoiceGrid(list.size + none, Modifier.weight(1f)) { i ->
             if (i < none) {
-                GridTile("None", current == null, onClick = { choose(null) }) {
+                GridTile("Nenhum", current == null, onClick = { choose(null) }) {
                     Glyph(LucideIcons.CircleSlash, Palette.TextSecondary, size = 26.dp)
                 }
             } else {
@@ -485,7 +485,7 @@ fun AnimationChoices(vm: EditorViewModel, clipId: String, fixedTab: Int? = null,
                     a.name,
                     current?.name == a.name,
                     onClick = { choose(a.name) },
-                    onLongClick = { vm.message = if (Favorites.toggle(context, "animation", keyOf(a))) "Added to favorites" else "Removed from favorites" },
+                    onLongClick = { vm.message = if (Favorites.toggle(context, "animation", keyOf(a))) "Adicionado aos favoritos" else "Removido dos favoritos" },
                 ) {
                     AnimGlyph(a, playing = true, picture = picture, modifier = Modifier.fillMaxSize())
                     if (keyOf(a) in keptSet) {
@@ -510,7 +510,7 @@ fun AnimationChoices(vm: EditorViewModel, clipId: String, fixedTab: Int? = null,
                     else -> comboAnim = next
                 }
                 apply()
-            }, title = if (loopTab) "Speed" else "Duration")
+            }, title = if (loopTab) "Velocidade" else "Duration")
         }
     }
 }
@@ -628,7 +628,7 @@ fun BackgroundPanel(vm: EditorViewModel, tab: Int) {
     fun applyToAll() {
         val chosen = current
         vm.edit { setBackground(chosen?.toString() ?: "") }
-        vm.message = "Applied to all"
+        vm.message = "Aplicado a todos"
     }
     val kind = current?.optString("kind")
     // the clip's own frame for the blur tiles, softened more at each level
@@ -644,11 +644,11 @@ fun BackgroundPanel(vm: EditorViewModel, tab: Int) {
             }
         }
     }
-    PanelFrame(listOf("Color", "Image", "Blur").getOrElse(tab) { "Background" }, vm, height = 170.dp, left = {
+    PanelFrame(listOf("Cor", "Image", "Blur").getOrElse(tab) { "Fundo" }, vm, height = 170.dp, left = {
         Row(Modifier.clickable(onClick = ::applyToAll).padding(vertical = 8.dp, horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             Glyph(LucideIcons.Layers, Palette.DockText, size = 18.dp)
             Spacer(Modifier.width(6.dp))
-            Text("Apply to all", style = Type.Body.copy(color = Palette.DockText))
+            Text("Aplicar a todos", style = Type.Body.copy(color = Palette.DockText))
         }
     }) {
         Row(
@@ -782,13 +782,13 @@ fun VoiceoverPanel(vm: EditorViewModel) {
 
     DisposableEffect(Unit) { onDispose { stop() } }
 
-    PanelFrame("Record", vm, height = if (choosingVoice) 270.dp else 220.dp, titleOnTop = true) {
+    PanelFrame("Gravar", vm, height = if (choosingVoice) 270.dp else 220.dp, titleOnTop = true) {
         if (choosingVoice) {
             Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp, vertical = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 (listOf<PackageInfo?>(null) + voices).forEach { p ->
                     val on = voice?.id == p?.id
                     Text(
-                        p?.name ?: "None",
+                        p?.name ?: "Nenhum",
                         style = Type.Small.copy(color = if (on) Palette.Black else Palette.Text),
                         modifier = Modifier.clip(RoundedCornerShape(16.dp)).background(if (on) Palette.Text else Color(0xFF3A3A3A))
                             .clickable { voice = p; choosingVoice = false }.padding(horizontal = 12.dp, vertical = 7.dp),
@@ -808,11 +808,11 @@ fun VoiceoverPanel(vm: EditorViewModel) {
                     if (recorder != null) {
                         Box(Modifier.size(20.dp).clip(RoundedCornerShape(4.dp)).background(Color.White))
                     } else {
-                        Glyph(LucideIcons.Mic, Color.White, size = 28.dp, description = "Record")
+                        Glyph(LucideIcons.Mic, Color.White, size = 28.dp, description = "Gravar")
                     }
                 }
             }
-            RecordTool(LucideIcons.MicVocal, "Enhance voice", on = enhance, modifier = Modifier.weight(1f)) { enhance = !enhance }
+            RecordTool(LucideIcons.MicVocal, "Melhorar voz", on = enhance, modifier = Modifier.weight(1f)) { enhance = !enhance }
             RecordTool(LucideIcons.AudioWaveform, voice?.name ?: "Voice changer", on = voice != null, modifier = Modifier.weight(1f)) { choosingVoice = !choosingVoice }
         }
         Text(
@@ -825,7 +825,7 @@ fun VoiceoverPanel(vm: EditorViewModel) {
         var script by remember { mutableStateOf(vm.prompter) }
         io.github.artcraftandroid.capcraft.ui.common.ConfirmDialog(
             text = "Teleprompter",
-            confirm = "Done",
+            confirm = "Concluído",
             onDismiss = { writing = false },
             content = {
                 androidx.compose.foundation.text.BasicTextField(

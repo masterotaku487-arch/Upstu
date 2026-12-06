@@ -53,7 +53,7 @@ internal fun toggleBehindPeople(vm: EditorViewModel, clip: ClipView) {
         vm.edit(select = { clip.id }) { placePersonOver(body.first, clip.id) }
         return
     }
-    vm.busy = "Finding the people"
+    vm.busy = "Encontrando pessoas"
     scope.launch(Threads.commands) {
         runCatching {
             s.bodyEffect(main.id, "front", listenerFor(vm, scope) {
@@ -66,7 +66,7 @@ internal fun toggleBehindPeople(vm: EditorViewModel, clip: ClipView) {
 
 private fun listenerFor(vm: EditorViewModel, scope: kotlinx.coroutines.CoroutineScope, then: () -> Unit) = object : SpeechListener {
     override fun onProgress(fraction: Float, stage: String) {
-        scope.launch { vm.busy = (if (stage == "download") "Downloading the model" else "Finding the people") + " ${(fraction * 100).toInt()}%" }
+        scope.launch { vm.busy = (if (stage == "download") "Baixando o modelo" else "Encontrando pessoas") + " ${(fraction * 100).toInt()}%" }
     }
 
     override fun onDone(result: TimelineView?) {

@@ -89,7 +89,7 @@ fun MyVoicePanel(vm: EditorViewModel) {
     val listener = remember {
         object : SpeechListener {
             override fun onProgress(fraction: Float, stage: String) {
-                scope.launch(Dispatchers.Main) { job = (if (stage == "download") "Downloading" else "Checking") + " ${(fraction * 100).toInt()}%" }
+                scope.launch(Dispatchers.Main) { job = (if (stage == "download") "Baixando" else "Checking") + " ${(fraction * 100).toInt()}%" }
             }
 
             override fun onDone(result: TimelineView?) {
@@ -100,7 +100,7 @@ fun MyVoicePanel(vm: EditorViewModel) {
                     } else {
                         kept = hasMyVoice()
                         file.delete()
-                        vm.message = "Your voice is ready"
+                        vm.message = "Sua voz está pronta"
                     }
                 }
             }
@@ -140,12 +140,12 @@ fun MyVoicePanel(vm: EditorViewModel) {
             r.start()
         }.onSuccess { recorder = r }.onFailure {
             r.release()
-            vm.message = "Could not record"
+            vm.message = "Não foi possível gravar"
         }
     }
     val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { if (it) start() }
 
-    PanelFrame("My voice", vm, tall = true) {
+    PanelFrame("Minha voz", vm, tall = true) {
         Column(Modifier.fillMaxWidth().weight(1f).verticalScroll(rememberScrollState()).padding(horizontal = 18.dp, vertical = 14.dp)) {
             Text(
                 if (kept) "Your voice is on this phone. Text to speech and Text to audio can read in it, with the Pocket TTS model."
@@ -164,15 +164,15 @@ fun MyVoicePanel(vm: EditorViewModel) {
             val working = job
             when {
                 working != null -> WideButton(working, enabled = false) {}
-                recorder != null -> WideButton("Stop and check") {
+                recorder != null -> WideButton("Parar e verificar") {
                     silence()
                     check()
                 }
-                kept -> WideButton("Forget my voice") {
+                kept -> WideButton("Esquecer minha voz") {
                     runCatching { forgetMyVoice() }.onFailure { vm.message = it.userMessage }
                     kept = hasMyVoice()
                 }
-                else -> WideButton("Record") {
+                else -> WideButton("Gravar") {
                     if (ContextCompat.checkSelfPermission(context, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) start()
                     else ask.launch(Manifest.permission.RECORD_AUDIO)
                 }

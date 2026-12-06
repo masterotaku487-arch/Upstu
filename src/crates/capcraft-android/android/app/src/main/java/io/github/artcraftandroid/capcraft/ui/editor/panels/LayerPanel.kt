@@ -50,8 +50,8 @@ fun LayerPanel(vm: EditorViewModel) {
         Spacer(Modifier.height(12.dp))
         Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
             LayerTile("To back", LucideIcons.SendToBack, enabled = place > 0) { move(-count) }
-            LayerTile("Backward", LucideIcons.ChevronDown, enabled = place > 0) { move(-1) }
-            LayerTile("Forward", LucideIcons.ChevronUp, enabled = place < count - 1) { move(1) }
+            LayerTile("Para trás", LucideIcons.ChevronDown, enabled = place > 0) { move(-1) }
+            LayerTile("Para frente", LucideIcons.ChevronUp, enabled = place < count - 1) { move(1) }
             LayerTile("To front", LucideIcons.BringToFront, enabled = place < count - 1) { move(count) }
         }
     }

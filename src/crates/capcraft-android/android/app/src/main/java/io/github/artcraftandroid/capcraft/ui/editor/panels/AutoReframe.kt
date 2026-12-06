@@ -59,7 +59,7 @@ fun AutoReframePanel(vm: EditorViewModel) {
     val listener = remember {
         object : SpeechListener {
             override fun onProgress(fraction: Float, stage: String) {
-                scope.launch(Dispatchers.Main) { job = (if (stage == "download") "Downloading the model" else "Finding the person") to fraction }
+                scope.launch(Dispatchers.Main) { job = (if (stage == "download") "Baixando o modelo" else "Encontrando a pessoa") to fraction }
             }
 
             override fun onDone(result: TimelineView?) {
@@ -84,7 +84,7 @@ fun AutoReframePanel(vm: EditorViewModel) {
         if (job != null) return
         val (w, h) = SHAPES[chosen].second
         val (fw, fh) = frameFor(w, h)
-        job = "Finding the person" to 0f
+        job = "Encontrando a pessoa" to 0f
         vm.stop()
         scope.launch(Threads.commands) {
             runCatching {
@@ -93,7 +93,7 @@ fun AutoReframePanel(vm: EditorViewModel) {
             }.onFailure { e -> launch(Dispatchers.Main) { job = null; vm.message = e.userMessage } }
         }
     }
-    PanelFrame("Auto reframe", vm, height = 250.dp, titleOnTop = true) {
+    PanelFrame("Reenquadramento automático", vm, height = 250.dp, titleOnTop = true) {
         Column(Modifier.fillMaxWidth().padding(vertical = 12.dp)) {
             Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp), verticalAlignment = Alignment.Bottom) {
                 SHAPES.forEachIndexed { i, (label, r) ->

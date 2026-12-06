@@ -39,9 +39,9 @@ private class Graph(val name: String, val points: DoubleArray)
 
 private val GRAPHS = listOf(
     Graph("Linear", doubleArrayOf(0.0, 0.0, 1.0, 1.0)),
-    Graph("Ease in", doubleArrayOf(0.42, 0.0, 1.0, 1.0)),
-    Graph("Ease out", doubleArrayOf(0.0, 0.0, 0.58, 1.0)),
-    Graph("Ease in-out", doubleArrayOf(0.42, 0.0, 0.58, 1.0)),
+    Graph("Acelerar entrada", doubleArrayOf(0.42, 0.0, 1.0, 1.0)),
+    Graph("Desacelerar saída", doubleArrayOf(0.0, 0.0, 0.58, 1.0)),
+    Graph("Acelerar e desacelerar", doubleArrayOf(0.42, 0.0, 0.58, 1.0)),
     Graph("Rush", doubleArrayOf(0.8, 0.0, 0.2, 1.0)),
     Graph("Glide", doubleArrayOf(0.1, 0.6, 0.3, 1.0)),
     Graph("Overshoot", doubleArrayOf(0.34, 1.56, 0.64, 1.0)),
@@ -114,7 +114,7 @@ fun GraphsPanel(vm: EditorViewModel) {
 
     // a curve of one's own: its handles dragged on a square below the shelf
     var custom by remember(clip.id, target) { mutableStateOf(current != null && GRAPHS.none { g -> g.points.indices.all { abs(g.points[it] - current[it]) < 0.005 } }) }
-    PanelFrame("Keyframes", vm, height = if (custom) 340.dp else 230.dp) {
+    PanelFrame("Quadros-chave", vm, height = if (custom) 340.dp else 230.dp) {
         if (target == null) {
             Spacer(Modifier.height(36.dp))
             Text(
@@ -126,7 +126,7 @@ fun GraphsPanel(vm: EditorViewModel) {
         }
         Spacer(Modifier.height(8.dp))
         Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 8.dp, vertical = 8.dp)) {
-            ChoiceTile("Custom", custom, onClick = { custom = true }, size = 56.dp) { GraphGlyph(current ?: GRAPHS[0].points) }
+            ChoiceTile("Personalizado", custom, onClick = { custom = true }, size = 56.dp) { GraphGlyph(current ?: GRAPHS[0].points) }
             GRAPHS.forEach { g ->
                 val on = !custom && current != null && g.points.indices.all { abs(g.points[it] - current[it]) < 0.005 }
                 ChoiceTile(g.name, on, onClick = {
@@ -136,7 +136,7 @@ fun GraphsPanel(vm: EditorViewModel) {
             }
         }
         if (custom) {
-            CurveEditor(current ?: GRAPHS[3].points) { points -> apply(Graph("Custom", points)) }
+            CurveEditor(current ?: GRAPHS[3].points) { points -> apply(Graph("Personalizado", points)) }
         } else {
             Text(
                 "Shapes the stretch from the keyframe before the playhead to the one after it.",

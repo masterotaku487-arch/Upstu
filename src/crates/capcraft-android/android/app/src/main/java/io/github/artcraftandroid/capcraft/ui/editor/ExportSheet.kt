@@ -115,7 +115,7 @@ fun ExportSheet(vm: EditorViewModel, onExport: () -> Unit) {
                         .clickable { vm.exportSheet = false; onExport() },
                     contentAlignment = Alignment.Center,
                 ) {
-                    Text("Export", style = Type.BodyStrong.copy(color = Palette.OnAccent, fontSize = 15.sp, fontWeight = FontWeight.Medium))
+                    Text("Exportar", style = Type.BodyStrong.copy(color = Palette.OnAccent, fontSize = 15.sp, fontWeight = FontWeight.Medium))
                 }
                 Spacer(Modifier.width(16.dp))
             }
@@ -125,7 +125,7 @@ fun ExportSheet(vm: EditorViewModel, onExport: () -> Unit) {
                     vm.gifSize = GIF_SIZES[it.roundToInt().coerceIn(0, GIF_SIZES.size - 1)]
                 }
                 val rate = GIF_RATES.indexOf(vm.gifFps).coerceAtLeast(0)
-                SettingSlider("Frame rate", "More pictures, smoother motion", GIF_RATES.map { "$it" }, rate.toFloat()) {
+                SettingSlider("Taxa de quadros", "More pictures, smoother motion", GIF_RATES.map { "$it" }, rate.toFloat()) {
                     vm.gifFps = GIF_RATES[it.roundToInt().coerceIn(0, GIF_RATES.size - 1)]
                 }
                 Divider()
@@ -143,7 +143,7 @@ fun ExportSheet(vm: EditorViewModel, onExport: () -> Unit) {
                 vm.exportResolution = RESOLUTIONS[it.roundToInt().coerceIn(0, RESOLUTIONS.size - 1)]
             }
             if (vm.exportPhoto) {
-                SwitchRow("Live photo", "With the video round it, silent", vm.exportLive) { vm.exportLive = !vm.exportLive }
+                SwitchRow("Foto ao vivo", "With the video round it, silent", vm.exportLive) { vm.exportLive = !vm.exportLive }
                 Divider()
                 Text(
                     "The picture under the playhead, saved as a photo",
@@ -153,7 +153,7 @@ fun ExportSheet(vm: EditorViewModel, onExport: () -> Unit) {
                 return@Column
             }
             val f = FRAME_RATES.indexOf(vm.exportFps).coerceAtLeast(2)
-            SettingSlider("Frame rate", if (vm.exportFps >= 50) "Very smooth motion" else "Steady, everyday motion", FRAME_RATES.map { "$it" }, f.toFloat()) {
+            SettingSlider("Taxa de quadros", if (vm.exportFps >= 50) "Very smooth motion" else "Steady, everyday motion", FRAME_RATES.map { "$it" }, f.toFloat()) {
                 vm.exportFps = FRAME_RATES[it.roundToInt().coerceIn(0, FRAME_RATES.size - 1)]
             }
             val dims = exportSize(t.width, t.height, res.toUInt())

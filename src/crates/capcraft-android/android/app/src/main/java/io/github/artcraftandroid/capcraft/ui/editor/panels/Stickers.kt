@@ -274,7 +274,7 @@ fun StickersPanel(vm: EditorViewModel) {
             SHELVES.flatMap { it.stickers }.filter { s -> s.words.split(' ').any { it.startsWith(q) } }
         }
         if (shown.isEmpty()) {
-            Text(if (shelf == -1 && query.isBlank()) "Press and hold one to keep it here" else "No stickers found", style = Type.Small, modifier = Modifier.padding(24.dp))
+            Text(if (shelf == -1 && query.isBlank()) "Pressione e segure um item para mantê-lo aqui" else "No stickers found", style = Type.Small, modifier = Modifier.padding(24.dp))
         }
         if (query.isNotBlank()) {
             // the library of graphics is searched by the same words
@@ -289,7 +289,7 @@ fun StickersPanel(vm: EditorViewModel) {
                 Modifier.fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(8.dp)).background(Color(0xFF333333))
                     .combinedClickable(
                         onClick = { add(s) },
-                        onLongClick = { vm.message = if (Favorites.toggle(context, "sticker", s.key)) "Added to favorites" else "Removed from favorites" },
+                        onLongClick = { vm.message = if (Favorites.toggle(context, "sticker", s.key)) "Adicionado aos favoritos" else "Removido dos favoritos" },
                     ),
                 contentAlignment = Alignment.Center,
             ) {

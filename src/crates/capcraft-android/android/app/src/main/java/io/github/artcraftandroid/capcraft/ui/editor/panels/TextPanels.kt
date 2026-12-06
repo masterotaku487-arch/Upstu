@@ -92,7 +92,7 @@ val FONTS = listOf(
 )
 
 /** The kinds the Fonts tab sorts the families into, the first showing them all. */
-private val FONT_KINDS = listOf("All", "Clean", "Bold", "Script", "Serif", "Fun")
+private val FONT_KINDS = listOf("Todos", "Clean", "Bold", "Script", "Serif", "Fun")
 
 /** Which kind each bundled family is shown under, besides All. */
 private val FONT_KIND = mapOf(
@@ -294,7 +294,7 @@ fun TextPanel(vm: EditorViewModel, clipId: String?, startTab: Int = 3) {
     // favourites: a long press on a template or a font keeps it under the bookmark
     val context = androidx.compose.ui.platform.LocalContext.current
     fun kept(on: Boolean) {
-        vm.message = if (on) "Added to favorites" else "Removed from favorites"
+        vm.message = if (on) "Adicionado aos favoritos" else "Removido dos favoritos"
     }
 
     // the words open in a full-screen editor from the field's expand button
@@ -364,11 +364,11 @@ fun TextPanel(vm: EditorViewModel, clipId: String?, startTab: Int = 3) {
                     vm.panel = null
                 },
                 contentAlignment = Alignment.Center,
-            ) { Glyph(LucideIcons.Check, Palette.DockText, size = 26.dp, description = "Done") }
+            ) { Glyph(LucideIcons.Check, Palette.DockText, size = 26.dp, description = "Concluído") }
         }
         // the sheet's handle
         Box(Modifier.align(Alignment.CenterHorizontally).padding(vertical = 6.dp).size(36.dp, 4.dp).clip(RoundedCornerShape(2.dp)).background(Color(0xFF555555)))
-        Tabs(listOf("Templates", "Fonts", "Styles", "Effects", "Animations", "Bubbles"), tab - 1) {
+        Tabs(listOf("Modelos", "Fonts", "Styles", "Efeitos", "Animações", "Bubbles"), tab - 1) {
             tab = it + 1
             keyboard?.hide()
             focusManager.clearFocus()
@@ -1050,7 +1050,7 @@ private fun TemplatesTab(style: JSONObject, onKept: (Boolean) -> Unit, onPick: (
                         contentAlignment = Alignment.Center,
                     ) {
                         if (t === DEFAULT_TEMPLATE) {
-                            Text("Default", style = Type.Body.copy(color = Palette.Text, fontSize = 15.sp))
+                            Text("Padrão", style = Type.Body.copy(color = Palette.Text, fontSize = 15.sp))
                             return@Box
                         }
                         if (t.key in kept) {
@@ -1114,7 +1114,7 @@ private fun KindsRow(
         if (query != null) {
             Box(Modifier.weight(1f)) { SearchField(query, { onQuery(it) }, hint, autoFocus = true) }
             Text(
-                "Cancel",
+                "Cancelar",
                 style = Type.Body.copy(color = Palette.DockText, fontSize = 14.sp),
                 modifier = Modifier.clickable { onQuery(null) }.padding(horizontal = 10.dp, vertical = 8.dp),
             )
@@ -1263,7 +1263,7 @@ private val CASES = listOf<(String) -> String>(
 )
 
 /** The style tab's parts, in the reference's order. */
-private val STYLE_PARTS = listOf("Text", "Stroke", "Glow", "Background", "Shadow", "Curve", "Spacing", "Bold italic", "Case")
+private val STYLE_PARTS = listOf("Texto", "Stroke", "Brilho", "Fundo", "Sombra", "Curve", "Spacing", "Bold italic", "Case")
 
 /**
  * The text panel's Styles tab: ready-made looks, then one part of the look at a time. Glow,
@@ -1329,7 +1329,7 @@ private fun StylesTab(
                 label = { "${it.toInt()}" },
                 onChange = { v -> change("text-size") { put("fontSize", v / 1000.0) } },
                 onDone = { vm.endGesture() },
-                title = "Size",
+                title = "Tamanho",
             )
             ValueSlider(
                 value = (style.optDouble("opacity", 1.0) * 100).toFloat(),
@@ -1337,7 +1337,7 @@ private fun StylesTab(
                 label = { "${it.toInt()}" },
                 onChange = { v -> change("text-opacity") { put("opacity", v / 100.0) } },
                 onDone = { vm.endGesture() },
-                title = "Opacity",
+                title = "Opacidade",
             )
         }
         1 -> {
@@ -1358,7 +1358,7 @@ private fun StylesTab(
                 label = { "${it.toInt()}" },
                 onChange = { v -> change("text-stroke") { put("strokeWidth", v / 100.0 * MAX_STROKE) } },
                 onDone = { vm.endGesture() },
-                title = "Thickness",
+                title = "Espessura",
             )
         }
         2 -> GlowPart(vm, clipId ?: return)
@@ -1378,7 +1378,7 @@ private fun StylesTab(
                         change("text-plate-opacity") { put("background", hex + "%02x".format((v / 100f * 255).toInt().coerceIn(0, 255))) }
                     },
                     onDone = { vm.endGesture() },
-                    title = "Opacity",
+                    title = "Opacidade",
                 )
                 ValueSlider(
                     value = (style.optDouble("backgroundRadius", 0.0135) / MAX_RADIUS * 100).toFloat().coerceIn(0f, 100f),
@@ -1507,7 +1507,7 @@ private fun GlowPart(vm: EditorViewModel, clipId: String) {
         label = { "${it.toInt()}" },
         onChange = { v -> glowWith("text-glow-strength") { put("strength", v.toInt()) } },
         onDone = { vm.endGesture() },
-        title = "Intensity",
+        title = "Intensidade",
     )
     ValueSlider(
         value = glow.optDouble("range", 50.0).toFloat(),
@@ -1557,7 +1557,7 @@ private fun ShadowPart(vm: EditorViewModel, clipId: String, style: JSONObject, c
         label = { "${it.toInt()}" },
         onChange = { v -> shadowWith("text-shadow-opacity") { put("opacity", v.toInt()) } },
         onDone = { vm.endGesture() },
-        title = "Opacity",
+        title = "Opacidade",
     )
     ValueSlider(
         value = now.optDouble("blur", 20.0).toFloat(),
@@ -1600,7 +1600,7 @@ private fun CurvePart(vm: EditorViewModel, clipId: String) {
         label = { "${it.toInt()}" },
         onChange = { v -> setStyle(vm, clipId, CURVE, JSONObject().put("bend", v.toInt()), "text-curve") },
         onDone = { vm.endGesture() },
-        title = "Intensity",
+        title = "Intensidade",
     )
 }
 

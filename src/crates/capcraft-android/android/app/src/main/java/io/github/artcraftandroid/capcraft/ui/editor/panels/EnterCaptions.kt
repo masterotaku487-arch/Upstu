@@ -113,10 +113,10 @@ fun EnterCaptionsPage(vm: EditorViewModel) {
         if (!voiceover || m == null || v == null) {
             vm.edit { enterCaptions(words, at) }
             vm.panel = null
-            vm.message = "Captions added"
+            vm.message = "Legendas adicionadas"
             return
         }
-        busy = "Reading aloud" to 0f
+        busy = "Leitura em voz alta" to 0f
         scope.launch(Threads.commands) {
             runCatching { s.enterCaptionsSpoken(words, at, m.id, v, listener(scope, vm, { busy = it }, { refresh++; if (afterDownload) { afterDownload = false } })) }
                 .onFailure { e -> launch(Dispatchers.Main) { busy = null; vm.message = e.userMessage } }
@@ -134,7 +134,7 @@ fun EnterCaptionsPage(vm: EditorViewModel) {
         ) {
             Row(Modifier.fillMaxWidth().height(60.dp).padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.size(44.dp).clickable { vm.panel = null }, contentAlignment = Alignment.Center) {
-                    Glyph(LucideIcons.X, Palette.Text, size = 24.dp, description = "Close")
+                    Glyph(LucideIcons.X, Palette.Text, size = 24.dp, description = "Fechar")
                 }
                 Spacer(Modifier.weight(1f))
                 val ready = words.isNotBlank() && busy == null
@@ -148,7 +148,7 @@ fun EnterCaptionsPage(vm: EditorViewModel) {
                             if (voiceover && m != null && !m.downloaded) {
                                 // the voice is fetched once, then the captions are made
                                 afterDownload = true
-                                busy = "Downloading the voice" to 0f
+                                busy = "Baixando a voz" to 0f
                                 runCatching {
                                     downloadSpeechModel(m.id, m.family, listener(scope, vm, { busy = it }) {
                                         refresh++
@@ -238,7 +238,7 @@ fun EnterCaptionsPage(vm: EditorViewModel) {
                     Spacer(Modifier.height(6.dp))
                     LinearProgressIndicator(progress = { fraction }, modifier = Modifier.fillMaxWidth(), color = Palette.Accent, trackColor = Palette.Disabled)
                     Spacer(Modifier.height(10.dp))
-                    Text("Cancel", style = Type.BodyStrong, modifier = Modifier.clickable { runCatching { cancelSpeech() }; busy = null; afterDownload = false })
+                    Text("Cancelar", style = Type.BodyStrong, modifier = Modifier.clickable { runCatching { cancelSpeech() }; busy = null; afterDownload = false })
                 }
                 Spacer(Modifier.height(16.dp))
             }
@@ -260,10 +260,10 @@ private fun listener(
         scope.launch(Dispatchers.Main) {
             onBusy(
                 when (stage) {
-                    "download" -> "Downloading the voice"
-                    "unpack" -> "Unpacking"
+                    "download" -> "Baixando a voz"
+                    "unpack" -> "Descompactando"
                     "load" -> "Loading the voice"
-                    else -> "Reading aloud"
+                    else -> "Leitura em voz alta"
                 } to fraction,
             )
         }
@@ -275,7 +275,7 @@ private fun listener(
                 onBusy(null)
                 vm.applyView(result)
                 vm.panel = null
-                vm.message = "Captions added"
+                vm.message = "Legendas adicionadas"
             } else {
                 // a download finished
                 onFetched()

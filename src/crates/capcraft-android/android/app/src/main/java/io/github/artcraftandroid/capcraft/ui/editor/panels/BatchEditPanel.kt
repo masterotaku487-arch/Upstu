@@ -82,12 +82,12 @@ fun BatchEditPanel(vm: EditorViewModel) {
     ) {
         Box(Modifier.fillMaxWidth().height(50.dp).padding(horizontal = 12.dp)) {
             Text(
-                if (clip.id in vm.captions) "Edit captions" else "Batch edit",
+                if (clip.id in vm.captions) "Editar legendas" else "Edição em lote",
                 style = Type.BodyStrong.copy(fontSize = 16.sp, color = Palette.DockText),
                 modifier = Modifier.align(Alignment.Center),
             )
             Box(Modifier.size(44.dp).align(Alignment.CenterEnd).clickable(onClick = ::done), contentAlignment = Alignment.Center) {
-                Glyph(LucideIcons.Check, Palette.Text, size = 26.dp, description = "Done")
+                Glyph(LucideIcons.Check, Palette.Text, size = 26.dp, description = "Concluído")
             }
         }
         Box(Modifier.fillMaxWidth().height(1.dp).background(Color(0xFF2E2E2E)))
@@ -105,8 +105,8 @@ fun BatchEditPanel(vm: EditorViewModel) {
         // what can be done to several lines at once
         Row(Modifier.fillMaxWidth().height(64.dp), horizontalArrangement = Arrangement.SpaceEvenly, verticalAlignment = Alignment.CenterVertically) {
             if (picking) {
-                BarItem(LucideIcons.X, "Cancel") { picking = false; picked = emptySet() }
-                BarItem(LucideIcons.Trash, if (picked.isEmpty()) "Delete" else "Delete (${picked.size})", enabled = picked.isNotEmpty()) {
+                BarItem(LucideIcons.X, "Cancelar") { picking = false; picked = emptySet() }
+                BarItem(LucideIcons.Trash, if (picked.isEmpty()) "Excluir" else "Delete (${picked.size})", enabled = picked.isNotEmpty()) {
                     val gone = picked.toList()
                     vm.edit { delete(gone) }
                     picking = false
@@ -114,7 +114,7 @@ fun BatchEditPanel(vm: EditorViewModel) {
                     if (clip.id in gone) vm.panel = null
                 }
             } else {
-                BarItem(LucideIcons.SquareCheckBig, "Select") { picking = true }
+                BarItem(LucideIcons.SquareCheckBig, "Selecionar") { picking = true }
             }
         }
     }

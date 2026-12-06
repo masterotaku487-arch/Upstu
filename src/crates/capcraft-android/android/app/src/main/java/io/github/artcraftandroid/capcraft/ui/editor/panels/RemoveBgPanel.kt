@@ -134,12 +134,12 @@ fun cutoutOn(vm: EditorViewModel, clip: ClipView): Boolean {
 fun RemoveBgPanel(vm: EditorViewModel) {
     val clip = vm.selectedClip ?: run { vm.panel = null; return }
     val scope = rememberCoroutineScope()
-    var progress by remember { mutableStateOf<Pair<String, Float>?>("Removing the background" to 0f) }
+    var progress by remember { mutableStateOf<Pair<String, Float>?>("Removendo o fundo" to 0f) }
     val listener = remember {
         object : SpeechListener {
             override fun onProgress(fraction: Float, stage: String) {
                 scope.launch(Dispatchers.Main) {
-                    progress = (if (stage == "download") "Downloading the model" else "Removing the background") to fraction
+                    progress = (if (stage == "download") "Baixando o modelo" else "Removendo o fundo") to fraction
                 }
             }
 
@@ -167,20 +167,20 @@ fun RemoveBgPanel(vm: EditorViewModel) {
             runCatching { s.removeBackground(clip.id, !wasOn, listener) }
                 .onFailure { e -> withContext(Dispatchers.Main) { vm.message = e.userMessage; vm.panel = null } }
         }
-        if (wasOn) vm.message = "Background restored"
+        if (wasOn) vm.message = "Fundo restaurado"
     }
     fun stop() {
         vm.session?.let { s -> scope.launch(Threads.commands) { runCatching { s.cancelBackground() } } }
         vm.panel = null
     }
-    PanelFrame("Auto removal", vm, height = 150.dp, onDone = ::stop) {
+    PanelFrame("Remoção automática", vm, height = 150.dp, onDone = ::stop) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 14.dp)) {
             val p = progress
             if (p != null && !wasOn) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text("${p.first}  ${(p.second * 100).roundToInt()}%", style = Type.Small.copy(color = Palette.Text), modifier = Modifier.weight(1f))
                     Text(
-                        "Cancel",
+                        "Cancelar",
                         style = Type.Small.copy(color = Palette.Text),
                         modifier = Modifier.clickable(onClick = ::stop).padding(8.dp),
                     )
@@ -279,16 +279,16 @@ fun ChromaPanel(vm: EditorViewModel) {
                 contentAlignment = Alignment.Center,
             ) { Glyph(LucideIcons.Crosshair, if (picking || chroma != null) Palette.Accent else Palette.DockText, size = 22.dp) }
             Spacer(Modifier.height(6.dp))
-            Text("Color picker", style = Type.Small.copy(fontSize = 12.sp, color = if (picking || chroma != null) Palette.Accent else Palette.TextSecondary))
+            Text("Seletor de cores", style = Type.Small.copy(fontSize = 12.sp, color = if (picking || chroma != null) Palette.Accent else Palette.TextSecondary))
         }
         Spacer(Modifier.height(12.dp))
         val on = chroma != null
-        ChromaSlider(vm, clip.id, "Intensity", "similarity", params.optDouble("similarity", 30.0).toFloat(), 1f..60f, on)
-        ChromaSlider(vm, clip.id, "Shadow", "softness", params.optDouble("softness", 10.0).toFloat(), 0f..50f, on)
-        ChromaSlider(vm, clip.id, "Feather edge", "feather", feather.toFloat(), 0f..100f, on) { v ->
+        ChromaSlider(vm, clip.id, "Intensidade", "Similaridade", params.optDouble("Similaridade", 30.0).toFloat(), 1f..60f, on)
+        ChromaSlider(vm, clip.id, "Sombra", "softness", params.optDouble("softness", 10.0).toFloat(), 0f..50f, on)
+        ChromaSlider(vm, clip.id, "Suavizar borda", "feather", feather.toFloat(), 0f..100f, on) { v ->
             setFeather(vm, clip.id, v.toDouble(), "chroma-feather")
         }
-        ChromaSlider(vm, clip.id, "Clean up edge", "spill", params.optDouble("spill", 50.0).toFloat(), 0f..100f, on)
+        ChromaSlider(vm, clip.id, "Limpar borda", "spill", params.optDouble("spill", 50.0).toFloat(), 0f..100f, on)
     }
 }
 

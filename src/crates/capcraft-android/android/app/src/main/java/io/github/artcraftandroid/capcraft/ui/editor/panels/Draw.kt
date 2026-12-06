@@ -84,18 +84,18 @@ object Drawing {
 private class Brush(val key: String, val name: String, val pattern: Boolean = false)
 
 private val BRUSHES = listOf(
-    Brush("pen", "Pen"),
-    Brush("marker", "Marker"),
-    Brush("glow", "Glow"),
-    Brush("outline", "Outline"),
-    Brush("dashed", "Dashed"),
-    Brush("dotted", "Dotted"),
+    Brush("pen", "Caneta"),
+    Brush("marker", "Marcador"),
+    Brush("glow", "Brilho"),
+    Brush("outline", "Contorno"),
+    Brush("dashed", "Tracejado"),
+    Brush("dotted", "Pontilhado"),
     Brush("chalk", "Chalk"),
     Brush("arrow", "Arrow"),
     Brush("hearts", "Hearts", pattern = true),
     Brush("stars", "Stars", pattern = true),
     Brush("bubbles", "Bubbles", pattern = true),
-    Brush("rainbow", "Rainbow", pattern = true),
+    Brush("rainbow", "Arco-íris", pattern = true),
 )
 
 /** [stroke]'s points scaled to a [w] by [h] picture, as a path. */
@@ -329,9 +329,9 @@ fun DrawPanel(vm: EditorViewModel) {
             if (file == null) vm.message = "Could not keep the drawing" else vm.addDrawing(file)
         }
     }
-    PanelFrame("Draw", vm, height = 290.dp, titleOnTop = true, header = {
+    PanelFrame("Desenhar", vm, height = 290.dp, titleOnTop = true, header = {
         Row(Modifier.padding(start = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-            listOf("Basic", "Pattern").forEachIndexed { i, name ->
+            listOf("Básico", "Padrão").forEachIndexed { i, name ->
                 Text(
                     name,
                     style = Type.Body.copy(
@@ -346,7 +346,7 @@ fun DrawPanel(vm: EditorViewModel) {
             Box(
                 Modifier.size(40.dp).clickable(enabled = Drawing.strokes.isNotEmpty()) { Drawing.strokes.removeAt(Drawing.strokes.lastIndex) },
                 contentAlignment = Alignment.Center,
-            ) { Glyph(LucideIcons.Undo2, if (Drawing.strokes.isEmpty()) Palette.Disabled else Palette.DockText, size = 20.dp, description = "Undo the last stroke") }
+            ) { Glyph(LucideIcons.Undo2, if (Drawing.strokes.isEmpty()) Palette.Disabled else Palette.DockText, size = 20.dp, description = "Desfazer o último traço") }
         }
     }, onDone = ::finish) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 14.dp)) {
@@ -366,7 +366,7 @@ fun DrawPanel(vm: EditorViewModel) {
                 Drawing.erasing = false
             }
             Row(Modifier.fillMaxWidth().padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-                listOf("Size", "Opacity").forEachIndexed { i, name ->
+                listOf("Tamanho", "Opacidade").forEachIndexed { i, name ->
                     Text(
                         name,
                         style = Type.Small.copy(fontSize = 13.sp, color = if (i == setting) Palette.Accent else Palette.TextSecondary),
@@ -379,11 +379,11 @@ fun DrawPanel(vm: EditorViewModel) {
                     Box(
                         Modifier.size(44.dp, 32.dp).background(if (!Drawing.erasing) Color(0xFF4A4A4A) else Color.Transparent).clickable { Drawing.erasing = false },
                         contentAlignment = Alignment.Center,
-                    ) { Glyph(LucideIcons.Pencil, if (!Drawing.erasing) Palette.Accent else Palette.DockText, size = 17.dp, description = "Pen") }
+                    ) { Glyph(LucideIcons.Pencil, if (!Drawing.erasing) Palette.Accent else Palette.DockText, size = 17.dp, description = "Caneta") }
                     Box(
                         Modifier.size(44.dp, 32.dp).background(if (Drawing.erasing) Color(0xFF4A4A4A) else Color.Transparent).clickable { Drawing.erasing = true },
                         contentAlignment = Alignment.Center,
-                    ) { Glyph(LucideIcons.Eraser, if (Drawing.erasing) Palette.Accent else Palette.DockText, size = 17.dp, description = "Eraser") }
+                    ) { Glyph(LucideIcons.Eraser, if (Drawing.erasing) Palette.Accent else Palette.DockText, size = 17.dp, description = "Borracha") }
                 }
             }
             if (setting == 0) {

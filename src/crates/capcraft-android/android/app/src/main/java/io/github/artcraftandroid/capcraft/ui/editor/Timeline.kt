@@ -643,7 +643,7 @@ fun Timeline(vm: EditorViewModel, modifier: Modifier) {
                         }
                     }
                 }
-                listOfNotNull(layout.addAudioRow?.let { it to "Add audio" }, layout.addTextRow?.let { it to "Add text" }).forEach { (r, text) ->
+                listOfNotNull(layout.addAudioRow?.let { it to "Adicionar áudio" }, layout.addTextRow?.let { it to "Adicionar texto" }).forEach { (r, text) ->
                     drawRect(Palette.HintRow, r.topLeft, r.size)
                     val s = 14 * dp
                     translate(r.left + 7 * dp, r.top + (r.height - s) / 2) {
@@ -654,7 +654,7 @@ fun Timeline(vm: EditorViewModel, modifier: Modifier) {
                     val tile = layout.hintTile(r)
                     if (tile.right > 0) {
                         drawRoundRect(Palette.HintRow, tile.topLeft, tile.size, CornerRadius(3 * dp))
-                        val icon = if (text == "Add audio") hintNote else hintText
+                        val icon = if (text == "Adicionar áudio") hintNote else hintText
                         val t = 16 * dp
                         translate(tile.left + (tile.width - t) / 2, tile.top + (tile.height - t) / 2) {
                             with(icon) { draw(Size(t, t), colorFilter = androidx.compose.ui.graphics.ColorFilter.tint(Palette.HintIcon)) }

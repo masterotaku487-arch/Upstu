@@ -35,7 +35,7 @@ private val LENGTHS = listOf(15 to "15s", 30 to "30s", 60 to "1 min", 180 to "3 
 fun AutoHighlightPanel(vm: EditorViewModel) {
     var length by remember { mutableIntStateOf(30) }
     var working by remember { mutableStateOf(false) }
-    PanelFrame("Auto highlight", vm, height = 260.dp) {
+    PanelFrame("Destaques automáticos", vm, height = 260.dp) {
         Text(
             "Keeps the liveliest moments, found by their sound, and cuts the rest. Undo brings it all back.",
             style = Type.Small,
@@ -54,7 +54,7 @@ fun AutoHighlightPanel(vm: EditorViewModel) {
         }
         Spacer(Modifier.height(14.dp))
         Box(Modifier.padding(horizontal = 16.dp)) {
-            WideButton(if (working) "Listening" else "Make highlights", !working) {
+            WideButton(if (working) "Ouvindo" else "Make highlights", !working) {
                 working = true
                 val before = vm.timeline?.revision
                 vm.edit(settled = {

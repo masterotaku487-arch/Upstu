@@ -82,7 +82,7 @@ fun BeatsPanel(vm: EditorViewModel) {
             finding = false
             when {
                 found == null -> vm.message = "Could not read the sound"
-                found.isEmpty() -> vm.message = "No beats found"
+                found.isEmpty() -> vm.message = "Nenhuma batida encontrada"
                 else -> vm.setBeats(clip.mediaId, found.map { it / 1e6 })
             }
         }
@@ -115,7 +115,7 @@ fun BeatsPanel(vm: EditorViewModel) {
                 Glyph(if (deleting) LucideIcons.Minus else LucideIcons.Plus, Color.Black, size = 16.dp)
                 Spacer(Modifier.width(6.dp))
                 Text(
-                    if (deleting) "Delete beat" else "Add beat",
+                    if (deleting) "Excluir batida" else "Adicionar batida",
                     style = Type.Body.copy(color = Color.Black, fontSize = 14.sp, fontWeight = FontWeight.SemiBold),
                 )
             }

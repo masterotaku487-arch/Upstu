@@ -98,9 +98,9 @@ private fun optsOf(line: String): List<Opt> = line.split(';').map { it.trim() }.
 }.distinctBy { it.key }
 
 private val LABELS = mapOf(
-    TEXT to "Words", "hl" to "Highlight", "tc" to "Corner tag", "sub" to "Subtitle", "label_x" to "Label at", "bg" to "Background",
+    TEXT to "Words", "hl" to "Highlight", "tc" to "Corner tag", "sub" to "Subtitle", "label_x" to "Label at", "bg" to "Fundo",
     "ticks" to "Times (s)", "others" to "Other items", "pick" to "Picture", "cell" to "Dot size", "y" to "Height", "x" to "Across",
-    "at" to "At (s)", "to" to "Values", "from" to "From", "push" to "Push in", "dark" to "Darken", "pos" to "Place", "count" to "Count",
+    "at" to "At (s)", "to" to "Values", "from" to "From", "push" to "Push in", "dark" to "Darken", "pos" to "Posição", "count" to "Count",
 )
 
 private fun labelOf(key: String, hint: String = ""): String {
@@ -164,7 +164,7 @@ internal fun colourName(hex: String): String = when (hex.lowercase()) {
     "#ffd60a" -> "Yellow"
     "#ff9230" -> "Orange"
     "#ee2222" -> "Red"
-    "#ff4fa3" -> "Pink"
+    "#ff4fa3" -> "Rosa"
     "#7c5cff" -> "Purple"
     "#0a84ff" -> "Blue"
     "#34c759", "#22c55e" -> "Green"
@@ -270,7 +270,7 @@ fun ReelFxPanel(vm: EditorViewModel) {
                 info?.let { Text(it.desc, style = Type.Small.copy(color = Palette.TextSecondary, fontSize = 12.sp), maxLines = 2, overflow = TextOverflow.Ellipsis) }
                 if (!layer) {
                     ValueSlider(e.optDouble("start").toFloat(), 0f..lengthS.toFloat(), { "%.1fs".format(it) },
-                        { v -> change("reelfx-start") { it.put("start", v.toDouble().coerceAtMost(it.optDouble("end") - 0.2)) } }, { vm.endGesture() }, title = "Start")
+                        { v -> change("reelfx-start") { it.put("start", v.toDouble().coerceAtMost(it.optDouble("end") - 0.2)) } }, { vm.endGesture() }, title = "Iniciar")
                     ValueSlider(e.optDouble("end").toFloat(), 0f..lengthS.toFloat(), { "%.1fs".format(it) },
                         { v -> change("reelfx-end") { it.put("end", v.toDouble().coerceAtLeast(it.optDouble("start") + 0.2)) } }, { vm.endGesture() }, title = "End")
                 }
@@ -531,7 +531,7 @@ fun ReelWordsBox(vm: EditorViewModel) {
             )
             Spacer(Modifier.height(10.dp))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                Chip("Done", true) { vm.endGesture(); ReelWords.open = false }
+                Chip("Concluído", true) { vm.endGesture(); ReelWords.open = false }
             }
         }
     }

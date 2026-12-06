@@ -75,9 +75,9 @@ fun AudioEffectsPanel(vm: EditorViewModel) {
         vm.patch(clip.id, JSONObject().put("filters", next))
     }
 
-    PanelFrame("Audio effects", vm, tall = true, titleOnTop = true, header = {
+    PanelFrame("Efeitos de áudio", vm, tall = true, titleOnTop = true, header = {
         Row(Modifier.padding(start = 6.dp), verticalAlignment = Alignment.CenterVertically) {
-            listOf("Voice filters", "Voice characters").forEachIndexed { i, name ->
+            listOf("Filtros de voz", "Características da voz").forEachIndexed { i, name ->
                 val on = i == tab && query.isBlank()
                 androidx.compose.foundation.layout.Column(
                     Modifier.clickable {
@@ -103,18 +103,18 @@ fun AudioEffectsPanel(vm: EditorViewModel) {
     }) {
         Row(Modifier.fillMaxWidth().height(48.dp).padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
             if (searching) {
-                Box(Modifier.weight(1f)) { SearchField(query, { query = it }, "Search audio effects", autoFocus = true) }
+                Box(Modifier.weight(1f)) { SearchField(query, { query = it }, "Pesquisar efeitos de áudio", autoFocus = true) }
                 Text(
-                    "Cancel",
+                    "Cancelar",
                     style = Type.Body.copy(color = Palette.DockText),
                     modifier = Modifier.clickable { query = ""; searching = false }.padding(horizontal = 10.dp, vertical = 8.dp),
                 )
             } else {
                 Box(Modifier.size(32.dp).clickable { searching = true }, contentAlignment = Alignment.Center) {
-                    Glyph(LucideIcons.Search, Palette.DockText, size = 18.dp, description = "Search audio effects")
+                    Glyph(LucideIcons.Search, Palette.DockText, size = 18.dp, description = "Pesquisar efeitos de áudio")
                 }
                 Box(Modifier.padding(horizontal = 10.dp).size(1.dp, 18.dp).background(Color(0xFF444444)))
-                Text("All", style = Type.BodyStrong.copy(color = Palette.Text, fontSize = 15.sp))
+                Text("Todos", style = Type.BodyStrong.copy(color = Palette.Text, fontSize = 15.sp))
             }
         }
         LazyVerticalGrid(

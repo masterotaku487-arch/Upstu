@@ -77,14 +77,14 @@ fun ArrangeLayersPanel(vm: EditorViewModel) {
         if (moving.id != target.id) vm.edit(select = { moving.id }) { arrange(moving.id, target.id, above) }
     }
 
-    PanelFrame("Arrange layers", vm, height = 216.dp, titleOnTop = true) {
+    PanelFrame("Organizar camadas", vm, height = 216.dp, titleOnTop = true) {
         Box(Modifier.fillMaxWidth().weight(1f)) {
             Column(Modifier.fillMaxSize()) {
                 Row(
                     Modifier.padding(start = 16.dp, top = 10.dp).clickable { menu = !menu }.padding(vertical = 6.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text(if (textOnly) "Text and stickers" else "All", style = Type.Body.copy(color = Palette.Text))
+                    Text(if (textOnly) "Texto e adesivos" else "Todos", style = Type.Body.copy(color = Palette.Text))
                     Spacer(Modifier.width(4.dp))
                     Glyph(if (menu) LucideIcons.ChevronUp else LucideIcons.ChevronDown, Palette.Text, size = 14.dp)
                 }
@@ -137,7 +137,7 @@ fun ArrangeLayersPanel(vm: EditorViewModel) {
                 Column(
                     Modifier.padding(start = 8.dp, top = 44.dp).width(190.dp).clip(RoundedCornerShape(8.dp)).background(Color(0xFF333333)),
                 ) {
-                    listOf(true to "Text and stickers", false to "All").forEach { (only, name) ->
+                    listOf(true to "Texto e adesivos", false to "Todos").forEach { (only, name) ->
                         Row(
                             Modifier.fillMaxWidth().clickable { textOnly = only; menu = false }.padding(horizontal = 14.dp, vertical = 12.dp),
                             verticalAlignment = Alignment.CenterVertically,
@@ -166,10 +166,10 @@ private fun LayerTile(vm: EditorViewModel, c: ClipView, picked: Boolean, modifie
     @Suppress("UNUSED_VARIABLE") val thumbs = Thumbs.version.intValue
     val sticker = c.kind == "image" && vm.rowOf(c.id)?.kind == RowKind.TEXT
     val label = when {
-        c.kind == "text" -> "Text"
+        c.kind == "text" -> "Texto"
         c.kind == "shape" -> "Shape"
         sticker -> "Sticker"
-        else -> "Overlay"
+        else -> "Sobreposição"
     }
     val bitmap = when {
         c.kind == "text" || c.kind == "shape" -> null

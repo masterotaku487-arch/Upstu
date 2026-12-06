@@ -131,7 +131,7 @@ fun ExportScreen(vm: EditorViewModel, onClose: () -> Unit, onHome: () -> Unit) {
                     }
                 }
                 val uri = made.getOrNull()?.let { withContext(Dispatchers.IO) { publishLive(context, it) } }
-                stage = if (uri != null) Stage.Done(uri) else Stage.Failed(made.exceptionOrNull()?.userMessage ?: "The photo could not be saved.")
+                stage = if (uri != null) Stage.Done(uri) else Stage.Failed(made.exceptionOrNull()?.userMessage ?: "Não foi possível salvar a foto.")
                 return@LaunchedEffect
             }
             val picture = withContext(Threads.preview) {
@@ -139,7 +139,7 @@ fun ExportScreen(vm: EditorViewModel, onClose: () -> Unit, onHome: () -> Unit) {
             }
             cover = picture
             val uri = picture?.let { withContext(Dispatchers.IO) { publishPhoto(context, it) } }
-            stage = if (uri != null) Stage.Done(uri) else Stage.Failed("The photo could not be saved.")
+            stage = if (uri != null) Stage.Done(uri) else Stage.Failed("Não foi possível salvar a foto.")
             return@LaunchedEffect
         }
         cover = withContext(Threads.preview) {
@@ -172,7 +172,7 @@ fun ExportScreen(vm: EditorViewModel, onClose: () -> Unit, onHome: () -> Unit) {
             }
 
             override fun onFailed(message: String, cancelled: Boolean) {
-                ExportService.finish(appContext, if (cancelled) null else "Export failed")
+                ExportService.finish(appContext, if (cancelled) null else "Falha na exportação")
                 scope.launch(Dispatchers.Main) {
                     if (cancelled) onClose() else stage = Stage.Failed(message)
                 }
@@ -228,7 +228,7 @@ fun ExportScreen(vm: EditorViewModel, onClose: () -> Unit, onHome: () -> Unit) {
             }
             Spacer(Modifier.weight(1f))
             if (stage is Stage.Done) {
-                Text("Done", style = Type.BodyStrong, modifier = Modifier.clickable(onClick = onHome).padding(12.dp))
+                Text("Concluído", style = Type.BodyStrong, modifier = Modifier.clickable(onClick = onHome).padding(12.dp))
             }
         }
         Column(Modifier.fillMaxWidth().weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
@@ -297,7 +297,7 @@ fun ExportScreen(vm: EditorViewModel, onClose: () -> Unit, onHome: () -> Unit) {
                     }
                 }
                 is Stage.Failed -> {
-                    Text("Export failed", style = Type.Title)
+                    Text("Falha na exportação", style = Type.Title)
                     Spacer(Modifier.height(8.dp))
                     Text(st.message, style = Type.Small.copy(textAlign = TextAlign.Center), modifier = Modifier.padding(horizontal = 32.dp))
                     Spacer(Modifier.height(20.dp))

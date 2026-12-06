@@ -188,39 +188,39 @@ private class Shortcut(val id: String, val label: String, val icon: ImageVector,
  * record hands over to the phone's camera; Audio tools opens a list of its own.
  */
 private val SHORTCUTS = listOf(
-    Shortcut("autocut", "AutoCut", LucideIcons.Clapperboard, videoOnly = false),
-    Shortcut("collage", "Collage", LucideIcons.LayoutTemplate, videoOnly = false),
-    Shortcut("retouch", "Retouch", LucideIcons.Smile, videoOnly = false),
-    Shortcut("phototools", "Photo tools", LucideIcons.Image, videoOnly = false),
-    Shortcut("camera", "Shoot and record", LucideIcons.Camera),
-    Shortcut("enhance", "Auto enhance", LucideIcons.WandSparkles, videoOnly = false),
-    Shortcut("cover", "Cover maker", LucideIcons.ImagePlay),
-    Shortcut("captions", "Auto captions", LucideIcons.Captions),
-    Shortcut("removebg", "Remove background", LucideIcons.UserRoundX, videoOnly = false),
-    Shortcut("speed", "Adjust speed", LucideIcons.Gauge),
-    Shortcut("audiotools", "Audio tools", LucideIcons.AudioLines),
-    Shortcut("highlight", "Auto highlight", LucideIcons.Sparkles),
-    Shortcut("screen", "Screen record", LucideIcons.Film),
-    Shortcut("reel", "Reel to template", LucideIcons.LayoutTemplate),
-    Shortcut("templates", "Templates", LucideIcons.Sparkles),
+    Shortcut("autocut", "Corte automático", LucideIcons.Clapperboard, videoOnly = false),
+    Shortcut("collage", "Colagem", LucideIcons.LayoutTemplate, videoOnly = false),
+    Shortcut("retouch", "Retoque", LucideIcons.Smile, videoOnly = false),
+    Shortcut("phototools", "Ferramentas de foto", LucideIcons.Image, videoOnly = false),
+    Shortcut("camera", "Filmar e gravar", LucideIcons.Camera),
+    Shortcut("enhance", "Melhoria automática", LucideIcons.WandSparkles, videoOnly = false),
+    Shortcut("cover", "Criador de capas", LucideIcons.ImagePlay),
+    Shortcut("captions", "Legendas automáticas", LucideIcons.Captions),
+    Shortcut("removebg", "Remover fundo", LucideIcons.UserRoundX, videoOnly = false),
+    Shortcut("speed", "Ajustar velocidade", LucideIcons.Gauge),
+    Shortcut("audiotools", "Ferramentas de áudio", LucideIcons.AudioLines),
+    Shortcut("highlight", "Destaques automáticos", LucideIcons.Sparkles),
+    Shortcut("screen", "Gravar tela", LucideIcons.Film),
+    Shortcut("reel", "Vídeo para modelo", LucideIcons.LayoutTemplate),
+    Shortcut("templates", "Modelos", LucideIcons.Sparkles),
 )
 
 /** Photo tools' list: each a tool, with what it does in a line. */
 private val PHOTO_TOOLS = listOf(
-    Triple("collage", "Collage", "Lay two to nine photos or videos out together."),
-    Triple("objects", "Remove objects", "Take people or things out of a photo."),
-    Triple("finecut", "Fine cutout", "Cut bare branches and other fine things from the sky."),
-    Triple("lightpeople", "Light people", "Give people the light they want."),
+    Triple("collage", "Colagem", "Lay two to nine photos or videos out together."),
+    Triple("objects", "Remover objetos", "Take people or things out of a photo."),
+    Triple("finecut", "Recorte preciso", "Cut bare branches and other fine things from the sky."),
+    Triple("lightpeople", "Iluminar pessoas", "Give people the light they want."),
     Triple("lighting", "Smart lighting", "Brighten a dark photo in one tap."),
     Triple("framecapture", "Frame capture", "Keep a still from a video as a photo."),
 )
 
 /** Audio tools' list: each a tool the picked video opens on, with what it does in a line. */
 private val AUDIO_TOOLS = listOf(
-    Triple("record", "Record", "Speak over a video as it plays."),
-    Triple("noise", "Reduce noise", "Quiet the hiss and hum behind a voice."),
-    Triple("enhancevoice", "Enhance voice", "Make a voice clearer and closer."),
-    Triple("extract", "Extract audio", "Take a video's sound out as a clip of its own."),
+    Triple("record", "Gravar", "Speak over a video as it plays."),
+    Triple("noise", "Reduzir ruído", "Quiet the hiss and hum behind a voice."),
+    Triple("enhancevoice", "Melhorar voz", "Make a voice clearer and closer."),
+    Triple("extract", "Extrair áudio", "Take a video's sound out as a clip of its own."),
 )
 
 @Composable
@@ -398,7 +398,7 @@ fun HomeScreen(
         capture = uri
         runCatching { camera.launch(uri) }.onFailure {
             capture = null
-            message = "There is no camera app to record with"
+            message = "Não há um aplicativo de câmera para gravar"
         }
     }
 
@@ -407,13 +407,13 @@ fun HomeScreen(
         val data = answer.data
         if (answer.resultCode == android.app.Activity.RESULT_OK && data != null) {
             runCatching { io.github.artcraftandroid.capcraft.engine.ScreenRecordService.start(homeContext, answer.resultCode, data, mic = true) }
-                .onSuccess { message = "Recording. Stop it in the notification" }
+                .onSuccess { message = "Gravando. Pare pela notificação" }
                 .onFailure { message = it.userMessage }
         }
     }
     fun askScreen() {
         val manager = homeContext.getSystemService(android.media.projection.MediaProjectionManager::class.java)
-        runCatching { consent.launch(manager.createScreenCaptureIntent()) }.onFailure { message = "This phone cannot record its screen" }
+        runCatching { consent.launch(manager.createScreenCaptureIntent()) }.onFailure { message = "Este celular não pode gravar a tela" }
     }
     // the microphone and the notification its Stop is on, asked for first; refused, it records without sound
     val recordAllowed = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { askScreen() }
@@ -556,14 +556,14 @@ fun HomeScreen(
         }
 
         if (audioTools) {
-            ToolsSheet("Audio tools", AUDIO_TOOLS, onClose = { audioTools = false }) { id ->
+            ToolsSheet("Ferramentas de áudio", AUDIO_TOOLS, onClose = { audioTools = false }) { id ->
                 audioTools = false
                 shortcut(id, videoOnly = true)
             }
         }
         if (builtins) {
             val list = remember { runCatching { io.github.artcraftandroid.capcraft.core.builtinTemplates() }.getOrDefault(emptyList()) }
-            ToolsSheet("Templates", list.map { Triple("tpl:" + it.id, it.name, it.line + " " + if (it.places == 1u) "1 photo." else "${it.places} photos.") }, onClose = { builtins = false }) { id ->
+            ToolsSheet("Modelos", list.map { Triple("tpl:" + it.id, it.name, it.line + " " + if (it.places == 1u) "1 photo." else "${it.places} photos.") }, onClose = { builtins = false }) { id ->
                 builtins = false
                 scope.launch {
                     runCatching {
@@ -576,7 +576,7 @@ fun HomeScreen(
             }
         }
         if (photoTools) {
-            ToolsSheet("Photo tools", PHOTO_TOOLS, onClose = { photoTools = false }) { id ->
+            ToolsSheet("Ferramentas de foto", PHOTO_TOOLS, onClose = { photoTools = false }) { id ->
                 photoTools = false
                 val kinds = when (id) {
                     "collage" -> io.github.artcraftandroid.capcraft.ui.common.MediaKinds.BOTH
@@ -596,10 +596,10 @@ fun HomeScreen(
                         .navigationBarsPadding().padding(bottom = 12.dp),
                 ) {
                     Box(Modifier.align(Alignment.CenterHorizontally).padding(vertical = 8.dp).size(36.dp, 4.dp).clip(RoundedCornerShape(2.dp)).background(Home.Grabber))
-                    SheetRow(LucideIcons.Clapperboard, "Edit this video") { sharedVideo = null; startProject(listOf(video), null) }
-                    SheetRow(LucideIcons.LayoutTemplate, "Make a template from it") { sharedVideo = null; startProject(listOf(video), "reel") }
+                    SheetRow(LucideIcons.Clapperboard, "Editar este vídeo") { sharedVideo = null; startProject(listOf(video), null) }
+                    SheetRow(LucideIcons.LayoutTemplate, "Criar um modelo a partir dele") { sharedVideo = null; startProject(listOf(video), "reel") }
                     Text(
-                        "A template keeps its cuts, transitions, moves and sound, for your own photos and videos to go in. It is read on this phone.",
+                        "Um modelo mantém seus cortes, transições, movimentos e som para você inserir suas próprias fotos e vídeos. Tudo é processado neste celular.",
                         style = ink(12f, color = Home.Muted), modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
                     )
                 }
@@ -609,7 +609,7 @@ fun HomeScreen(
             val picked = managing.orEmpty()
             HomeConfirm(
                 text = "Move ${picked.size} project${if (picked.size == 1) "" else "s"} to the Trash? They're kept there for 30 days.",
-                confirm = "Move",
+                confirm = "Mover",
                 onDismiss = { deletingMany = false },
             ) {
                 deletingMany = false
@@ -658,8 +658,8 @@ fun HomeScreen(
         }
         deleting?.let { p ->
             HomeConfirm(
-                text = "Move this project to the Trash? It's kept there for 30 days.",
-                confirm = "Move",
+                text = "Mover este projeto para a lixeira? Ele ficará lá por 30 dias.",
+                confirm = "Mover",
                 onDismiss = { deleting = null },
             ) {
                 deleting = null
@@ -679,7 +679,7 @@ fun HomeScreen(
                     trashMenu = null
                     scope.launch {
                         runCatching { withContext(Threads.commands) { restoreProject(p.path) } }
-                            .onSuccess { message = "Restored" }
+                            .onSuccess { message = "Restaurado" }
                             .onFailure { message = it.userMessage }
                         refresh++
                     }
@@ -689,8 +689,8 @@ fun HomeScreen(
         }
         purging?.let { p ->
             HomeConfirm(
-                text = "Delete this project for good? This can't be undone.",
-                confirm = "Delete",
+                text = "Excluir este projeto definitivamente? Esta ação não pode ser desfeita.",
+                confirm = "Excluir",
                 onDismiss = { purging = null },
             ) {
                 purging = null
@@ -726,15 +726,15 @@ private fun EditTab(
                 Row(Modifier.fillMaxWidth().height(48.dp).padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                     Spacer(Modifier.weight(1f))
                     Box(Modifier.size(44.dp).clip(RoundedCornerShape(22.dp)).clickable(onClick = onSearch), contentAlignment = Alignment.Center) {
-                        Glyph(LucideIcons.Search, Color.White, size = 24.dp, description = "Search projects")
+                        Glyph(LucideIcons.Search, Color.White, size = 24.dp, description = "Pesquisar projetos")
                     }
                 }
                 Spacer(Modifier.height(176.dp))
                 Column(Modifier.padding(horizontal = 16.dp).clickable(onClick = onNewVideo)) {
-                    Text("Ready when you are", style = ink(14f, color = Color.White.copy(alpha = 0.92f)))
+                    Text("Pronto quando você estiver", style = ink(14f, color = Color.White.copy(alpha = 0.92f)))
                     Spacer(Modifier.height(2.dp))
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Text("Make your next video", style = ink(21f, FontWeight.Bold, Color.White))
+                        Text("Faça seu próximo vídeo", style = ink(21f, FontWeight.Bold, Color.White))
                         Spacer(Modifier.width(6.dp))
                         Box(Modifier.size(18.dp).clip(RoundedCornerShape(4.dp)).background(Color.White.copy(alpha = 0.3f)), contentAlignment = Alignment.Center) {
                             Glyph(LucideIcons.ChevronRight, Color.White, size = 14.dp)
@@ -743,10 +743,10 @@ private fun EditTab(
                 }
                 Spacer(Modifier.height(16.dp))
                 Row(Modifier.fillMaxWidth().height(112.dp).padding(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    CreateCard("New video", Modifier.weight(1.7f), onNewVideo) {
+                    CreateCard("Novo vídeo", Modifier.weight(1.7f), onNewVideo) {
                         Glyph(LucideIcons.Plus, Home.OnInk, size = 18.dp)
                     }
-                    CreateCard("Edit photo", Modifier.weight(1f), onCaptions) {
+                    CreateCard("Editar foto", Modifier.weight(1f), onCaptions) {
                         Glyph(LucideIcons.Image, Home.OnInk, size = 16.dp)
                     }
                 }
@@ -767,7 +767,7 @@ private fun EditTab(
                     Modifier.align(Alignment.CenterEnd).padding(end = 16.dp).size(46.dp, 70.dp)
                         .clip(RoundedCornerShape(6.dp)).background(Home.More).clickable(onClick = onAllProjects),
                     contentAlignment = Alignment.Center,
-                ) { Glyph(LucideIcons.ChevronRight, Color.White, size = 24.dp, description = "All projects") }
+                ) { Glyph(LucideIcons.ChevronRight, Color.White, size = 24.dp, description = "Todos os projetos") }
             }
             Spacer(Modifier.height(12.dp))
         }
@@ -840,21 +840,14 @@ private fun ToolsSheet(title: String, tools: List<Triple<String, String, String>
             Box(
                 Modifier.size(52.dp).clip(androidx.compose.foundation.shape.CircleShape).background(Home.Round).clickable(onClick = onClose),
                 contentAlignment = Alignment.Center,
-            ) { Glyph(LucideIcons.X, Home.Ink, size = 20.dp, description = "Close") }
+            ) { Glyph(LucideIcons.X, Home.Ink, size = 20.dp, description = "Fechar") }
         }
     }
 }
 
 /** The photographs in the frames at the top of Edit. */
 private val HERO_PHOTOS = intArrayOf(
-    R.drawable.hero_lofoten,
-    R.drawable.hero_sunset,
-    R.drawable.hero_kingfisher,
-    R.drawable.hero_hongkong,
-    R.drawable.hero_lotus,
-    R.drawable.hero_wilderness,
-    R.drawable.hero_quebec,
-    R.drawable.hero_jezebel,
+    R.drawable.home_custom,
 ).toList()
 
 /**
@@ -981,7 +974,7 @@ private fun ProjectsTab(
                         Glyph(LucideIcons.Search, Home.Muted, size = 18.dp)
                         Spacer(Modifier.width(8.dp))
                         Box(Modifier.weight(1f), contentAlignment = Alignment.CenterStart) {
-                            if (query.isEmpty()) Text("Search projects", style = ink(15f, color = Home.Muted))
+                            if (query.isEmpty()) Text("Pesquisar projetos", style = ink(15f, color = Home.Muted))
                             BasicTextField(
                                 value = query,
                                 onValueChange = { query = it },
@@ -993,17 +986,17 @@ private fun ProjectsTab(
                         }
                     }
                     Text(
-                        "Cancel",
+                        "Cancelar",
                         style = ink(15f),
                         modifier = Modifier.clickable { query = ""; onSearching(false) }.padding(horizontal = 10.dp, vertical = 8.dp),
                     )
                 } else {
-                    Text("Projects", style = ink(22f, FontWeight.Bold), modifier = Modifier.weight(1f))
+                    Text("Projetos", style = ink(22f, FontWeight.Bold), modifier = Modifier.weight(1f))
                     Box(Modifier.size(44.dp).clip(RoundedCornerShape(22.dp)).clickable(onClick = onImport), contentAlignment = Alignment.Center) {
                         Glyph(LucideIcons.FolderOpen, Home.Ink, size = 22.dp, description = "Open a project file")
                     }
                     Box(Modifier.size(44.dp).clip(RoundedCornerShape(22.dp)).clickable { onSearching(true) }, contentAlignment = Alignment.Center) {
-                        Glyph(LucideIcons.Search, Home.Ink, size = 24.dp, description = "Search projects")
+                        Glyph(LucideIcons.Search, Home.Ink, size = 24.dp, description = "Pesquisar projetos")
                     }
                 }
             }
@@ -1042,7 +1035,7 @@ private fun ProjectsTab(
             }
             if (!projects.isNullOrEmpty()) {
                 Row(Modifier.fillMaxWidth().padding(start = 16.dp, top = 12.dp, bottom = 2.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    listOf("All", "Video", "Photo").forEachIndexed { i, name ->
+                    listOf("Todos", "Video", "Photo").forEachIndexed { i, name ->
                         Box(
                             Modifier.height(34.dp).clip(RoundedCornerShape(8.dp))
                                 .border(if (i == kind) 1.5.dp else 1.dp, if (i == kind) Home.Ink else Home.Hairline, RoundedCornerShape(8.dp))
@@ -1055,7 +1048,7 @@ private fun ProjectsTab(
                 Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp, top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text("$count project${if (count == 1) "" else "s"}", style = ink(16f, FontWeight.Medium), modifier = Modifier.weight(1f))
                     Text(
-                        if (managing == null) "Select" else "Done",
+                        if (managing == null) "Selecionar" else "Concluído",
                         style = ink(15f, color = Home.Muted),
                         modifier = Modifier.clickable { onManaging(if (managing == null) emptySet() else null) }.padding(8.dp),
                     )
@@ -1142,7 +1135,7 @@ private fun ProjectRow(p: ProjectSummary, ticked: Boolean?, onOpen: () -> Unit, 
         }
         if (ticked == null) {
             Box(Modifier.size(40.dp).clip(RoundedCornerShape(20.dp)).clickable(onClick = onMenu), contentAlignment = Alignment.Center) {
-                Glyph(LucideIcons.Ellipsis, Home.Muted, size = 20.dp, description = "More")
+                Glyph(LucideIcons.Ellipsis, Home.Muted, size = 20.dp, description = "Mais")
             }
         } else {
             Box(
@@ -1204,9 +1197,9 @@ private fun BottomBar(tab: Int, latest: ProjectSummary?, onTab: (Int) -> Unit) {
         Box(Modifier.fillMaxWidth().height(1.dp).background(Home.Hairline))
         Row(Modifier.fillMaxWidth().height(58.dp)) {
             listOf(
-                Triple("Edit", LucideIcons.Scissors, 0),
-                Triple("Projects", LucideIcons.Folder, 1),
-                Triple("Me", LucideIcons.UserRound, 2),
+                Triple("Editar", LucideIcons.Scissors, 0),
+                Triple("Projetos", LucideIcons.Folder, 1),
+                Triple("Eu", LucideIcons.UserRound, 2),
             ).forEach { (label, icon, i) ->
                 val on = tab == i
                 Column(
@@ -1258,7 +1251,7 @@ private fun MeTab(onLicences: () -> Unit, onAbout: () -> Unit, onCleared: (Strin
     if (clearing) {
         HomeConfirm(
             text = "Clear the cache? Previews and waveforms are made again when needed; projects are kept.",
-            confirm = "Clear",
+            confirm = "Limpar",
             onDismiss = { clearing = false },
         ) {
             clearing = false
@@ -1488,7 +1481,7 @@ private fun TrashSheet(p: ProjectSummary, onDismiss: () -> Unit, onRestore: () -
                 }
             }
             Box(Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 4.dp).height(1.dp).background(Home.Hairline))
-            SheetRow(LucideIcons.RotateCcw, "Restore", onRestore)
+            SheetRow(LucideIcons.RotateCcw, "Restaurar", onRestore)
             SheetRow(LucideIcons.Trash2, "Delete for good", onDelete)
         }
     }
@@ -1520,7 +1513,7 @@ private fun ProjectSheet(p: ProjectSummary, onDismiss: () -> Unit, onRename: () 
             SheetRow(LucideIcons.Copy, "Duplicate", onDuplicate)
             SheetRow(LucideIcons.LayoutTemplate, "Use as template", onTemplate)
             SheetRow(LucideIcons.Share2, "Export project file", onExport)
-            SheetRow(LucideIcons.Trash2, "Delete", onDelete)
+            SheetRow(LucideIcons.Trash2, "Excluir", onDelete)
         }
     }
 }
@@ -1548,7 +1541,7 @@ private fun RenameSheet(current: String, onDismiss: () -> Unit, onDone: (String)
             Box(Modifier.fillMaxWidth().height(50.dp), contentAlignment = Alignment.Center) {
                 Text("Rename", style = ink(16f, FontWeight.Bold))
                 Box(Modifier.align(Alignment.CenterEnd).size(40.dp).clickable(onClick = onDismiss), contentAlignment = Alignment.CenterEnd) {
-                    Glyph(LucideIcons.X, Home.Ink, size = 22.dp, description = "Close")
+                    Glyph(LucideIcons.X, Home.Ink, size = 22.dp, description = "Fechar")
                 }
             }
             Row(
@@ -1597,7 +1590,7 @@ private fun HomeConfirm(text: String, confirm: String, onDismiss: () -> Unit, on
                 Box(
                     Modifier.weight(1f).height(44.dp).clip(RoundedCornerShape(6.dp)).background(Home.Field).clickable(onClick = onDismiss),
                     contentAlignment = Alignment.Center,
-                ) { Text("Cancel", style = ink(15f, FontWeight.Medium)) }
+                ) { Text("Cancelar", style = ink(15f, FontWeight.Medium)) }
                 Box(
                     Modifier.weight(1f).height(44.dp).clip(RoundedCornerShape(6.dp)).background(Palette.Accent).clickable(onClick = onConfirm),
                     contentAlignment = Alignment.Center,

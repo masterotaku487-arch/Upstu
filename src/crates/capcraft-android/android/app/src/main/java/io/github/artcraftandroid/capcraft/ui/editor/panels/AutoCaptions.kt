@@ -69,11 +69,11 @@ private class CaptionLook(
 )
 
 private val CAPTION_LOOKS = listOf(
-    CaptionLook("Default"),
-    CaptionLook("Outline", stroke = "#000000"),
+    CaptionLook("Padrão"),
+    CaptionLook("Contorno", stroke = "#000000"),
     CaptionLook("Yellow", color = "#ffd60a", stroke = "#000000", family = "Montserrat", weight = 900),
     CaptionLook("Boxed", plate = "#000000"),
-    CaptionLook("Pink", plate = "#ff2d55"),
+    CaptionLook("Rosa", plate = "#ff2d55"),
     CaptionLook("Bold", shadow = true, family = "Anton", weight = 400),
     CaptionLook("Clean", color = "#000000", plate = "#ffffff"),
     CaptionLook("Soft", shadow = true, family = "Montserrat", weight = 700),
@@ -116,7 +116,7 @@ private fun dressCaptions(vm: EditorViewModel, look: CaptionLook): Boolean {
 fun CaptionTemplatesPanel(vm: EditorViewModel) {
     var chosen by remember { mutableIntStateOf(-1) }
     val any = remember(vm.timeline?.revision) { captionIds(vm).isNotEmpty() }
-    PanelFrame("Caption templates", vm, height = 260.dp) {
+    PanelFrame("Modelos de legenda", vm, height = 260.dp) {
         if (!any) {
             Text(
                 "Make captions first - with Auto captions, Enter captions or a caption file - then give them all a look here.",
@@ -188,13 +188,13 @@ fun AutoCaptionsSheet(vm: EditorViewModel, lyrics: Boolean = false) {
             override fun onProgress(fraction: Float, stage: String) {
                 scope.launch(Dispatchers.Main) {
                     val label = when (stage) {
-                        "download" -> "Downloading"
-                        "unpack" -> "Unpacking"
-                        "read" -> "Reading the sound"
-                        "load" -> "Loading"
+                        "download" -> "Baixando"
+                        "unpack" -> "Descompactando"
+                        "read" -> "Lendo o áudio"
+                        "load" -> "Carregando"
                         // lyrics: the voice parted from the music before it is heard
                         "work" -> "Separating the voice"
-                        else -> "Recognizing"
+                        else -> "Reconhecendo"
                     }
                     job = label to fraction
                 }
@@ -207,7 +207,7 @@ fun AutoCaptionsSheet(vm: EditorViewModel, lyrics: Boolean = false) {
                         vm.applyView(result)
                         dress()
                         vm.panel = null
-                        vm.message = "Captions added"
+                        vm.message = "Legendas adicionadas"
                     } else {
                         then = true
                         refresh++
@@ -227,12 +227,12 @@ fun AutoCaptionsSheet(vm: EditorViewModel, lyrics: Boolean = false) {
     fun generate() {
         val m = models.getOrNull(model) ?: return
         if (!m.downloaded) {
-            job = "Downloading" to 0f
+            job = "Baixando" to 0f
             runCatching { downloadSpeechModel(m.id, m.family, listener) }.onFailure { job = null; vm.message = it.userMessage }
             return
         }
         val s = vm.session ?: return
-        job = "Reading the sound" to 0f
+        job = "Lendo o áudio" to 0f
         scope.launch(Threads.commands) {
             runCatching {
                 if (lyrics) s.autoLyrics(m.id, replace && existing > 0, listener)
@@ -262,14 +262,14 @@ fun AutoCaptionsSheet(vm: EditorViewModel, lyrics: Boolean = false) {
                 .navigationBarsPadding().padding(horizontal = 16.dp).padding(bottom = 14.dp),
         ) {
             Box(Modifier.fillMaxWidth().height(54.dp), contentAlignment = Alignment.Center) {
-                Text(if (lyrics) "Auto lyrics" else "Auto captions", style = Type.BodyStrong.copy(fontSize = 17.sp, color = Palette.Text))
+                Text(if (lyrics) "Letras automáticas" else "Legendas automáticas", style = Type.BodyStrong.copy(fontSize = 17.sp, color = Palette.Text))
                 Box(
                     Modifier.align(Alignment.CenterEnd).size(40.dp).clickable {
                         if (job != null) runCatching { cancelSpeech() }
                         vm.panel = null
                     },
                     contentAlignment = Alignment.CenterEnd,
-                ) { Glyph(LucideIcons.X, Palette.Text, size = 24.dp, description = "Close") }
+                ) { Glyph(LucideIcons.X, Palette.Text, size = 24.dp, description = "Fechar") }
             }
             Card {
                 SheetRow(LucideIcons.ScanText, "Generate from", "All sound", chevron = false) {}
@@ -277,7 +277,7 @@ fun AutoCaptionsSheet(vm: EditorViewModel, lyrics: Boolean = false) {
             Spacer(Modifier.height(12.dp))
             Card {
                 val m = models.getOrNull(model)
-                SheetRow(LucideIcons.Languages, "Spoken language", m?.let(::languageOf) ?: "…", chevron = true, open = choosing) { choosing = !choosing }
+                SheetRow(LucideIcons.Languages, "Idioma falado", m?.let(::languageOf) ?: "…", chevron = true, open = choosing) { choosing = !choosing }
                 if (choosing) {
                     models.forEachIndexed { i, option ->
                         Row(
@@ -362,7 +362,7 @@ fun AutoCaptionsSheet(vm: EditorViewModel, lyrics: Boolean = false) {
             }
             Spacer(Modifier.height(8.dp))
             Text(
-                if (running != null) "Tap the cross to stop" else "Made on this phone; nothing is uploaded.",
+                if (running != null) "Tap the cross to stop" else "Feito neste celular; nada é enviado para a internet.",
                 style = Type.Tiny.copy(color = Palette.TextSecondary),
                 modifier = Modifier.align(Alignment.CenterHorizontally),
             )
@@ -404,8 +404,8 @@ private fun LookChip(l: CaptionLook, selected: Boolean, onClick: () -> Unit) {
             .clickable(onClick = onClick),
         contentAlignment = Alignment.Center,
     ) {
-        if (l.name == "Default") {
-            Text("Default", style = Type.Body.copy(color = Palette.Text))
+        if (l.name == "Padrão") {
+            Text("Padrão", style = Type.Body.copy(color = Palette.Text))
             return@Box
         }
         val colour = runCatching { Color(android.graphics.Color.parseColor(l.color)) }.getOrDefault(Color.White)

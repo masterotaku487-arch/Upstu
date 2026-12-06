@@ -35,6 +35,9 @@ const STICKER_SCALE: f64 = 0.35;
 /// engine's own default.
 pub(crate) const STILL_SECONDS: f64 = 5.0;
 
+/// Maximum number of independent audio lanes in one project.
+pub(crate) const MAX_AUDIO_TRACKS: usize = 15;
+
 /// What the monitor's picture is doing, which says which copy of each file
 /// a frame is read from.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, uniffi::Enum)]
@@ -664,6 +667,18 @@ impl MobileSession {
     pub fn add_audio(&self, media_id: String, at_us: i64) -> Result<TimelineView, MobileError> {
         let start = seconds(at_us).max(0.0);
         let length = self.media_length(&media_id);
+        let timeline = self.timeline();
+        let audio_lanes = lanes::rows(&timeline)
+            .iter()
+            .filter(|row| row.kind == RowKind::Audio)
+            .count();
+        if audio_lanes >= MAX_AUDIO_TRACKS
+            && lanes::free_lane(&timeline, RowKind::Audio, start, length).is_none()
+        {
+            return Err(format!(
+                "Limite de {MAX_AUDIO_TRACKS} faixas de áudio atingido"
+            ));
+        }
         self.place(RowKind::Audio, start, length, |track_id| Command::AddClip {
             media_id,
             track_id,

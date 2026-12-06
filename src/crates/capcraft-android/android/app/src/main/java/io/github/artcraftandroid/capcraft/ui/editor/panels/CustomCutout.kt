@@ -76,7 +76,7 @@ private val BRUSHES = listOf(
     Triple("smartBrush", "Quick brush", LucideIcons.WandSparkles),
     Triple("brush", "Brush", LucideIcons.Paintbrush),
     Triple("smartEraser", "Quick erase", LucideIcons.Sparkles),
-    Triple("eraser", "Eraser", LucideIcons.Eraser),
+    Triple("eraser", "Borracha", LucideIcons.Eraser),
 )
 
 /**
@@ -85,10 +85,10 @@ private val BRUSHES = listOf(
  */
 private fun readStrokes(vm: EditorViewModel, clipId: String) {
     val s = vm.session ?: return
-    CutoutBrush.reading = "Reading the stroke" to 0f
+    CutoutBrush.reading = "Lendo o traço" to 0f
     val listener = object : SpeechListener {
         override fun onProgress(fraction: Float, stage: String) {
-            CutoutBrush.reading = (if (stage == "download") "Downloading the brush model" else "Reading the stroke") to fraction
+            CutoutBrush.reading = (if (stage == "download") "Downloading the brush model" else "Lendo o traço") to fraction
         }
 
         override fun onDone(result: TimelineView?) {
@@ -121,7 +121,7 @@ fun CustomCutoutPanel(vm: EditorViewModel) {
     val listener = remember {
         object : SpeechListener {
             override fun onProgress(fraction: Float, stage: String) {
-                scope.launch(Dispatchers.Main) { progress = (if (stage == "download") "Downloading the model" else "Finding the subject") to fraction }
+                scope.launch(Dispatchers.Main) { progress = (if (stage == "download") "Baixando o modelo" else "Encontrando o objeto") to fraction }
             }
 
             override fun onDone(result: TimelineView?) {
@@ -144,13 +144,13 @@ fun CustomCutoutPanel(vm: EditorViewModel) {
     LaunchedEffect(clip.id) {
         if (cutoutOn(vm, clip)) return@LaunchedEffect
         val s = vm.session ?: return@LaunchedEffect
-        progress = "Finding the subject" to 0f
+        progress = "Encontrando o objeto" to 0f
         withContext(Threads.commands) {
             runCatching { s.removeBackground(clip.id, true, listener) }
                 .onFailure { e -> withContext(Dispatchers.Main) { progress = null; vm.message = e.userMessage } }
         }
     }
-    PanelFrame("Custom removal", vm, height = 200.dp) {
+    PanelFrame("Remoção personalizada", vm, height = 200.dp) {
         val p = progress ?: CutoutBrush.reading
         if (p != null) {
             Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 14.dp)) {
@@ -185,7 +185,7 @@ fun CustomCutoutPanel(vm: EditorViewModel) {
             label = { "${it.roundToInt()}%" },
             onChange = { CutoutBrush.size = it / 100f },
             onDone = {},
-            title = "Size",
+            title = "Tamanho",
         )
     }
 }

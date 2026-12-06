@@ -244,7 +244,7 @@ private fun MediaPickerPage(req: MediaRequest, onClose: () -> Unit, onDone: (Lis
         MediaKinds.VIDEO -> listOf("Videos")
         MediaKinds.IMAGE -> listOf("Photos")
         MediaKinds.BOTH -> listOf("Videos", "Photos")
-    } + listOfNotNull("Collage".takeIf { req.onCollage != null }, "Stock")
+    } + listOfNotNull("Colagem".takeIf { req.onCollage != null }, "Stock")
     var tab by remember { mutableIntStateOf(0) }
     var album by remember { mutableStateOf<Long?>(null) }
     var albums by remember { mutableStateOf(false) }
@@ -264,7 +264,7 @@ private fun MediaPickerPage(req: MediaRequest, onClose: () -> Unit, onDone: (Lis
     BackHandler { if (albums) albums = false else onClose() }
     val videos = tabs[tab] == "Videos"
     // the Collage tab shows photos and videos together, and picks several
-    val collage = tabs[tab] == "Collage"
+    val collage = tabs[tab] == "Colagem"
     val multiple = req.multiple || collage
     // photos from stock sites, fetched as they are added
     val stock = tabs[tab] == "Stock"
@@ -280,7 +280,7 @@ private fun MediaPickerPage(req: MediaRequest, onClose: () -> Unit, onDone: (Lis
     ) {
         Row(Modifier.fillMaxWidth().height(52.dp).padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(44.dp).clickable(onClick = onClose), contentAlignment = Alignment.Center) {
-                Glyph(LucideIcons.X, Color.White, size = 24.dp, description = "Close")
+                Glyph(LucideIcons.X, Color.White, size = 24.dp, description = "Fechar")
             }
             Spacer(Modifier.width(18.dp))
             Row(Modifier.clickable { albums = !albums }.padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -401,7 +401,7 @@ private fun MediaPickerPage(req: MediaRequest, onClose: () -> Unit, onDone: (Lis
                                 .padding(horizontal = 18.dp, vertical = 9.dp),
                         ) {
                             Text(
-                                if (ready) "Add (${chosen.size})" else "Add",
+                                if (ready) "Add (${chosen.size})" else "Adicionar",
                                 style = Type.BodyStrong.copy(color = if (ready) Color.White else Color(0xFF7FA9AD), fontSize = 14.sp),
                             )
                         }
@@ -526,7 +526,7 @@ private fun MediaPreview(item: Item, place: Int, multiple: Boolean, onClose: () 
         Box(
             Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(16.dp).clip(RoundedCornerShape(8.dp))
                 .background(Palette.Accent).clickable(onClick = onAdd).padding(horizontal = 22.dp, vertical = 10.dp),
-        ) { Text("Add", style = Type.BodyStrong.copy(color = Color.White, fontSize = 14.sp)) }
+        ) { Text("Adicionar", style = Type.BodyStrong.copy(color = Color.White, fontSize = 14.sp)) }
     }
 }
 

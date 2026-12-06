@@ -215,7 +215,7 @@ fun MaskPanel(vm: EditorViewModel) {
             Modifier.fillMaxWidth().weight(1f).horizontalScroll(rememberScrollState()).padding(horizontal = 6.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            MaskTile("None", shape < 0, adjust = false, onClick = { setMask(vm, clip.id, null, null) }) {
+            MaskTile("Nenhum", shape < 0, adjust = false, onClick = { setMask(vm, clip.id, null, null) }) {
                 Glyph(LucideIcons.Ban, Palette.DockText, size = 24.dp)
             }
             SHAPES.forEach { s ->
@@ -345,9 +345,9 @@ private fun outline(shape: Int, hw: Float, hh: Float, round: Float, reach: Float
 @Composable
 private fun MaskAdjust(vm: EditorViewModel, clipId: String, shape: Int, params: JSONObject, onClose: () -> Unit) {
     val tabs = when (shape) {
-        0 -> listOf("Position", "Rotate", "Feather")
-        3 -> listOf("Position", "Size", "Rotate", "Feather", "Round")
-        else -> listOf("Position", "Size", "Rotate", "Feather")
+        0 -> listOf("Posição", "Girar", "Feather")
+        3 -> listOf("Posição", "Tamanho", "Girar", "Feather", "Round")
+        else -> listOf("Posição", "Tamanho", "Girar", "Feather")
     }
     var tab by remember { mutableIntStateOf(0) }
     val name = tabs[tab.coerceAtMost(tabs.size - 1)]
@@ -373,20 +373,20 @@ private fun MaskAdjust(vm: EditorViewModel, clipId: String, shape: Int, params: 
             }
             Spacer(Modifier.weight(1f))
             Box(Modifier.size(44.dp).clickable(onClick = onClose), contentAlignment = Alignment.Center) {
-                Glyph(LucideIcons.CircleChevronDown, Palette.DockText, size = 22.dp, description = "Close")
+                Glyph(LucideIcons.CircleChevronDown, Palette.DockText, size = 22.dp, description = "Fechar")
             }
         }
         Column(Modifier.fillMaxWidth().height(110.dp), verticalArrangement = Arrangement.Center) {
             when (name) {
-                "Position" -> {
+                "Posição" -> {
                     RulerRow("X axis", num("x", 50.0) - 50, -50f..50f, { send("mask-x", "x", it + 50.0) }, vm::endGesture)
                     RulerRow("Y axis", 50 - num("y", 50.0), -50f..50f, { send("mask-y", "y", 50.0 - it) }, vm::endGesture)
                 }
-                "Size" -> {
+                "Tamanho" -> {
                     if (shape != 1) RulerRow("X axis", num("width", 60.0), 1f..200f, { send("mask-width", "width", it.toDouble()) }, vm::endGesture)
                     RulerRow("Y axis", num("height", 60.0), 1f..200f, { send("mask-height", "height", it.toDouble()) }, vm::endGesture)
                 }
-                "Rotate" -> RulerRow(null, num("rotation", 0.0), -180f..180f, { send("mask-rotation", "rotation", it.toDouble()) }, vm::endGesture, unit = "°")
+                "Girar" -> RulerRow(null, num("rotation", 0.0), -180f..180f, { send("mask-rotation", "rotation", it.toDouble()) }, vm::endGesture, unit = "°")
                 else -> {
                     // Feather, or the rectangle's corners
                     val key = if (name == "Round") "round" else "feather"
@@ -420,7 +420,7 @@ private fun MaskAdjust(vm: EditorViewModel, clipId: String, shape: Int, params: 
             ) {
                 Glyph(LucideIcons.RotateCcw, Palette.DockText, size = 18.dp)
                 Spacer(Modifier.width(8.dp))
-                Text("Reset", style = Type.Body.copy(color = Palette.DockText))
+                Text("Redefinir", style = Type.Body.copy(color = Palette.DockText))
             }
         }
     }

@@ -279,11 +279,11 @@ private val SOUNDS = listOf(
         s.tone(300.0, 1200.0, 0.02, 0.2, 0.4, env = decay(6.0))
     },
     // between shots
-    SoundFx("Tape stop", "Transitions", 1.0) { s ->
+    SoundFx("Tape stop", "Transições", 1.0) { s ->
         // a chord running down as a tape slows to a halt
         for (f in listOf(220.0, 277.0, 330.0)) s.tone(f, f / 12.0, level = 0.25, env = { t -> 1.0 - t * t })
     },
-    SoundFx("Rewind", "Transitions", 0.9) { s ->
+    SoundFx("Rewind", "Transições", 0.9) { s ->
         var phase = 0.0
         for (i in 0 until s.n) {
             val t = i.toDouble() / s.n
@@ -293,13 +293,13 @@ private val SOUNDS = listOf(
         }
         s.sweep(3000.0, 1500.0, 0.3) { t -> swell(t) * (0.5 + 0.5 * sin(t * 2 * PI * 7.0)) }
     },
-    SoundFx("Camera flash", "Transitions", 0.8) { s ->
+    SoundFx("Camera flash", "Transições", 0.8) { s ->
         // the charge whining up, then the flash
         s.tone(1800.0, 7000.0, 0.0, 0.6, 0.12, env = { t -> t })
         val at = (0.62 * RATE).toInt()
         for (i in at until s.n) s.out[i] += (s.noise() * exp(-(i - at) / (RATE * 0.01))).toFloat() * 0.8f
     },
-    SoundFx("Reverse swoosh", "Transitions", 0.9) { it.sweep(300.0, 4000.0, 0.9) { t -> t.pow(3.0) * (if (t > 0.97) (1 - t) / 0.03 else 1.0) } },
+    SoundFx("Reverse swoosh", "Transições", 0.9) { it.sweep(300.0, 4000.0, 0.9) { t -> t.pow(3.0) * (if (t > 0.97) (1 - t) / 0.03 else 1.0) } },
     // outdoors
     SoundFx("Rain", "Nature", 4.0) { s ->
         s.sweep(1500.0, 1800.0, 0.35) { t -> minOf(t * 8, 1.0, (1 - t) * 8) }
@@ -456,7 +456,7 @@ fun SoundFxPanel(vm: EditorViewModel) {
     var playing by remember { mutableStateOf<String?>(null) }
     val track = remember { arrayOfNulls<AudioTrack>(1) }
     DisposableEffect(Unit) { onDispose { track[0]?.release(); track[0] = null } }
-    val categories = remember { listOf("All") + SOUNDS.map { it.category }.distinct() }
+    val categories = remember { listOf("Todos") + SOUNDS.map { it.category }.distinct() }
     val shown = when {
         query.isNotBlank() -> SOUNDS.filter { it.name.contains(query.trim(), ignoreCase = true) }
         category == 0 -> SOUNDS
@@ -492,7 +492,7 @@ fun SoundFxPanel(vm: EditorViewModel) {
         }
     }
 
-    PanelFrame("Sound FX", vm, tall = true, titleOnTop = true, header = { SearchField(query, { query = it }, "Search sound effects") }) {
+    PanelFrame("Efeitos sonoros", vm, tall = true, titleOnTop = true, header = { SearchField(query, { query = it }, "Search sound effects") }) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 14.dp, vertical = 6.dp)) {
             listOf("Built in", "My sounds").forEachIndexed { i, label ->
                 val on = mine == (i == 1)

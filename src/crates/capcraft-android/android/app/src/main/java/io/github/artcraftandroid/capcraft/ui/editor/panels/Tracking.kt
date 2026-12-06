@@ -145,7 +145,7 @@ fun TrackingPanel(vm: EditorViewModel) {
                     Box(Modifier.align(Alignment.CenterStart).fillMaxWidth(running.coerceIn(0f, 1f)).height(46.dp).background(Palette.Accent.copy(alpha = 0.5f)))
                 }
                 Text(
-                    if (running == null) "Start" else "Stop",
+                    if (running == null) "Iniciar" else "Parar",
                     style = Type.BodyStrong.copy(fontSize = 16.sp, color = if (running == null) Palette.OnAccent else Palette.Text),
                 )
             }
@@ -188,7 +188,7 @@ fun CameraTrackingPanel(vm: EditorViewModel) {
             }
         }
     }
-    PanelFrame("Camera tracking", vm, height = 300.dp, titleOnTop = true) {
+    PanelFrame("Rastreamento da câmera", vm, height = 300.dp, titleOnTop = true) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp)) {
             Text("Select tracking subject", style = Type.Small.copy(color = Palette.TextSecondary, fontSize = 13.sp))
             Spacer(Modifier.height(10.dp))
@@ -199,7 +199,7 @@ fun CameraTrackingPanel(vm: EditorViewModel) {
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                     Glyph(LucideIcons.Crosshair, Palette.Accent, size = 20.dp)
-                    Text("Custom", style = Type.Small.copy(color = Palette.Accent, fontSize = 12.sp))
+                    Text("Personalizado", style = Type.Small.copy(color = Palette.Accent, fontSize = 12.sp))
                 }
             }
             Spacer(Modifier.height(6.dp))

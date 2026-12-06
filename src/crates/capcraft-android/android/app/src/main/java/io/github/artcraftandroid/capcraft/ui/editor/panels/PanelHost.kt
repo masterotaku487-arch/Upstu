@@ -200,7 +200,7 @@ fun PanelFrame(
             }
             Box(Modifier.then(if (header != null) Modifier.padding(end = 12.dp) else Modifier.weight(1f)), contentAlignment = Alignment.CenterEnd) {
                 Box(Modifier.size(44.dp).clickable(onClick = onDone), contentAlignment = Alignment.Center) {
-                    Glyph(LucideIcons.Check, Palette.DockText, size = 26.dp, description = "Done")
+                    Glyph(LucideIcons.Check, Palette.DockText, size = 26.dp, description = "Concluído")
                 }
             }
         }
@@ -521,8 +521,8 @@ fun ChoiceTile(
 private data class Curve(val name: String, val points: List<Pair<Double, Double>>?)
 
 private val CURVES = listOf(
-    Curve("None", null),
-    Curve("Custom", listOf(0.0 to 1.0, 0.25 to 1.0, 0.5 to 1.0, 0.75 to 1.0, 1.0 to 1.0)),
+    Curve("Nenhum", null),
+    Curve("Personalizado", listOf(0.0 to 1.0, 0.25 to 1.0, 0.5 to 1.0, 0.75 to 1.0, 1.0 to 1.0)),
     Curve("Montage", listOf(0.0 to 1.5, 0.25 to 1.0, 0.5 to 0.4, 0.75 to 1.0, 1.0 to 1.5)),
     Curve("Hero", listOf(0.0 to 1.0, 0.35 to 1.0, 0.5 to 0.2, 0.65 to 1.0, 1.0 to 1.0)),
     Curve("Bullet", listOf(0.0 to 2.0, 0.4 to 0.25, 0.6 to 0.25, 1.0 to 2.0)),
@@ -559,7 +559,7 @@ private fun SpeedPanel(vm: EditorViewModel, curve: Boolean) {
             Text("Change audio pitch", style = Type.Small.copy(color = Palette.DockText, fontSize = 13.sp), maxLines = 1)
         }
     }
-    PanelFrame(if (curve) "Curve" else "Speed", vm, height = if (sound) 200.dp else 230.dp, left = if (curve || !clip.audible || sound) null else pitch) {
+    PanelFrame(if (curve) "Curve" else "Velocidade", vm, height = if (sound) 200.dp else 230.dp, left = if (curve || !clip.audible || sound) null else pitch) {
         if (tab == 0) {
             var speed by remember(clip.id) { mutableFloatStateOf(clip.speed.toFloat()) }
             val sourceUs = (clip.durationUs * clip.speed).toLong()
@@ -615,7 +615,7 @@ private fun SpeedPanel(vm: EditorViewModel, curve: Boolean) {
                 Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 8.dp, vertical = 12.dp)) {
                     CURVES.forEach { c ->
                         val selected = if (c.points == null) current == null else current != null && sameCurve(current, c.points)
-                        ChoiceTile(if (selected && c.points != null) "Edit" else c.name, selected, onClick = {
+                        ChoiceTile(if (selected && c.points != null) "Editar" else c.name, selected, onClick = {
                             // a second tap on the chosen curve opens it for editing
                             if (selected && c.points != null) {
                                 editing = true
@@ -625,14 +625,14 @@ private fun SpeedPanel(vm: EditorViewModel, curve: Boolean) {
                                 JSONArray().apply { pts.forEach { (at, s) -> put(JSONObject().put("at", at).put("speed", s)) } }
                             } ?: JSONObject.NULL
                             vm.command(JSONObject().put("op", "setClipSpeedCurve").put("clipId", clip.id).put("curve", curve))
-                            if (c.name == "Custom") editing = true
+                            if (c.name == "Personalizado") editing = true
                         }) {
                             CurveGlyph(c.points)
                         }
                     }
                     // a curve edited away from every preset still shows, and opens
                     if (current != null && CURVES.none { it.points != null && sameCurve(current, it.points) }) {
-                        ChoiceTile("Edit", true, onClick = { editing = true }) { CurveGlyph(current) }
+                        ChoiceTile("Editar", true, onClick = { editing = true }) { CurveGlyph(current) }
                     }
                 }
             }
@@ -669,9 +669,9 @@ private fun CurveGlyph(points: List<Pair<Double, Double>>?) {
  * Slide multiply), by the name the engine keeps; the engine's last three follow.
  */
 private val BLENDS = listOf(
-    "normal" to "Normal", "screen" to "Filter", "darken" to "Darken", "overlay" to "Overlay", "multiply" to "Slide",
+    "normal" to "Normal", "screen" to "Filter", "darken" to "Darken", "overlay" to "Sobreposição", "multiply" to "Slide",
     "lighten" to "Lighten", "hardLight" to "Hard", "softLight" to "Soft", "linearBurn" to "Burn", "colorBurn" to "Color burn",
-    "colorDodge" to "Dodge", "add" to "Add", "difference" to "Difference", "exclusion" to "Exclusion",
+    "colorDodge" to "Dodge", "add" to "Adicionar", "difference" to "Difference", "exclusion" to "Exclusion",
 )
 
 /** The phone's own drawing of each mode, for its tile's sample (linear burn has none; multiply is nearest). */
@@ -900,7 +900,7 @@ fun SwitchRow(label: String, about: String, on: Boolean, onToggle: () -> Unit) {
 
 /** The sound cleaners the Volume panel offers, in the engine's packages. */
 private val CLEANERS = listOf(
-    Triple("concat.denoise", "Reduce noise", "Takes the hum and hiss out from behind the sound."),
+    Triple("concat.denoise", "Reduzir ruído", "Takes the hum and hiss out from behind the sound."),
 )
 
 /** The engine's loudness package, which Loudness adjustment sets on every clip with sound. */
@@ -937,7 +937,7 @@ fun CheckChip(label: String, on: Boolean, onClick: () -> Unit) {
 @Composable
 private fun OpacityPanel(vm: EditorViewModel) {
     val clip = vm.selectedClip ?: run { vm.panel = null; return }
-    PanelFrame("Opacity", vm, height = 170.dp) {
+    PanelFrame("Opacidade", vm, height = 170.dp) {
         Spacer(Modifier.height(40.dp))
         OpacitySlider(vm, clip, "opacity")
     }
@@ -1050,7 +1050,7 @@ private fun originalFrame(vm: EditorViewModel): Pair<Int, Int> {
 // ── Transitions ──
 
 /** The tab order for the engine's transition categories; any others follow. */
-private val TRANSITION_ORDER = listOf("Basic", "Dissolve", "Slide", "Wipe", "Zoom", "Spin", "Light", "Glitch")
+private val TRANSITION_ORDER = listOf("Básico", "Dissolve", "Slide", "Wipe", "Zoom", "Spin", "Light", "Glitch")
 
 /** A frame of a clip for a transition tile: its last when [end], else its first. */
 internal fun cutFrame(c: io.github.artcraftandroid.capcraft.core.ClipView, end: Boolean): android.graphics.Bitmap? = when (c.kind) {
@@ -1081,7 +1081,7 @@ private fun TransitionPanel(vm: EditorViewModel, clipId: String) {
     var query by remember { mutableStateOf("") }
     var tab by remember { mutableIntStateOf(0) }
     val categories = remember(packages) {
-        listOf("All") + packages.map { it.category }.distinct().sortedBy { TRANSITION_ORDER.indexOf(it).let { i -> if (i < 0) 99 else i } }
+        listOf("Todos") + packages.map { it.category }.distinct().sortedBy { TRANSITION_ORDER.indexOf(it).let { i -> if (i < 0) 99 else i } }
     }
     // the bookmark ahead of the tabs: the transitions kept by a long press
     val context = androidx.compose.ui.platform.LocalContext.current
@@ -1108,7 +1108,7 @@ private fun TransitionPanel(vm: EditorViewModel, clipId: String) {
         targets.forEach { batch.put(JSONObject().put("op", "updateClip").put("clipId", it).put("patch", JSONObject().put("transitionIn", value))) }
         vm.edit { applyBatch(batch.toString()) }
     }
-    PanelFrame("Transitions", vm, tall = !browsing, towering = browsing, titleOnTop = true, header = {
+    PanelFrame("Transições", vm, tall = !browsing, towering = browsing, titleOnTop = true, header = {
         SearchField(query, { query = it }, "Search transitions")
     }) {
         Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -1127,11 +1127,11 @@ private fun TransitionPanel(vm: EditorViewModel, clipId: String) {
         Box(Modifier.weight(1f).fillMaxWidth()) {
             val none = if (query.isBlank() && !keptTab) 1 else 0
             if (keptTab && query.isBlank() && shown.isEmpty()) {
-                Text("Press and hold one to keep it here", style = Type.Small, modifier = Modifier.align(Alignment.Center))
+                Text("Pressione e segure um item para mantê-lo aqui", style = Type.Small, modifier = Modifier.align(Alignment.Center))
             }
             ChoiceGrid(shown.size + none, Modifier.fillMaxSize()) { i ->
                 if (i < none) {
-                    GridTile("None", chosen == null, onClick = { chosen = null; applyTo(null, duration, false) }) {
+                    GridTile("Nenhum", chosen == null, onClick = { chosen = null; applyTo(null, duration, false) }) {
                         Glyph(LucideIcons.CircleSlash, Palette.TextSecondary, size = 26.dp)
                     }
                 } else {
@@ -1144,7 +1144,7 @@ private fun TransitionPanel(vm: EditorViewModel, clipId: String) {
                             browsing = false
                             applyTo(p.id, duration, false)
                         },
-                        onLongClick = { vm.message = if (Favorites.toggle(context, "transition", p.id)) "Added to favorites" else "Removed from favorites" },
+                        onLongClick = { vm.message = if (Favorites.toggle(context, "transition", p.id)) "Adicionado aos favoritos" else "Removido dos favoritos" },
                     ) {
                         TransitionGlyph(p.id, playing = true, from = from, to = to, modifier = Modifier.fillMaxSize())
                         if (p.id in kept) {
@@ -1164,14 +1164,14 @@ private fun TransitionPanel(vm: EditorViewModel, clipId: String) {
                         .background(Color(0xF2333333))
                         .clickable {
                             applyTo(chosen, duration, true)
-                            vm.message = "Applied to all"
+                            vm.message = "Aplicado a todos"
                         }
                         .padding(horizontal = 14.dp, vertical = 9.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Glyph(LucideIcons.Layers, Palette.Text, size = 16.dp)
                     Spacer(Modifier.width(6.dp))
-                    Text("Apply to all", style = Type.Body.copy(color = Palette.Text))
+                    Text("Aplicar a todos", style = Type.Body.copy(color = Palette.Text))
                 }
             }
         }

@@ -84,7 +84,7 @@ fun FineCutPanel(vm: EditorViewModel) {
     val clip = vm.selectedClip ?: run { vm.panel = null; return }
     if (clip.kind != "image") {
         vm.panel = null
-        vm.message = "This works on photos. Freeze a frame of the video first"
+        vm.message = "Isso funciona em fotos. Primeiro congele um quadro do vídeo."
         return
     }
     val scope = rememberCoroutineScope()
@@ -110,7 +110,7 @@ fun FineCutPanel(vm: EditorViewModel) {
             Fine.busy = false
         }
     }
-    PanelFrame("Fine cutout", vm, height = 330.dp, left = {
+    PanelFrame("Recorte preciso", vm, height = 330.dp, left = {
         if (Fine.back != null) {
             Text("Use sky", style = Type.Small.copy(color = Palette.DockText), modifier = Modifier.clickable { Fine.back = null }.padding(8.dp))
         }

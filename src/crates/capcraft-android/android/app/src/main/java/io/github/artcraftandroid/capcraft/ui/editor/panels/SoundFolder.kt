@@ -213,7 +213,7 @@ internal fun FolderSounds(vm: EditorViewModel, query: String, modifier: Modifier
         if (tree != null) {
             runCatching { SoundFolders.add(context, tree) }
                 .onSuccess { sounds = null; category = 0; reads++ }
-                .onFailure { vm.message = "Could not read that folder" }
+                .onFailure { vm.message = "Não foi possível ler essa pasta" }
         }
     }
 
@@ -230,7 +230,7 @@ internal fun FolderSounds(vm: EditorViewModel, query: String, modifier: Modifier
             player.setOnErrorListener { _, _, _ -> playing = null; true }
             player.prepareAsync()
             playing = s.uri
-        }.onFailure { playing = null; vm.message = "Could not play that sound" }
+        }.onFailure { playing = null; vm.message = "Não foi possível reproduzir esse som" }
     }
 
     fun add(s: FolderSound) {
@@ -263,7 +263,7 @@ internal fun FolderSounds(vm: EditorViewModel, query: String, modifier: Modifier
                 Text("Reading your sounds", style = Type.Body.copy(color = Palette.TextSecondary))
             }
             else -> {
-                val categories = remember(all) { listOf("All") + all.map { it.category }.distinct() }
+                val categories = remember(all) { listOf("Todos") + all.map { it.category }.distinct() }
                 val needle = query.trim()
                 val shown = when {
                     needle.isNotEmpty() -> all.filter { it.name.contains(needle, true) || it.category.contains(needle, true) }
@@ -275,10 +275,10 @@ internal fun FolderSounds(vm: EditorViewModel, query: String, modifier: Modifier
                     items(shown, key = { it.uri.toString() }) { s ->
                         FolderSoundRow(s, playing == s.uri, showCategory = needle.isNotEmpty() || category == 0, onPlay = { play(s) }, onAdd = { add(s) })
                     }
-                    if (shown.isEmpty()) item { Text("No sounds here", style = Type.Small.copy(color = Palette.TextSecondary), modifier = Modifier.padding(20.dp)) }
+                    if (shown.isEmpty()) item { Text("Não há sons aqui", style = Type.Small.copy(color = Palette.TextSecondary), modifier = Modifier.padding(20.dp)) }
                     item {
                         Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 10.dp)) {
-                            FolderAction("Add folder", Modifier.weight(1f)) { choose.launch(shelf("Music")) }
+                            FolderAction("Adicionar pasta", Modifier.weight(1f)) { choose.launch(shelf("Music")) }
                             Spacer(Modifier.width(8.dp))
                             FolderAction("Read again", Modifier.weight(1f)) {
                                 sounds = null

@@ -123,7 +123,7 @@ fun SlotsPanel(vm: EditorViewModel) {
                 // what the template puts behind the person, now there is one
                 val behind = runCatching { org.json.JSONObject(s.extra("capcraftReel")).optJSONArray("behind") }.getOrNull()
                 if (behind != null && behind.length() > 0) {
-                    working = "Finding the people"
+                    working = "Encontrando pessoas"
                     for (i in 0 until behind.length()) putBehindPeople(vm, behind.optString(i))
                     working = null
                 }
@@ -131,22 +131,22 @@ fun SlotsPanel(vm: EditorViewModel) {
         }
     }
 
-    PanelFrame("Replace media", vm, tall = true, titleOnTop = true) {
+    PanelFrame("Substituir mídia", vm, tall = true, titleOnTop = true) {
         Row(
             Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp, vertical = 6.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Pick("Fill all", true) { MediaPick.open(MediaKinds.BOTH, multiple = true) { uris -> fill(slots, uris) } }
+            Pick("Preencher tudo", true) { MediaPick.open(MediaKinds.BOTH, multiple = true) { uris -> fill(slots, uris) } }
             val empty = slots.filter { !it.filled }
             if (empty.isNotEmpty() && empty.size < slots.size) Pick("Fill the rest (${empty.size})", false) { MediaPick.open(MediaKinds.BOTH, multiple = true) { uris -> fill(empty, uris) } }
-            if (slots.any { it.moves }) Pick("Camera moves", moves) { moves = !moves }
-            Pick("Match colours", colours) { colours = !colours }
+            if (slots.any { it.moves }) Pick("Movimentos da câmera", moves) { moves = !moves }
+            Pick("Combinar cores", colours) { colours = !colours }
             if (words > 0 || session?.extra("capcraftReel")?.contains("\"worded\":false") == true) {
-                Pick("Read its words", false) {
+                Pick("Ler as palavras", false) {
                     val s = session ?: return@Pick
                     if (working == null) {
-                        working = "Starting"
+                        working = "Iniciando"
                         scope.launch(Threads.commands) { runCatching { s.readReelWords(listener) }.onFailure { e -> launch { working = null; vm.message = e.userMessage } } }
                     }
                 }
@@ -156,10 +156,10 @@ fun SlotsPanel(vm: EditorViewModel) {
                 }
             }
             val reel = remember(vm.timeline?.revision) { session?.extra("capcraftReel").orEmpty() }
-            if (reel.contains("\"path\"") && !reel.contains("\"separated\":true")) Pick("Separate voice and music", false) {
+            if (reel.contains("\"path\"") && !reel.contains("\"separated\":true")) Pick("Separar voz e música", false) {
                 val s = session ?: return@Pick
                 if (working == null) {
-                    working = "Starting"
+                    working = "Iniciando"
                     scope.launch(Threads.commands) { runCatching { s.separateReelSound(listener) }.onFailure { e -> launch { working = null; vm.message = e.userMessage } } }
                 }
             }
@@ -195,7 +195,7 @@ fun SlotsPanel(vm: EditorViewModel) {
                             modifier = Modifier.align(Alignment.TopStart).padding(4.dp).clip(CircleShape).background(Color(0x99000000)).padding(horizontal = 6.dp, vertical = 2.dp),
                         )
                         if (slot.moves) Box(Modifier.align(Alignment.TopEnd).padding(4.dp).size(18.dp).clip(CircleShape).background(Color(0x99000000)), contentAlignment = Alignment.Center) {
-                            Glyph(LucideIcons.ZoomIn, Color.White, size = 11.dp, description = "Moves")
+                            Glyph(LucideIcons.ZoomIn, Color.White, size = 11.dp, description = "Movimentos")
                         }
                     }
                     Spacer(Modifier.height(4.dp))

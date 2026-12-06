@@ -23,12 +23,12 @@ import io.github.artcraftandroid.capcraft.ui.Palette
 import io.github.artcraftandroid.capcraft.ui.Type
 import io.github.artcraftandroid.capcraft.ui.editor.EditorViewModel
 
-private val CHOICES = listOf(Triple("Full", "As sharp as the screen", 1f), Triple("Half", "Faster", 0.5f), Triple("Low", "For slower phones", 0.33f))
+private val CHOICES = listOf(Triple("Full", "Tão nítida quanto a tela", 1f), Triple("Half", "Mais rápido", 0.5f), Triple("Low", "Para celulares mais lentos", 0.33f))
 
 /** How sharp the preview is drawn, for phones that fall behind playing it; an export is always whole. */
 @Composable
 fun PreviewQualityPanel(vm: EditorViewModel) {
-    PanelFrame("Preview quality", vm, height = 220.dp) {
+    PanelFrame("Qualidade da prévia", vm, height = 220.dp) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 18.dp), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
             CHOICES.forEach { (name, hint, scale) ->
                 val on = kotlin.math.abs(vm.previewScale - scale) < 0.01f
@@ -45,6 +45,6 @@ fun PreviewQualityPanel(vm: EditorViewModel) {
                 }
             }
         }
-        Text("Exports are not changed.", style = Type.Small, modifier = Modifier.padding(horizontal = 18.dp))
+        Text("As exportações não são alteradas.", style = Type.Small, modifier = Modifier.padding(horizontal = 18.dp))
     }
 }

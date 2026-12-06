@@ -240,11 +240,11 @@ internal class Tint(val name: String, val faint: FloatArray, val beam: FloatArra
 private fun c(r: Float, g: Float, b: Float) = floatArrayOf(r, g, b)
 
 internal val TINTS = listOf(
-    Tint("Golden", c(1f, 0.46f, 0.08f), c(1f, 0.66f, 0.24f), c(1f, 0.92f, 0.66f), c(0.9f, 0.665f, 0.43f), c(1f, 0.83f, 0.55f)),
-    Tint("Sunset", c(1f, 0.3f, 0.06f), c(1f, 0.5f, 0.16f), c(1f, 0.85f, 0.6f), c(0.88f, 0.58f, 0.42f), c(1f, 0.74f, 0.5f)),
-    Tint("Warm white", c(1f, 0.75f, 0.5f), c(1f, 0.9f, 0.75f), c(1f, 0.98f, 0.92f), c(0.95f, 0.88f, 0.78f), c(1f, 0.95f, 0.86f)),
-    Tint("Pink", c(1f, 0.35f, 0.55f), c(1f, 0.55f, 0.72f), c(1f, 0.9f, 0.93f), c(0.9f, 0.72f, 0.8f), c(1f, 0.84f, 0.88f)),
-    Tint("Blue hour", c(0.25f, 0.45f, 1f), c(0.5f, 0.72f, 1f), c(0.9f, 0.96f, 1f), c(0.72f, 0.8f, 0.95f), c(0.86f, 0.92f, 1f)),
+    Tint("Dourado", c(1f, 0.46f, 0.08f), c(1f, 0.66f, 0.24f), c(1f, 0.92f, 0.66f), c(0.9f, 0.665f, 0.43f), c(1f, 0.83f, 0.55f)),
+    Tint("Pôr do sol", c(1f, 0.3f, 0.06f), c(1f, 0.5f, 0.16f), c(1f, 0.85f, 0.6f), c(0.88f, 0.58f, 0.42f), c(1f, 0.74f, 0.5f)),
+    Tint("Branco quente", c(1f, 0.75f, 0.5f), c(1f, 0.9f, 0.75f), c(1f, 0.98f, 0.92f), c(0.95f, 0.88f, 0.78f), c(1f, 0.95f, 0.86f)),
+    Tint("Rosa", c(1f, 0.35f, 0.55f), c(1f, 0.55f, 0.72f), c(1f, 0.9f, 0.93f), c(0.9f, 0.72f, 0.8f), c(1f, 0.84f, 0.88f)),
+    Tint("Hora azul", c(0.25f, 0.45f, 1f), c(0.5f, 0.72f, 1f), c(0.9f, 0.96f, 1f), c(0.72f, 0.8f, 0.95f), c(0.86f, 0.92f, 1f)),
 )
 
 /** The colour of light of [tint] [l] bright (0 to 1), each channel 0 to 1: faint, in the beam, near white at its heart. */
@@ -398,7 +398,7 @@ internal object OverlayFolders {
         val tree = folder(context) ?: return original
         val root = runCatching { DocumentsContract.getTreeDocumentId(tree) }.getOrNull() ?: return original
         val found = ArrayList<OverlayFile>()
-        val todo = ArrayDeque(listOf(Triple(root, "Overlays", 0)))
+        val todo = ArrayDeque(listOf(Triple(root, "Sobreposições", 0)))
         while (todo.isNotEmpty() && found.size < 4000) {
             val (id, category, depth) = todo.removeFirst()
             runCatching {
@@ -540,7 +540,7 @@ private suspend fun lay(vm: EditorViewModel, context: Context, clip: ClipView, f
                 }
                 if (copy != null) {
                     // the person lit in the light's own colour, from its side
-                    val beam = (tint ?: TINTS.first { it.name == "Warm white" }).beam
+                    val beam = (tint ?: TINTS.first { it.name == "Branco quente" }).beam
                     val key = ((beam[0] * 255).roundToInt() shl 24 or ((beam[1] * 255).roundToInt() shl 16) or ((beam[2] * 255).roundToInt() shl 8) or 0xFF).toUInt()
                     // as strong as the light: the overlay's strength and how bright its heart is
                     val intensity = (how.opacity * (look.peak * 1.25f).coerceIn(0.3f, 1f).toDouble()).coerceIn(0.1, 1.0)
@@ -651,7 +651,7 @@ fun AtmospherePanel(vm: EditorViewModel) {
         }
     }
     val choose = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocumentTree()) { tree ->
-        if (tree != null) runCatching { OverlayFolders.set(context, tree) }.onSuccess { all = null; category = 0; reads++ }.onFailure { vm.message = "Could not read that folder" }
+        if (tree != null) runCatching { OverlayFolders.set(context, tree) }.onSuccess { all = null; category = 0; reads++ }.onFailure { vm.message = "Não foi possível ler essa pasta" }
     }
     val listener = remember {
         object : SpeechListener {
@@ -687,10 +687,10 @@ fun AtmospherePanel(vm: EditorViewModel) {
     }
 
     if (Trying.id != null) Trying.behind = front
-    PanelFrame("Atmosphere", vm, tall = true, titleOnTop = true, left = {
+    PanelFrame("Atmosfera", vm, tall = true, titleOnTop = true, left = {
         if (Trying.id != null && !Trying.busy) {
             Text(
-                "Take off",
+                "Remover",
                 style = Type.Small.copy(color = Palette.DockText),
                 modifier = Modifier.clickable {
                     val id = Trying.id ?: return@clickable
@@ -707,9 +707,9 @@ fun AtmospherePanel(vm: EditorViewModel) {
         when {
             list == null -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Text("Reading your overlays", style = Type.Body.copy(color = Palette.TextSecondary)) }
             list.isEmpty() -> Column(Modifier.fillMaxSize().padding(24.dp)) {
-                Text("There are no pictures in that folder.", style = Type.Body.copy(color = Palette.TextSecondary))
+                Text("Não há imagens nessa pasta.", style = Type.Body.copy(color = Palette.TextSecondary))
                 Spacer(Modifier.height(14.dp))
-                WideButton("Choose another") { choose.launch(shelf("Pictures")) }
+                WideButton("Escolher outra") { choose.launch(shelf("Imagens")) }
             }
             else -> {
                 val categories = remember(list) { list.map { it.category }.distinct() }
@@ -730,9 +730,9 @@ fun AtmospherePanel(vm: EditorViewModel) {
                 Column(Modifier.fillMaxWidth().heightIn(max = 230.dp).verticalScroll(rememberScrollState())) {
                 if (Trying.id != null && vm.clip(Trying.id!!) != null) {
                     // one setting at a time: how strong, how big, which way turned, and where on each axis
-                    var setting by remember { mutableStateOf("Strength") }
+                    var setting by remember { mutableStateOf("Intensidade") }
                     Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 14.dp, vertical = 4.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        listOf("Strength", "Scale", "Rotate", "X axis", "Y axis").forEach { name -> Choice(name, name == setting) { setting = name } }
+                        listOf("Intensidade", "Scale", "Girar", "X axis", "Y axis").forEach { name -> Choice(name, name == setting) { setting = name } }
                     }
                     val id = Trying.id!!
                     val now = remember(id, vm.timeline?.revision) { vm.clipJson(id) }
@@ -743,9 +743,9 @@ fun AtmospherePanel(vm: EditorViewModel) {
                             value = ((now?.optDouble("scale", 1.0) ?: 1.0) * 100).toFloat(), range = 20f..400f, label = { "${it.roundToInt()}%" },
                             onChange = { place("scale", it / 100.0) }, onDone = { vm.endGesture(); recast(vm, context, clip, scope) }, title = "Scale",
                         )
-                        "Rotate" -> ValueSlider(
+                        "Girar" -> ValueSlider(
                             value = (now?.optDouble("rotation", 0.0) ?: 0.0).toFloat().coerceIn(-180f, 180f), range = -180f..180f, label = { "${it.roundToInt()}°" },
-                            onChange = { place("rotation", it.toDouble()) }, onDone = { vm.endGesture(); recast(vm, context, clip, scope) }, title = "Rotate",
+                            onChange = { place("rotation", it.toDouble()) }, onDone = { vm.endGesture(); recast(vm, context, clip, scope) }, title = "Girar",
                         )
                         "X axis" -> ValueSlider(
                             value = ((now?.optDouble("offsetX", 0.0) ?: 0.0) * 100).toFloat().coerceIn(-100f, 100f), range = -100f..100f, label = { "${it.roundToInt()}" },
@@ -762,7 +762,7 @@ fun AtmospherePanel(vm: EditorViewModel) {
                                 Trying.id?.let { vm.patch(it, JSONObject().put("opacity", (v / 100f).toDouble()), "atmosphere") }
                                 Trying.warm?.takeIf { vm.clip(it) != null }?.let { vm.patch(it, JSONObject().put("opacity", min(1f, v / 100f * 1.1f).toDouble()), "atmosphere") }
                             },
-                            onDone = { vm.endGesture() }, title = "Strength",
+                            onDone = { vm.endGesture() }, title = "Intensidade",
                         )
                     }
                     val lit = Trying.file?.takeIf { presetFor(it.category).golden }
@@ -782,7 +782,7 @@ fun AtmospherePanel(vm: EditorViewModel) {
                             var warming by remember { mutableFloatStateOf(OverlayFolders.warmth(context)) }
                             ValueSlider(
                                 value = glow * 100f, range = 0f..150f, label = { "${it.roundToInt()}" },
-                                onChange = { glow = it / 100f }, onDone = { OverlayFolders.setLook(context, glow, warming); again() }, title = "Glow",
+                                onChange = { glow = it / 100f }, onDone = { OverlayFolders.setLook(context, glow, warming); again() }, title = "Brilho",
                             )
                             ValueSlider(
                                 value = warming * 100f, range = 0f..100f, label = { "${it.roundToInt()}" },
@@ -883,7 +883,7 @@ fun AtmospherePanel(vm: EditorViewModel) {
                             if (comparing) {
                                 val key = f.uri.toString()
                                 compareUris = if (key in compareUris) compareUris - key else (compareUris + key).takeLast(2)
-                            } else if (clip == null) vm.message = "Add a clip first"
+                            } else if (clip == null) vm.message = "Adicione um clipe primeiro"
                             else if (!Trying.busy) {
                                 recent = (listOf(f.uri.toString()) + recent.filterNot { it == f.uri.toString() }).take(24)
                                 OverlayFolders.setRecent(context, recent)
@@ -891,7 +891,7 @@ fun AtmospherePanel(vm: EditorViewModel) {
                             }
                         }
                     }
-                    item { Box(Modifier.aspectRatio(1f).clip(RoundedCornerShape(8.dp)).background(Color(0xFF2E2E2E)).clickable { choose.launch(shelf("Pictures")) }, contentAlignment = Alignment.Center) { Glyph(LucideIcons.FolderOpen, Palette.DockText, size = 22.dp, description = "Another folder") } }
+                    item { Box(Modifier.aspectRatio(1f).clip(RoundedCornerShape(8.dp)).background(Color(0xFF2E2E2E)).clickable { choose.launch(shelf("Imagens")) }, contentAlignment = Alignment.Center) { Glyph(LucideIcons.FolderOpen, Palette.DockText, size = 22.dp, description = "Another folder") } }
                 }
             }
         }

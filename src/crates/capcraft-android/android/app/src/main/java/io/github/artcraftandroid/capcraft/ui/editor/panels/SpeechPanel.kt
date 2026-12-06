@@ -115,11 +115,11 @@ fun SpeechPanel(vm: EditorViewModel, captions: Boolean, clipId: String?) {
             override fun onProgress(fraction: Float, stage: String) {
                 scope.launch(Dispatchers.Main) {
                     val label = when (stage) {
-                        "download" -> "Downloading"
-                        "unpack" -> "Unpacking"
-                        "read" -> "Reading the sound"
-                        "load" -> "Loading"
-                        else -> if (captions) "Recognizing" else "Generating"
+                        "download" -> "Baixando"
+                        "unpack" -> "Descompactando"
+                        "read" -> "Lendo o áudio"
+                        "load" -> "Carregando"
+                        else -> if (captions) "Reconhecendo" else "Gerando"
                     }
                     job = Job.Running(label, fraction)
                 }
@@ -131,7 +131,7 @@ fun SpeechPanel(vm: EditorViewModel, captions: Boolean, clipId: String?) {
                     if (result != null) {
                         vm.applyView(result)
                         vm.panel = null
-                        vm.message = if (captions) "Captions added" else "Speech added"
+                        vm.message = if (captions) "Legendas adicionadas" else "Fala adicionada"
                     } else {
                         refresh++
                     }
@@ -149,7 +149,7 @@ fun SpeechPanel(vm: EditorViewModel, captions: Boolean, clipId: String?) {
 
     val chosen = models.getOrNull(model)
     val typed = !captions && clipId == null
-    PanelFrame(if (captions) "Auto captions" else if (typed) "Text to audio" else "Text to speech", vm, tall = true) {
+    PanelFrame(if (captions) "Legendas automáticas" else if (typed) "Texto para áudio" else "Texto para fala", vm, tall = true) {
         Column(Modifier.fillMaxWidth().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp)) {
             if (typed) {
                 androidx.compose.foundation.text.BasicTextField(
@@ -167,7 +167,7 @@ fun SpeechPanel(vm: EditorViewModel, captions: Boolean, clipId: String?) {
                 )
                 Spacer(Modifier.height(12.dp))
             }
-            Text(if (captions) "Spoken language" else "Voice model", style = Type.Small)
+            Text(if (captions) "Idioma falado" else "Modelo de voz", style = Type.Small)
             Spacer(Modifier.height(8.dp))
             Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 models.forEachIndexed { i, m ->
@@ -191,10 +191,10 @@ fun SpeechPanel(vm: EditorViewModel, captions: Boolean, clipId: String?) {
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     // the user's own, recorded by them; only Pocket reads in one
                     if (chosen?.family == "pocket") {
-                        Chip("My voice", voice == myVoiceId()) {
+                        Chip("Minha voz", voice == myVoiceId()) {
                             if (hasMyVoice()) voice = myVoiceId() else vm.panel = Panel.MyVoice
                         }
-                        if (voice == myVoiceId()) Chip("Change my voice", false) { vm.panel = Panel.MyVoice }
+                        if (voice == myVoiceId()) Chip("Alterar minha voz", false) { vm.panel = Panel.MyVoice }
                     }
                     voiceList.filter { chosen == null || it.family == chosen.family }.take(40).forEach { v ->
                         Chip(voiceLabel(v.name), voice == v.id) { voice = v.id }
@@ -203,7 +203,7 @@ fun SpeechPanel(vm: EditorViewModel, captions: Boolean, clipId: String?) {
             }
             if (!captions && clipId == null) {
                 Spacer(Modifier.height(12.dp))
-                Text("Manner", style = Type.Small)
+                Text("Estilo de voz", style = Type.Small)
                 Spacer(Modifier.height(8.dp))
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     MANNERS.forEachIndexed { i, m ->
@@ -231,7 +231,7 @@ fun SpeechPanel(vm: EditorViewModel, captions: Boolean, clipId: String?) {
                         trackColor = Palette.Disabled,
                     )
                     Spacer(Modifier.height(10.dp))
-                    Text("Cancel", style = Type.BodyStrong, modifier = Modifier.clickable { runCatching { cancelSpeech() }; job = Job.Idle })
+                    Text("Cancelar", style = Type.BodyStrong, modifier = Modifier.clickable { runCatching { cancelSpeech() }; job = Job.Idle })
                 }
                 Job.Idle -> {
                     val m = chosen
@@ -248,14 +248,14 @@ fun SpeechPanel(vm: EditorViewModel, captions: Boolean, clipId: String?) {
                             .clickable(enabled = m != null) {
                                 val target = m ?: return@clickable
                                 if (!target.downloaded) {
-                                    job = Job.Running("Downloading", 0f)
+                                    job = Job.Running("Baixando", 0f)
                                     runCatching { downloadSpeechModel(target.id, target.family, listener) }
                                         .onFailure { job = Job.Idle; vm.message = it.userMessage }
                                     return@clickable
                                 }
                                 val s = vm.session ?: return@clickable
                                 if (captions) {
-                                    job = Job.Running("Reading the sound", 0f)
+                                    job = Job.Running("Lendo o áudio", 0f)
                                     scope.launch(Threads.commands) {
                                         runCatching { s.autoCaptions(target.id, replace && existing > 0, listener) }
                                             .onFailure { e -> launch(Dispatchers.Main) { job = Job.Idle; vm.message = e.userMessage } }
@@ -263,7 +263,7 @@ fun SpeechPanel(vm: EditorViewModel, captions: Boolean, clipId: String?) {
                                 } else {
                                     val v = voice ?: return@clickable
                                     if (typed && words.isBlank()) return@clickable
-                                    job = Job.Running("Generating", 0f)
+                                    job = Job.Running("Gerando", 0f)
                                     val at = vm.playhead
                                     scope.launch(Threads.commands) {
                                         runCatching {
@@ -303,9 +303,9 @@ private val MANNERS = listOf(
         "Epic narrator", 0.86f, 0.55f, "supertonic_m5",
         """[{"id":"concat.deep","params":{"pitch":-2,"body":5}},{"id":"concat.bass","params":{"gain":4}},{"id":"concat.hall","params":{"size":45}}]""",
     ),
-    Manner("Storyteller", 0.92f, 0.45f, "supertonic_m2", """[{"id":"concat.deep","params":{"pitch":-1,"body":3}},{"id":"concat.room","params":{"size":30}}]"""),
-    Manner("Announcer", 1.06f, 0.25f, "supertonic_m1", """[{"id":"concat.bass","params":{"gain":3}}]"""),
-    Manner("Calm", 0.9f, 0.5f, "supertonic_f2", "[]"),
+    Manner("Contador de histórias", 0.92f, 0.45f, "supertonic_m2", """[{"id":"concat.deep","params":{"pitch":-1,"body":3}},{"id":"concat.room","params":{"size":30}}]"""),
+    Manner("Locutor", 1.06f, 0.25f, "supertonic_m1", """[{"id":"concat.bass","params":{"gain":3}}]"""),
+    Manner("Calmo", 0.9f, 0.5f, "supertonic_f2", "[]"),
 )
 
 @Composable

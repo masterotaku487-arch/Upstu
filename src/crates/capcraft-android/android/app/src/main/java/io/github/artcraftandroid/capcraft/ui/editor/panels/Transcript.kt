@@ -77,11 +77,11 @@ fun TranscriptPanel(vm: EditorViewModel) {
     DisposableEffect(Unit) { onDispose { if (job != null) runCatching { cancelSpeech() } } }
 
     fun stageName(stage: String) = when (stage) {
-        "download" -> "Downloading"
-        "unpack" -> "Unpacking"
-        "read" -> "Reading the sound"
-        "load" -> "Loading"
-        else -> "Listening"
+        "download" -> "Baixando"
+        "unpack" -> "Descompactando"
+        "read" -> "Lendo o áudio"
+        "load" -> "Carregando"
+        else -> "Ouvindo"
     }
 
     val listener = remember {
@@ -94,7 +94,7 @@ fun TranscriptPanel(vm: EditorViewModel) {
                 scope.launch(Dispatchers.Main) {
                     job = null
                     vm.transcript = lines
-                    if (lines.isEmpty()) vm.message = "No speech was found"
+                    if (lines.isEmpty()) vm.message = "Nenhuma fala foi encontrada"
                 }
             }
 
@@ -132,12 +132,12 @@ fun TranscriptPanel(vm: EditorViewModel) {
     fun transcribe() {
         val m = model ?: return
         if (!m.downloaded) {
-            job = "Downloading" to 0f
+            job = "Baixando" to 0f
             runCatching { downloadSpeechModel(m.id, m.family, download) }.onFailure { job = null; vm.message = it.userMessage }
             return
         }
         val s = vm.session ?: return
-        job = "Reading the sound" to 0f
+        job = "Lendo o áudio" to 0f
         scope.launch(Threads.commands) {
             runCatching { s.transcript(m.id, listener) }
                 .onFailure { e -> launch(Dispatchers.Main) { job = null; vm.message = e.userMessage } }
@@ -165,7 +165,7 @@ fun TranscriptPanel(vm: EditorViewModel) {
         if (lines != null && job == null) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Text(
-                    "Again",
+                    "Novamente",
                     style = Type.Small.copy(color = Palette.DockText),
                     modifier = Modifier.clickable { transcribe() }.padding(8.dp),
                 )
@@ -200,7 +200,7 @@ fun TranscriptPanel(vm: EditorViewModel) {
                 }
                 Spacer(Modifier.height(16.dp))
                 Text(
-                    "Stop",
+                    "Parar",
                     style = Type.BodyStrong.copy(color = Palette.DockText),
                     modifier = Modifier.clickable { runCatching { cancelSpeech() }; job = null }.padding(8.dp),
                 )
@@ -226,10 +226,10 @@ fun TranscriptPanel(vm: EditorViewModel) {
                     )
                 }
                 Spacer(Modifier.height(8.dp))
-                Text("Made on this phone; nothing is uploaded.", style = Type.Tiny.copy(color = Palette.TextSecondary))
+                Text("Feito neste celular; nada é enviado para a internet.", style = Type.Tiny.copy(color = Palette.TextSecondary))
             }
             lines.isEmpty() -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Text("No speech was found", style = Type.Body.copy(color = Palette.TextSecondary))
+                Text("Nenhuma fala foi encontrada", style = Type.Body.copy(color = Palette.TextSecondary))
             }
             else -> LazyColumn(Modifier.fillMaxSize().padding(horizontal = 8.dp)) {
                 itemsIndexed(lines, key = { _, l -> "${l.startUs}-${l.text}" }) { i, line ->

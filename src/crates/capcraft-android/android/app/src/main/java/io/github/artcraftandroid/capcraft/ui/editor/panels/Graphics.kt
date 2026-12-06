@@ -250,7 +250,7 @@ fun GraphicsPanel(vm: EditorViewModel, first: String) {
     fun add(g: Graphic) {
         scope.launch {
             val file = withContext(Dispatchers.IO) { graphicFile(context, vm.path, g, ink) }
-            if (file == null) vm.message = "That graphic could not be drawn" else {
+            if (file == null) vm.message = "Não foi possível desenhar esse gráfico" else {
                 vm.addSticker(file)
                 placed = g
             }
@@ -266,7 +266,7 @@ fun GraphicsPanel(vm: EditorViewModel, first: String) {
             Box(
                 Modifier.size(34.dp).clip(CircleShape).background(if (query.isBlank() && shelf == -1) Palette.Accent else Color(0xFF3A3A3A)).clickable { shelf = -1; query = "" },
                 contentAlignment = Alignment.Center,
-            ) { Glyph(LucideIcons.Bookmark, if (query.isBlank() && shelf == -1) Palette.OnAccent else Palette.DockText, size = 17.dp, description = "Kept") }
+            ) { Glyph(LucideIcons.Bookmark, if (query.isBlank() && shelf == -1) Palette.OnAccent else Palette.DockText, size = 17.dp, description = "Mantido") }
             sets.forEachIndexed { i, set -> Pill(set.title, query.isBlank() && shelf == i) { shelf = i; query = "" } }
         }
         // what takes one colour takes it from here
@@ -304,7 +304,7 @@ fun GraphicsPanel(vm: EditorViewModel, first: String) {
         }
         Box(Modifier.fillMaxWidth().height(1.dp).background(Palette.Timeline))
         if (shown.isEmpty() && all.isNotEmpty()) {
-            Text(if (shelf == -1 && query.isBlank()) "Press and hold one to keep it here" else "No graphics found", style = Type.Small, modifier = Modifier.padding(24.dp))
+            Text(if (shelf == -1 && query.isBlank()) "Pressione e segure um item para mantê-lo aqui" else "Nenhum gráfico encontrado", style = Type.Small, modifier = Modifier.padding(24.dp))
         }
         // a new search or shelf starts at its top
         val grid = androidx.compose.foundation.lazy.grid.rememberLazyGridState()
@@ -324,7 +324,7 @@ fun GraphicsPanel(vm: EditorViewModel, first: String) {
                     Modifier.aspectRatio(1f).clip(RoundedCornerShape(8.dp)).background(if (g.set.mono && ink == "#111111" || g.set.id == "streamline-freehand-color") Color(0xFFBDBDBD) else Color(0xFF333333))
                         .combinedClickable(
                             onClick = { add(g) },
-                            onLongClick = { vm.message = if (Favorites.toggle(context, "graphic", g.key)) "Kept" else "No longer kept" },
+                            onLongClick = { vm.message = if (Favorites.toggle(context, "graphic", g.key)) "Mantido" else "No longer kept" },
                         ),
                     contentAlignment = Alignment.Center,
                 ) {
@@ -360,8 +360,8 @@ private fun WhenRow(vm: EditorViewModel) {
         listOf(1, 2, 3, 5, 10).forEach { s ->
             Pill("${s}s", clip.durationUs == s * 1_000_000L) { vm.edit(select = { clip.id }) { setWindow(clip.id, clip.startUs, s * 1_000_000L) } }
         }
-        Pill("Whole video", false) { wholeVideo(vm) }
-        Pill("More", false) { vm.panel = Panel.Timing }
+        Pill("Vídeo inteiro", false) { wholeVideo(vm) }
+        Pill("Mais", false) { vm.panel = Panel.Timing }
     }
 }
 
@@ -387,8 +387,8 @@ fun TimingPanel(vm: EditorViewModel) {
         val b = maxOf((to * 10).roundToInt() * 100_000L, a + 100_000L)
         vm.edit(select = { clip.id }) { setWindow(clip.id, a, b - a) }
     }
-    PanelFrame("Timing", vm, height = 250.dp, left = {
-        Text("Animations", style = Type.Small.copy(color = Palette.DockText), modifier = Modifier.clickable { vm.panel = Panel.Animation }.padding(8.dp))
+    PanelFrame("Duração", vm, height = 250.dp, left = {
+        Text("Animações", style = Type.Small.copy(color = Palette.DockText), modifier = Modifier.clickable { vm.panel = Panel.Animation }.padding(8.dp))
     }) {
         Column(Modifier.fillMaxWidth().weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically)) {
             Text(
@@ -397,17 +397,17 @@ fun TimingPanel(vm: EditorViewModel) {
             )
             ValueSlider(
                 value = start, range = 0f..(end / 1e6f), label = { tenths((it * 1e6f).toLong()) },
-                onChange = { start = it.coerceAtMost(stop - 0.1f).coerceAtLeast(0f) }, onDone = { set(start, stop) }, title = "Comes on",
+                onChange = { start = it.coerceAtMost(stop - 0.1f).coerceAtLeast(0f) }, onDone = { set(start, stop) }, title = "Entrada",
             )
             ValueSlider(
                 value = stop, range = 0f..(end / 1e6f), label = { tenths((it * 1e6f).toLong()) },
-                onChange = { stop = it.coerceAtLeast(start + 0.1f) }, onDone = { set(start, stop) }, title = "Goes",
+                onChange = { stop = it.coerceAtLeast(start + 0.1f) }, onDone = { set(start, stop) }, title = "Saída",
             )
             Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 14.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Pill("Comes on here", false) { val t = vm.playhead / 1e6f; set(t, maxOf(stop, t + 0.5f)) }
                 Pill("Goes here", false) { val t = vm.playhead / 1e6f; if (t > start + 0.1f) set(start, t) else vm.message = "Move the playhead past where it comes on" }
-                Pill("Whole video", false) { wholeVideo(vm) }
-                Pill("To the end", false) { set(start, mainEnd(vm) / 1e6f) }
+                Pill("Vídeo inteiro", false) { wholeVideo(vm) }
+                Pill("Até o fim", false) { set(start, mainEnd(vm) / 1e6f) }
             }
             Spacer(Modifier.height(4.dp))
         }

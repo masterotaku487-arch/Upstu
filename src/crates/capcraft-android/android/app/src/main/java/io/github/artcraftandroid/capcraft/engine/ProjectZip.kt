@@ -32,7 +32,7 @@ object ProjectZip {
             File(root, "cache").listFiles().orEmpty().filter { f -> f.isFile && KEPT.any { f.name.startsWith(it) } && ".part." !in f.name }
         val all = files.sumOf { it.length() }.coerceAtLeast(1)
         var done = 0L
-        val out = context.contentResolver.openOutputStream(to, "wt") ?: throw IllegalStateException("Could not write the file.")
+        val out = context.contentResolver.openOutputStream(to, "wt") ?: throw IllegalStateException("Não foi possível gravar o arquivo.")
         ZipOutputStream(BufferedOutputStream(out, 1 shl 16)).use { zip ->
             // videos and pictures are packed already: packing them again only takes time
             zip.setLevel(Deflater.BEST_SPEED)
@@ -65,7 +65,7 @@ object ProjectZip {
             var root: String? = null
             var count = 0
             var bytes = 0L
-            val input = context.contentResolver.openInputStream(from) ?: throw IllegalStateException("Could not read the file.")
+            val input = context.contentResolver.openInputStream(from) ?: throw IllegalStateException("Não foi possível ler o arquivo.")
             ZipInputStream(BufferedInputStream(input, 1 shl 16)).use { zip ->
                 val buffer = ByteArray(1 shl 16)
                 while (true) {

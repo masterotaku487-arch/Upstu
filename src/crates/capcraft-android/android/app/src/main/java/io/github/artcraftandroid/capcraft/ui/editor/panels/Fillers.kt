@@ -81,11 +81,11 @@ fun FillersPanel(vm: EditorViewModel) {
     DisposableEffect(Unit) { onDispose { if (job != null) runCatching { cancelSpeech() } } }
 
     fun stageName(stage: String) = when (stage) {
-        "download" -> "Downloading"
-        "unpack" -> "Unpacking"
-        "read" -> "Reading the sound"
-        "load" -> "Loading"
-        else -> "Listening"
+        "download" -> "Baixando"
+        "unpack" -> "Descompactando"
+        "read" -> "Lendo o áudio"
+        "load" -> "Carregando"
+        else -> "Ouvindo"
     }
     val listener = remember {
         object : FillerListener {
@@ -125,12 +125,12 @@ fun FillersPanel(vm: EditorViewModel) {
     fun listen() {
         val m = model ?: return
         if (!m.downloaded) {
-            job = "Downloading" to 0f
+            job = "Baixando" to 0f
             runCatching { downloadSpeechModel(m.id, m.family, download) }.onFailure { job = null; vm.message = it.userMessage }
             return
         }
         val s = vm.session ?: return
-        job = "Reading the sound" to 0f
+        job = "Lendo o áudio" to 0f
         scope.launch(Threads.commands) {
             runCatching { s.findFillers(m.id, listener) }.onFailure { e -> launch(Dispatchers.Main) { job = null; vm.message = e.userMessage } }
         }
@@ -157,7 +157,7 @@ fun FillersPanel(vm: EditorViewModel) {
         }
     }
 
-    PanelFrame("Filler words", vm, tall = true, titleOnTop = true) {
+    PanelFrame("Palavras de preenchimento", vm, tall = true, titleOnTop = true) {
         val running = job
         val list = found
         when {
@@ -170,7 +170,7 @@ fun FillersPanel(vm: EditorViewModel) {
                 }
                 Spacer(Modifier.height(16.dp))
                 Text(
-                    "Stop",
+                    "Parar",
                     style = Type.BodyStrong.copy(color = Palette.DockText),
                     modifier = Modifier.clickable { runCatching { cancelSpeech() }; job = null }.padding(8.dp),
                 )
@@ -188,7 +188,7 @@ fun FillersPanel(vm: EditorViewModel) {
                     m != null,
                 ) { listen() }
                 Spacer(Modifier.height(8.dp))
-                Text("Made on this phone; nothing is uploaded.", style = Type.Tiny.copy(color = Palette.TextSecondary))
+                Text("Feito neste celular; nada é enviado para a internet.", style = Type.Tiny.copy(color = Palette.TextSecondary))
             }
             list.isEmpty() -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Text("No filler words were found", style = Type.Body.copy(color = Palette.TextSecondary))

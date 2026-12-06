@@ -355,7 +355,7 @@ class EditorViewModel(app: Application, val path: String) : AndroidViewModel(app
                 val samples = runCatching { getApplication<Application>().assets.list("templates/$id")?.isNotEmpty() == true }.getOrDefault(false)
                 val behind = runCatching { JSONObject(s.extra("capcraftReel")).optJSONArray("behind") }.getOrNull()
                 if (samples && behind != null && behind.length() > 0) {
-                    busy = "Finding the people"
+                    busy = "Encontrando pessoas"
                     for (i in 0 until behind.length()) io.github.artcraftandroid.capcraft.ui.editor.panels.putBehindPeople(this@EditorViewModel, behind.optString(i))
                     busy = null
                 }
@@ -426,7 +426,7 @@ class EditorViewModel(app: Application, val path: String) : AndroidViewModel(app
                 runCatching { still(c.path, c.sourceStartUs, 160u).toBitmap()?.let(::autoAdjustments) }.getOrNull()
             }
             if (found == null) {
-                message = "Could not read the photo"
+                message = "Não foi possível ler a foto"
                 return@launch
             }
             val light = JSONObject()
@@ -500,7 +500,7 @@ class EditorViewModel(app: Application, val path: String) : AndroidViewModel(app
                     // copied under its own name, which the look takes; the engine keeps its own copy
                     val file = java.io.File(java.io.File(app.cacheDir, "looks").apply { mkdirs() }, Media.safeName(name))
                     app.contentResolver.openInputStream(uri)?.use { input -> file.outputStream().use { input.copyTo(it) } }
-                        ?: throw IllegalStateException("Could not read the file.")
+                        ?: throw IllegalStateException("Não foi possível ler o arquivo.")
                     try {
                         io.github.artcraftandroid.capcraft.core.importLook(file.absolutePath)
                     } finally {
@@ -630,6 +630,34 @@ class EditorViewModel(app: Application, val path: String) : AndroidViewModel(app
             result.onSuccess { v ->
                 timeline = v
                 selected = v.createdId.ifEmpty { null }
+                scheduleSave()
+            }.onFailure { fail(it) }
+        }
+    }
+
+    /** Adds several audio files at the same playhead position, one clip per selected file. */
+    fun addFiles(uris: List<Uri>, asAudio: Boolean) {
+        if (uris.isEmpty()) return
+        val s = session ?: return
+        viewModelScope.launch {
+            busy = if (asAudio) "Importando faixas de áudio" else "Importando arquivos"
+            var latest: TimelineView? = timeline
+            val result = runCatching {
+                withContext(Threads.commands) {
+                    for (uri in uris) {
+                        val file = Media.importUri(getApplication(), path, uri)
+                        latest = if (asAudio) {
+                            s.addAudio(s.importSound(file.absolutePath).id, playhead)
+                        } else {
+                            s.addOverlay(s.import(file.absolutePath).id, playhead)
+                        }
+                    }
+                }
+            }
+            busy = null
+            result.onSuccess {
+                timeline = latest
+                selected = latest?.createdId?.ifEmpty { null }
                 scheduleSave()
             }.onFailure { fail(it) }
         }
@@ -1359,7 +1387,7 @@ class EditorViewModel(app: Application, val path: String) : AndroidViewModel(app
             val result = withContext(Threads.commands) {
                 runCatching {
                     getApplication<Application>().contentResolver.openOutputStream(uri, "wt")?.use { it.write(text.toByteArray(Charsets.UTF_8)) }
-                        ?: error("Could not write the file.")
+                        ?: error("Não foi possível gravar o arquivo.")
                 }
             }
             result.onSuccess { message = "Captions saved" }.onFailure { fail(it) }
@@ -1373,7 +1401,7 @@ class EditorViewModel(app: Application, val path: String) : AndroidViewModel(app
             val result = withContext(Threads.commands) {
                 runCatching {
                     val bytes = getApplication<Application>().contentResolver.openInputStream(uri)?.use { it.readBytes() }
-                        ?: error("Could not read the file.")
+                        ?: error("Não foi possível ler o arquivo.")
                     // caption files are small; anything big is not one
                     if (bytes.size > 4 shl 20) error("That file is too big to be captions.")
                     s.importCaptions(String(bytes, Charsets.UTF_8))
@@ -1381,7 +1409,7 @@ class EditorViewModel(app: Application, val path: String) : AndroidViewModel(app
             }
             result.onSuccess { v ->
                 applyView(v)
-                message = "Captions added"
+                message = "Legendas adicionadas"
             }.onFailure { fail(it) }
         }
     }

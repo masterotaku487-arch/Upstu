@@ -52,11 +52,11 @@ internal fun SheetHead(title: String, onReset: () -> Unit, onClose: () -> Unit) 
         Row(Modifier.align(Alignment.CenterStart).clickable(onClick = onReset).padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
             Glyph(LucideIcons.RotateCcw, Palette.TextSecondary, size = 16.dp)
             Spacer(Modifier.width(6.dp))
-            Text("Reset", style = Type.Small.copy(color = Palette.TextSecondary))
+            Text("Redefinir", style = Type.Small.copy(color = Palette.TextSecondary))
         }
         Text(title, style = Type.Body.copy(color = Palette.Text), modifier = Modifier.align(Alignment.Center))
         Box(Modifier.align(Alignment.CenterEnd).size(40.dp).clickable(onClick = onClose), contentAlignment = Alignment.Center) {
-            Glyph(LucideIcons.CircleChevronDown, Palette.DockText, size = 20.dp, description = "Close")
+            Glyph(LucideIcons.CircleChevronDown, Palette.DockText, size = 20.dp, description = "Fechar")
         }
     }
 }
@@ -139,7 +139,7 @@ private val DISC = (0..12).map { i -> Color.hsv(((i * 30f) + 90f) % 360f, 0.85f,
 fun ColumnScope.WheelsSheet(params: JSONObject, set: (Map<String, Double?>, String?) -> Unit, done: () -> Unit, close: () -> Unit) {
     val setNow by rememberUpdatedState(set)
     val doneNow by rememberUpdatedState(done)
-    SheetHead("Color wheel", onReset = { set(WHEEL_KEYS.associateWith { null }, null) }, onClose = close)
+    SheetHead("Roda de cores", onReset = { set(WHEEL_KEYS.associateWith { null }, null) }, onClose = close)
     Row(Modifier.fillMaxWidth().weight(1f).padding(horizontal = 8.dp, vertical = 4.dp), horizontalArrangement = Arrangement.SpaceEvenly) {
         WHEELS.forEach { (wheel, label) ->
             // the dot while the finger moves it, before the engine has it

@@ -41,7 +41,7 @@ import kotlin.math.max
 import kotlin.math.roundToInt
 
 /** The scope shown: a tap on it moves to the next. */
-private enum class Scope(val label: String) { Histogram("Histogram"), Waveform("Waveform"), Vectorscope("Vectorscope") }
+private enum class Scope(val label: String) { Histogram("Histograma"), Waveform("Forma de onda"), Vectorscope("Vetorscópio") }
 
 /** Columns the picture is read at: enough to see the shape of the light, cheap enough to read five times a second. */
 private const val ACROSS = 128

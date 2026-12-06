@@ -475,7 +475,7 @@ internal fun StockPage(multiple: Boolean, onDone: (List<Uri>) -> Unit, wanted: M
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search), keyboardActions = KeyboardActions(onSearch = { start() }), modifier = Modifier.fillMaxWidth(),
                 )
             }
-            if (words.isNotEmpty()) Text("Search", style = Type.BodyStrong.copy(color = Palette.Accent, fontSize = 14.sp), modifier = Modifier.clickable { start() }.padding(8.dp))
+            if (words.isNotEmpty()) Text("Pesquisar", style = Type.BodyStrong.copy(color = Palette.Accent, fontSize = 14.sp), modifier = Modifier.clickable { start() }.padding(8.dp))
         }
         // photos or videos; then the sites that have them; then a language of India, if wanted
         Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 2.dp), horizontalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -596,7 +596,7 @@ internal fun StockPage(multiple: Boolean, onDone: (List<Uri>) -> Unit, wanted: M
                 val ready = chosen.isNotEmpty() && fetching == null
                 Box(
                     Modifier.clip(RoundedCornerShape(8.dp)).background(if (ready) Palette.Accent else Color(0xFF1C5A60)).clickable(enabled = ready) { take(chosen.toList()) }.padding(horizontal = 18.dp, vertical = 9.dp),
-                ) { Text(if (chosen.isEmpty()) "Add" else "Add (${chosen.size})", style = Type.BodyStrong.copy(color = if (ready) Color.White else Color(0xFF7FA9AD), fontSize = 14.sp)) }
+                ) { Text(if (chosen.isEmpty()) "Adicionar" else "Add (${chosen.size})", style = Type.BodyStrong.copy(color = if (ready) Color.White else Color(0xFF7FA9AD), fontSize = 14.sp)) }
             }
         }
     }

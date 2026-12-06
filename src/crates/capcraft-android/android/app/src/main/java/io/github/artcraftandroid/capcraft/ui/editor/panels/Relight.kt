@@ -74,7 +74,7 @@ private val LIGHTS = listOf(
     ),
     "Ambient" to listOf(
         Light("Golden hour", 0xFFB86B, 0x8A6E5A, -150, 60, 70, 0),
-        Light("Blue hour", 0x9DB8FF, 0x3C4A78, -60, 55, 70, 0),
+        Light("Hora azul", 0x9DB8FF, 0x3C4A78, -60, 55, 70, 0),
         Light("Candle", 0xFFB070, 0x3A2A20, 30, 65, 40, 20),
         Light("Overcast", 0xE8ECF2, 0xA8B0BC, -90, 35, 100, 0),
         Light("Moonlight", 0xB8C8FF, 0x1E2640, -120, 60, 55, 0),
@@ -135,7 +135,7 @@ fun RelightPanel(vm: EditorViewModel) {
     PanelFrame("Relight", vm, height = 220.dp, titleOnTop = true, header = {
         Row(Modifier.fillMaxWidth().padding(start = 12.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(40.dp).clickable { set(null, null, null) }, contentAlignment = Alignment.Center) {
-                Glyph(LucideIcons.Ban, if (current == null) Palette.Text else Palette.TextSecondary, size = 20.dp, description = "None")
+                Glyph(LucideIcons.Ban, if (current == null) Palette.Text else Palette.TextSecondary, size = 20.dp, description = "Nenhum")
             }
             Row(Modifier.horizontalScroll(rememberScrollState())) {
                 LIGHTS.forEachIndexed { i, (name, _) ->

@@ -133,7 +133,7 @@ fun EditorScreen(path: String, incoming: List<Uri>, then: String? = null, close:
 
     fun export() {
         vm.stop()
-        if ((vm.timeline?.durationUs ?: 0L) <= 0L) vm.message = "Add media first" else exporting = true
+        if ((vm.timeline?.durationUs ?: 0L) <= 0L) vm.message = "Adicione uma mídia primeiro" else exporting = true
     }
 
     BackHandler {
@@ -250,7 +250,7 @@ private fun TopBar(vm: EditorViewModel, onClose: () -> Unit, onExport: () -> Uni
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(Modifier.padding(start = 6.dp).size(44.dp, 50.dp).clickable(onClick = onClose), contentAlignment = Alignment.Center) {
-            Glyph(LucideIcons.X, Palette.DockText, size = 26.dp, description = "Close")
+            Glyph(LucideIcons.X, Palette.DockText, size = 26.dp, description = "Fechar")
         }
         // finding a tool by its name, beside the close button as the reference has it
         Box(Modifier.size(44.dp, 50.dp).clickable { vm.stop(); vm.toolSearch = true }, contentAlignment = Alignment.Center) {
@@ -260,11 +260,11 @@ private fun TopBar(vm: EditorViewModel, onClose: () -> Unit, onExport: () -> Uni
         var menu by remember { mutableStateOf(false) }
         Box {
             Box(Modifier.size(40.dp, 50.dp).clickable { menu = true }, contentAlignment = Alignment.Center) {
-                Glyph(LucideIcons.EllipsisVertical, Palette.DockText, size = 22.dp, description = "More")
+                Glyph(LucideIcons.EllipsisVertical, Palette.DockText, size = 22.dp, description = "Mais")
             }
             androidx.compose.material3.DropdownMenu(menu, onDismissRequest = { menu = false }, containerColor = androidx.compose.ui.graphics.Color(0xFF2E2E2E)) {
                 androidx.compose.material3.DropdownMenuItem(
-                    text = { Text("Preview quality", style = Type.Small.copy(color = Palette.Text, fontSize = 14.sp)) },
+                    text = { Text("Qualidade da prévia", style = Type.Small.copy(color = Palette.Text, fontSize = 14.sp)) },
                     leadingIcon = { Glyph(LucideIcons.Gauge, Palette.DockText, size = 18.dp) },
                     onClick = {
                         menu = false
@@ -302,7 +302,7 @@ private fun TopBar(vm: EditorViewModel, onClose: () -> Unit, onExport: () -> Uni
                 .clickable(onClick = onExport),
             contentAlignment = Alignment.Center,
         ) {
-            Text("Export", style = Type.BodyStrong.copy(color = Palette.OnAccent, fontSize = 15.sp, fontWeight = FontWeight.Medium))
+            Text("Exportar", style = Type.BodyStrong.copy(color = Palette.OnAccent, fontSize = 15.sp, fontWeight = FontWeight.Medium))
         }
         Spacer(Modifier.width(16.dp))
     }
@@ -368,7 +368,7 @@ fun Preview(vm: EditorViewModel, modifier: Modifier) {
             }
         }
         if (t.rows.all { it.clips.isEmpty() }) {
-            Text("Add media to start editing", style = Type.Small)
+            Text("Adicione uma mídia para começar a editar", style = Type.Small)
         }
         if (!vm.fullscreen) PreparingBadge(vm, Modifier.align(Alignment.TopStart))
     }
@@ -623,7 +623,7 @@ private fun PlayBar(vm: EditorViewModel) {
                         if (onKey) LucideIcons.DiamondMinus else LucideIcons.DiamondPlus,
                         if (!inside) Palette.Disabled else if (onKey) Palette.Accent else Palette.DockText,
                         size = 24.dp,
-                        description = if (onKey) "Remove keyframe" else "Add keyframe",
+                        description = if (onKey) "Remove keyframe" else "Adicionar quadro-chave",
                     )
                 }
             }

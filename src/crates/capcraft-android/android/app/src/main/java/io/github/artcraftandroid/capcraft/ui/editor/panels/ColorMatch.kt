@@ -160,7 +160,7 @@ internal fun ColumnScope.ColorMatchSheet(vm: EditorViewModel, clip: ClipView, cl
             }
             working = false
             if (found == null) {
-                vm.message = "Could not read the picture"
+                vm.message = "Não foi possível ler a imagem"
             } else {
                 found.put("strength", colorMatchOn(vm, clip.id)?.optDouble("strength", 100.0) ?: 100.0)
                 setColorMatch(vm, clip.id, found)
@@ -173,7 +173,7 @@ internal fun ColumnScope.ColorMatchSheet(vm: EditorViewModel, clip: ClipView, cl
             scope.launch {
                 val picked = withContext(Threads.thumbnails) { runCatching { smallPhoto(vm, uri) }.getOrNull() }
                 if (picked == null) {
-                    vm.message = "Could not read the photo"
+                    vm.message = "Não foi possível ler a foto"
                 } else {
                     photo = picked
                     match { picked }
@@ -182,7 +182,7 @@ internal fun ColumnScope.ColorMatchSheet(vm: EditorViewModel, clip: ClipView, cl
         }
     }
     val on = remember(clip.json) { colorMatchOn(vm, clip.id) }
-    SheetHead("Color match", {
+    SheetHead("Correspondência de cores", {
         photo = null
         if (on != null) setColorMatch(vm, clip.id, null)
     }, close)
@@ -229,11 +229,11 @@ internal fun ColumnScope.ColorMatchSheet(vm: EditorViewModel, clip: ClipView, cl
                 held = null
                 vm.endGesture()
             },
-            title = "Strength",
+            title = "Intensidade",
         )
     } else {
         Text(
-            if (working) "Reading the picture…" else "Choose a frame or a photo to take the colors of.",
+            if (working) "Lendo a imagem…" else "Escolha um quadro ou uma foto para usar como referência de cores.",
             style = Type.Small,
             modifier = Modifier.align(Alignment.CenterHorizontally).padding(top = 4.dp),
         )

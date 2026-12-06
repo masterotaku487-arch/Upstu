@@ -86,7 +86,7 @@ fun SpeedCurveEditor(vm: EditorViewModel, clip: ClipView, start: List<Pair<Doubl
             Spacer(Modifier.weight(1f))
             val removable = chosen in 1 until points.size - 1
             Text(
-                if (removable) "Delete beat" else "Add beat",
+                if (removable) "Excluir batida" else "Adicionar batida",
                 style = Type.Small.copy(color = Palette.Text),
                 modifier = Modifier.clickable {
                     if (removable) {

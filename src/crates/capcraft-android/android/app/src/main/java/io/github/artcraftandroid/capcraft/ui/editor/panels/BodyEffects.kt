@@ -44,7 +44,7 @@ private const val BODY = "capcraftBody"
 private class BodyLook(val kind: String, val label: String)
 
 private val LOOKS = listOf(
-    BodyLook("", "None"),
+    BodyLook("", "Nenhum"),
     BodyLook("blur", "Blur background"),
     BodyLook("pop", "Colour pop"),
     BodyLook("spot", "Spotlight"),
@@ -84,7 +84,7 @@ private fun same(a: String, b: String) = if (a.startsWith("tint:") && b.startsWi
 fun BodyEffectsPanel(vm: EditorViewModel) {
     val clip = vm.selectedClip?.takeIf { it.kind == "video" || it.kind == "image" } ?: vm.mainClipAtPlayhead()
     if (clip == null) {
-        vm.message = "Add a video first"
+        vm.message = "Adicione um vídeo primeiro"
         vm.panel = null
         return
     }
@@ -98,7 +98,7 @@ fun BodyEffectsPanel(vm: EditorViewModel) {
         object : SpeechListener {
             override fun onProgress(fraction: Float, stage: String) {
                 scope.launch(Dispatchers.Main) {
-                    progress = (if (stage == "download") "Downloading the model" else "Finding the person") to fraction
+                    progress = (if (stage == "download") "Baixando o modelo" else "Encontrando a pessoa") to fraction
                 }
             }
 
@@ -120,7 +120,7 @@ fun BodyEffectsPanel(vm: EditorViewModel) {
     fun choose(kind: String) {
         val s = vm.session ?: return
         if (same(kind, current)) return
-        if (kind.isNotEmpty()) progress = "Finding the person" to 0f
+        if (kind.isNotEmpty()) progress = "Encontrando a pessoa" to 0f
         scope.launch(Threads.commands) {
             // the edit is in at once; the masks come after, through the listener
             runCatching { s.bodyEffect(clip.id, kind, listener); s.view() }
@@ -129,13 +129,13 @@ fun BodyEffectsPanel(vm: EditorViewModel) {
         }
     }
     val frame = vm.lastFrame
-    PanelFrame("Body effects", vm, tall = true, titleOnTop = true) {
+    PanelFrame("Efeitos corporais", vm, tall = true, titleOnTop = true) {
         val p = progress
         if (p != null) {
             Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text("${p.first}… ${(p.second * 100).roundToInt()}%", style = Type.Small.copy(color = Palette.Text), modifier = Modifier.weight(1f))
                 Text(
-                    "Stop",
+                    "Parar",
                     style = Type.Small.copy(color = Palette.Text),
                     modifier = Modifier.clickable { vm.session?.cancelBackground(); progress = null }.padding(4.dp),
                 )
@@ -207,7 +207,7 @@ private fun TintControls(vm: EditorViewModel, clipId: String) {
             next.getJSONObject(at).optJSONObject("params")?.put("amount", v.toDouble())
             vm.patch(copy, JSONObject().put("videoEffects", next), "people-tint")
         },
-        onDone = { vm.endGesture() }, title = "Amount",
+        onDone = { vm.endGesture() }, title = "Quantidade",
     )
     Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp)) {
         Text(

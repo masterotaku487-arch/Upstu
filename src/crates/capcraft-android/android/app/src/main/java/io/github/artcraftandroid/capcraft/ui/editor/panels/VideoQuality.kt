@@ -68,14 +68,14 @@ private const val ENHANCE_CLEAN = 30.0
 private class QualityTool(val key: String, val label: String, val icon: ImageVector)
 
 private val TOOLS = listOf(
-    QualityTool("enhance", "Auto enhance", LucideIcons.WandSparkles),
-    QualityTool("hd", "Enhance quality", MaterialIcons.Hd),
-    QualityTool("noise", "Reduce image noise", MaterialIcons.Grain),
-    QualityTool("auto", "Auto adjust", LucideIcons.Palette),
-    QualityTool("stabilize", "Stabilize", LucideIcons.Vibrate),
-    QualityTool("flow", "Optical flow", LucideIcons.Layers),
-    QualityTool("superres", "Super resolution", LucideIcons.ZoomIn),
-    QualityTool("flicker", "Remove flickers", LucideIcons.Sun),
+    QualityTool("enhance", "Melhoria automática", LucideIcons.WandSparkles),
+    QualityTool("hd", "Melhorar qualidade", MaterialIcons.Hd),
+    QualityTool("noise", "Reduzir ruído da imagem", MaterialIcons.Grain),
+    QualityTool("auto", "Ajuste automático", LucideIcons.Palette),
+    QualityTool("stabilize", "Estabilizar", LucideIcons.Vibrate),
+    QualityTool("flow", "Fluxo óptico", LucideIcons.Layers),
+    QualityTool("superres", "Super-resolução", LucideIcons.ZoomIn),
+    QualityTool("flicker", "Remover cintilação", LucideIcons.Sun),
 )
 
 /**
@@ -303,7 +303,7 @@ internal fun ColumnScope.QualityContent(vm: EditorViewModel) {
             }
             working = false
             if (base == null) {
-                vm.message = "Could not read the picture"
+                vm.message = "Não foi possível ler a imagem"
                 return@launch
             }
             // whichever one-tap tool was on gives way
@@ -329,7 +329,7 @@ internal fun ColumnScope.QualityContent(vm: EditorViewModel) {
 
     fun tap(key: String) {
         if (!visual) {
-            vm.message = "Choose a video or photo first"
+            vm.message = "Escolha um vídeo ou uma foto primeiro"
             return
         }
         when (key) {
@@ -454,7 +454,7 @@ internal fun ColumnScope.QualityContent(vm: EditorViewModel) {
         smoothing != null -> Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
             Text("Smoothing the motion… ${((smoothing ?: 0f) * 100).roundToInt()}%", style = Type.Small.copy(color = Palette.Text), modifier = Modifier.weight(1f))
             Text(
-                "Cancel",
+                "Cancelar",
                 style = Type.Small.copy(color = Palette.Text),
                 modifier = Modifier.clickable { runCatching { io.github.artcraftandroid.capcraft.core.cancelSmoothSlowMotion() } }.padding(8.dp),
             )
@@ -462,12 +462,12 @@ internal fun ColumnScope.QualityContent(vm: EditorViewModel) {
         evening != null -> Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp), verticalAlignment = Alignment.CenterVertically) {
             Text("Removing flickers… ${((evening ?: 0f) * 100).roundToInt()}%", style = Type.Small.copy(color = Palette.Text), modifier = Modifier.weight(1f))
             Text(
-                "Cancel",
+                "Cancelar",
                 style = Type.Small.copy(color = Palette.Text),
                 modifier = Modifier.clickable { runCatching { io.github.artcraftandroid.capcraft.core.cancelDeflicker() } }.padding(8.dp),
             )
         }
-        working -> Text("Reading the picture…", style = Type.Small.copy(color = Palette.TextSecondary), modifier = Modifier.padding(horizontal = 20.dp))
+        working -> Text("Lendo a imagem…", style = Type.Small.copy(color = Palette.TextSecondary), modifier = Modifier.padding(horizontal = 20.dp))
         strength != null -> ValueSlider(
             value = held ?: strength.toFloat(),
             range = 0f..100f,
@@ -498,7 +498,7 @@ internal fun ColumnScope.QualityContent(vm: EditorViewModel) {
         ) {
             Glyph(LucideIcons.RotateCcw, Palette.DockText, size = 18.dp)
             Spacer(Modifier.width(6.dp))
-            Text("Reset", style = Type.Body.copy(color = Palette.DockText))
+            Text("Redefinir", style = Type.Body.copy(color = Palette.DockText))
         }
     }
 }

@@ -134,19 +134,19 @@ class ScreenRecordService : Service() {
     private fun channel(): String {
         val manager = getSystemService(NotificationManager::class.java)
         if (manager?.getNotificationChannel(CHANNEL) == null) {
-            manager?.createNotificationChannel(NotificationChannel(CHANNEL, "Screen recording", NotificationManager.IMPORTANCE_LOW))
+            manager?.createNotificationChannel(NotificationChannel(CHANNEL, "Gravação de tela", NotificationManager.IMPORTANCE_LOW))
         }
         return CHANNEL
     }
 
     private fun notification() = NotificationCompat.Builder(this, channel())
         .setSmallIcon(android.R.drawable.presence_video_online)
-        .setContentTitle("Recording the screen")
-        .setContentText("Tap Stop to finish and edit it")
+        .setContentTitle("Gravando a tela")
+        .setContentText("Toque em Parar para finalizar e editar")
         .setOngoing(true)
         .addAction(
             0,
-            "Stop",
+            "Parar",
             PendingIntent.getService(this, 1, Intent(this, ScreenRecordService::class.java).setAction(STOP), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT),
         )
         .build()
@@ -159,8 +159,8 @@ class ScreenRecordService : Service() {
                 .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_GRANT_READ_URI_PERMISSION)
             val note = NotificationCompat.Builder(this, channel())
                 .setSmallIcon(android.R.drawable.presence_video_online)
-                .setContentTitle("Screen recorded")
-                .setContentText("Tap to edit it")
+                .setContentTitle("Tela gravada")
+                .setContentText("Toque para editar")
                 .setAutoCancel(true)
                 .setContentIntent(PendingIntent.getActivity(this, 2, open, PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT))
                 .build()

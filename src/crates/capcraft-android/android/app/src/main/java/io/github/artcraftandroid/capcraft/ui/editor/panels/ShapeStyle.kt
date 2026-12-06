@@ -47,7 +47,7 @@ fun ShapeStylePanel(vm: EditorViewModel) {
     }
     PanelFrame("Style", vm, height = 200.dp) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp)) {
-            listOf("Fill", "Outline").forEachIndexed { i, label ->
+            listOf("Preenchimento", "Contorno").forEachIndexed { i, label ->
                 if (drawn && i == 0) return@forEachIndexed
                 Text(
                     label,
@@ -90,7 +90,7 @@ fun ShapeStylePanel(vm: EditorViewModel) {
                         thickness = null
                         vm.endGesture()
                     },
-                    title = "Thickness",
+                    title = "Espessura",
                 )
             }
         }

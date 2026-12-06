@@ -115,7 +115,7 @@ fun PackagesPanel(vm: EditorViewModel, kind: String, target: Panel.Target) {
     }
     // effects are browsed as the reference does: a search field in the bar, categories under it
     var query by remember { mutableStateOf("") }
-    PanelFrame("Effects", vm, tall = true, titleOnTop = true, header = { SearchField(query, { query = it }, "Search effects") }) {
+    PanelFrame("Efeitos", vm, tall = true, titleOnTop = true, header = { SearchField(query, { query = it }, "Search effects") }) {
         PackagesContent(vm, kind, target, query)
     }
 }
@@ -143,7 +143,7 @@ fun LookPanel(vm: EditorViewModel, startTab: Int, target: Panel.Target) {
     }
 }
 
-private val LOOK_TABS = listOf("Presets", "Filters", "Adjust", "Video quality")
+private val LOOK_TABS = listOf("Presets", "Filters", "Adjust", "Qualidade do vídeo")
 
 /** A shelf of the engine's packages of [kind], with its categories and a strength slider. */
 @Composable
@@ -159,13 +159,13 @@ private fun ColumnScope.PackagesContent(vm: EditorViewModel, kind: String, targe
             "filter" -> it.id != "concat.adjust" && it.category != "Adjust"
             // keying and masking have tools of their own (Remove BG, Mask), and the colour and
             // detail corrections are Adjust's
-            "effect" -> it.category !in setOf("Cutout", "Color", "Basic", "Text") && it.id !in ADJUST_DUPLICATES
+            "effect" -> it.category !in setOf("Cutout", "Cor", "Básico", "Texto") && it.id !in ADJUST_DUPLICATES
             // loudness, noise and voice cleaning are ticks in the Volume panel
             "audio" -> it.id !in CLEANER_IDS
             else -> true
         }
     }
-    val categories = remember(all) { listOf("All") + all.map { it.category }.distinct() }
+    val categories = remember(all) { listOf("Todos") + all.map { it.category }.distinct() }
     var category by remember { mutableIntStateOf(0) }
     // the bookmark at the head of the shelf: what was kept by a long press
     val context = androidx.compose.ui.platform.LocalContext.current
@@ -173,7 +173,7 @@ private fun ColumnScope.PackagesContent(vm: EditorViewModel, kind: String, targe
     var keptTab by remember { mutableStateOf(false) }
     val kept = remember(Favorites.version.intValue, kind) { if (keepable) Favorites.of(context, kind) else emptySet() }
     fun keep(p: PackageInfo) {
-        vm.message = if (Favorites.toggle(context, kind, p.id)) "Added to favorites" else "Removed from favorites"
+        vm.message = if (Favorites.toggle(context, kind, p.id)) "Adicionado aos favoritos" else "Removido dos favoritos"
     }
     val shown = when {
         query.isNotBlank() -> all.filter { it.name.contains(query.trim(), ignoreCase = true) }
@@ -267,9 +267,9 @@ private fun ColumnScope.PackagesContent(vm: EditorViewModel, kind: String, targe
         if (kind == "filter") {
             Row(Modifier.fillMaxWidth().height(48.dp), verticalAlignment = Alignment.CenterVertically) {
                 if (searching) {
-                    Box(Modifier.weight(1f)) { SearchField(ownQuery, { ownQuery = it }, "Search filters", autoFocus = true) }
+                    Box(Modifier.weight(1f)) { SearchField(ownQuery, { ownQuery = it }, "Pesquisar filtros", autoFocus = true) }
                     Text(
-                        "Cancel",
+                        "Cancelar",
                         style = Type.Body.copy(color = Palette.DockText),
                         modifier = Modifier.clickable { ownQuery = ""; searching = false }.padding(horizontal = 12.dp, vertical = 8.dp),
                     )
@@ -277,7 +277,7 @@ private fun ColumnScope.PackagesContent(vm: EditorViewModel, kind: String, targe
                     Box(
                         Modifier.padding(start = 12.dp).size(32.dp).clip(CircleShape).background(Color(0xFF3A3A3A)).clickable { searching = true },
                         contentAlignment = Alignment.Center,
-                    ) { Glyph(LucideIcons.Search, Palette.DockText, size = 16.dp, description = "Search filters") }
+                    ) { Glyph(LucideIcons.Search, Palette.DockText, size = 16.dp, description = "Pesquisar filtros") }
                     // a .cube table from the phone, made a filter of the user's own
                     Box(
                         Modifier.padding(start = 8.dp).size(32.dp).clip(CircleShape).background(Color(0xFF3A3A3A))
@@ -300,7 +300,7 @@ private fun ColumnScope.PackagesContent(vm: EditorViewModel, kind: String, targe
         }
         if (keptTab && query.isBlank() && shown.isEmpty()) {
             Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
-                Text("Press and hold one to keep it here", style = Type.Small)
+                Text("Pressione e segure um item para mantê-lo aqui", style = Type.Small)
             }
             return@run
         }
@@ -312,7 +312,7 @@ private fun ColumnScope.PackagesContent(vm: EditorViewModel, kind: String, targe
                         Glyph(LucideIcons.CircleSlash, Palette.TextSecondary, size = 26.dp)
                     }
                 } else {
-                    GridTile("None", current == null, onClick = { apply(null) }) {
+                    GridTile("Nenhum", current == null, onClick = { apply(null) }) {
                         Glyph(LucideIcons.CircleSlash, Palette.TextSecondary, size = 26.dp)
                     }
                 }
@@ -393,7 +393,7 @@ private fun ColumnScope.PackagesContent(vm: EditorViewModel, kind: String, targe
                 Row(Modifier.clickable { filterToAll(vm, clip.id, ids) }.padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
                     Glyph(LucideIcons.Layers, Palette.DockText, size = 18.dp)
                     Spacer(Modifier.width(6.dp))
-                    Text("Apply to all", style = Type.Body.copy(color = Palette.DockText))
+                    Text("Aplicar a todos", style = Type.Body.copy(color = Palette.DockText))
                 }
             }
         }
@@ -481,7 +481,7 @@ private fun filterToAll(vm: EditorViewModel, clipId: String, ids: Set<String>) {
     }
     if (batch.length() > 0) {
         vm.edit { applyBatch(batch.toString()) }
-        vm.message = "Applied to all"
+        vm.message = "Aplicado a todos"
     }
 }
 
@@ -532,11 +532,11 @@ private val KNOBS = listOf(
     Knob("grain", "Grain", 0f, 100f, 0f, PLUS, group = 2),
     // ── the tone curves and the colour wheels, each a sheet of its own
     Knob(GRAPHS, "Curves", 0f, 0f, 0f, group = 3),
-    Knob(WHEELS, "Color wheel", 0f, 0f, 0f, group = 3),
+    Knob(WHEELS, "Roda de cores", 0f, 0f, 0f, group = 3),
 )
 
 /** The names over the knob groups, by [Knob.group]. */
-private val KNOB_GROUPS = listOf("Light", "Color", "Detail", "Curves")
+private val KNOB_GROUPS = listOf("Light", "Cor", "Detail", "Curves")
 
 /**
  * Packages that are also knobs in Adjust. They stay in the engine for old projects and adjustment
@@ -548,10 +548,10 @@ internal val ADJUST_DUPLICATES = setOf("concat.vignette", "concat.film-grain")
 private class SmartTool(val label: String, val icon: androidx.compose.ui.graphics.vector.ImageVector, val colourOnly: Boolean, val sheet: String? = null)
 
 private val SMART = listOf(
-    SmartTool("Auto adjust", LucideIcons.WandSparkles, colourOnly = false),
+    SmartTool("Ajuste automático", LucideIcons.WandSparkles, colourOnly = false),
     SmartTool("Color correction", LucideIcons.Leaf, colourOnly = true),
     // worked out against a reference, which its own sheet has chosen
-    SmartTool("Color match", LucideIcons.Pipette, colourOnly = true, sheet = COLOR_MATCH),
+    SmartTool("Correspondência de cores", LucideIcons.Pipette, colourOnly = true, sheet = COLOR_MATCH),
 )
 
 /** What Color correction keeps of the worked-out adjustments: the colour, not the light. */
@@ -788,7 +788,7 @@ private fun ColumnScope.AdjustContent(vm: EditorViewModel) {
     /** Reads the picture under the playhead and puts what [tool] makes of it on the knobs. */
     fun runSmart(tool: SmartTool) {
         val c = target?.takeIf { it.kind == "video" || it.kind == "image" } ?: run {
-            vm.message = "Choose a video or photo first"
+            vm.message = "Escolha um vídeo ou uma foto primeiro"
             return
         }
         val key = "${c.id}:${-1 - SMART.indexOf(tool)}"
@@ -806,7 +806,7 @@ private fun ColumnScope.AdjustContent(vm: EditorViewModel) {
             }
             reading = false
             if (all == null) {
-                vm.message = "Could not read the picture"
+                vm.message = "Não foi possível ler a imagem"
                 return@launch
             }
             val base = JSONObject()
@@ -879,7 +879,7 @@ private fun ColumnScope.AdjustContent(vm: EditorViewModel) {
         }
         if (batch.length() > 0) {
             vm.edit { applyBatch(batch.toString()) }
-            vm.message = "Applied to all"
+            vm.message = "Aplicado a todos"
         }
     }
 
@@ -935,7 +935,7 @@ private fun ColumnScope.AdjustContent(vm: EditorViewModel) {
                         when {
                             tool.sheet == null -> runSmart(tool)
                             matchable(target) -> sheet = tool.sheet
-                            else -> vm.message = "Choose a video or photo first"
+                            else -> vm.message = "Escolha um vídeo ou uma foto primeiro"
                         }
                     }) { tint -> Glyph(tool.icon, tint, size = 22.dp) }
                 }
@@ -988,7 +988,7 @@ private fun ColumnScope.AdjustContent(vm: EditorViewModel) {
             // how much of what the smart tool worked out is on
             val base = found?.takeIf { it.first == "${target?.id}:$which" }?.second
             when {
-                reading -> Text("Reading the picture…", style = Type.Small, modifier = Modifier.align(Alignment.CenterHorizontally).padding(top = 10.dp))
+                reading -> Text("Lendo a imagem…", style = Type.Small, modifier = Modifier.align(Alignment.CenterHorizontally).padding(top = 10.dp))
                 base != null -> ValueSlider(
                     value = strength,
                     range = 0f..100f,
@@ -1024,13 +1024,13 @@ private fun ColumnScope.AdjustContent(vm: EditorViewModel) {
             Row(Modifier.clickable(onClick = ::reset).padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Glyph(LucideIcons.RotateCcw, Palette.DockText, size = 18.dp)
                 Spacer(Modifier.width(6.dp))
-                Text("Reset", style = Type.Body.copy(color = Palette.DockText))
+                Text("Redefinir", style = Type.Body.copy(color = Palette.DockText))
             }
             Spacer(Modifier.width(12.dp))
             Row(Modifier.clickable(onClick = ::applyToAll).padding(8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Glyph(LucideIcons.Layers, Palette.DockText, size = 18.dp)
                 Spacer(Modifier.width(6.dp))
-                Text("Apply to all", style = Type.Body.copy(color = Palette.DockText))
+                Text("Aplicar a todos", style = Type.Body.copy(color = Palette.DockText))
             }
             Spacer(Modifier.width(12.dp))
             Row(Modifier.clickable { vm.scopes = !vm.scopes }.padding(8.dp), verticalAlignment = Alignment.CenterVertically) {

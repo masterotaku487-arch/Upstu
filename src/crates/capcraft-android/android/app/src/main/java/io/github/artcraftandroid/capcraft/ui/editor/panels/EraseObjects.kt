@@ -123,7 +123,7 @@ private fun listen(vm: EditorViewModel, found: (List<Thing>) -> Unit = {}, outli
     }
 
     override fun onProgress(fraction: Float, stage: String) = main {
-        Erasing.job = if (stage == "download") "Downloading the model" to fraction else doing to -1f
+        Erasing.job = if (stage == "download") "Baixando o modelo" to fraction else doing to -1f
     }
 
     override fun onFound(things: List<Thing>) = main {
@@ -147,9 +147,9 @@ private fun listen(vm: EditorViewModel, found: (List<Thing>) -> Unit = {}, outli
 
 private fun find(vm: EditorViewModel, clip: ClipView) {
     val s = vm.session ?: return
-    Erasing.job = "Looking for people" to -1f
+    Erasing.job = "Procurando pessoas" to -1f
     val path = clip.path
-    val listener = listen(vm, found = { if (Erasing.path == path) Erasing.things = it.take(MOST_THINGS) }, failed = { Erasing.things = emptyList() }, doing = "Looking for people")
+    val listener = listen(vm, found = { if (Erasing.path == path) Erasing.things = it.take(MOST_THINGS) }, failed = { Erasing.things = emptyList() }, doing = "Procurando pessoas")
     vm.viewModelScope.launch(Threads.commands) {
         runCatching { s.findThings(clip.id, listener) }.onFailure { e ->
             withContext(Dispatchers.Main) { Erasing.job = null; Erasing.things = emptyList(); vm.message = e.userMessage }
@@ -165,8 +165,8 @@ private fun toggle(vm: EditorViewModel, clip: ClipView, index: Int) {
     val thing = Erasing.things?.getOrNull(index) ?: return
     val path = clip.path
     Erasing.asked = index
-    Erasing.job = "Finding the outline" to -1f
-    val listener = listen(vm, outline = { patch -> if (Erasing.path == path) Erasing.picked[index] = Marked(patch, drawn(patch)) }, doing = "Finding the outline")
+    Erasing.job = "Encontrando o contorno" to -1f
+    val listener = listen(vm, outline = { patch -> if (Erasing.path == path) Erasing.picked[index] = Marked(patch, drawn(patch)) }, doing = "Encontrando o contorno")
     vm.viewModelScope.launch(Threads.commands) {
         runCatching { s.outlineThing(clip.id, thing, listener) }.onFailure { e ->
             withContext(Dispatchers.Main) { Erasing.job = null; Erasing.asked = null; vm.message = e.userMessage }
@@ -179,8 +179,8 @@ private fun choose(vm: EditorViewModel, clip: ClipView, at: Offset) {
     if (Erasing.job != null) return
     val s = vm.session ?: return
     val path = clip.path
-    Erasing.job = "Finding the outline" to -1f
-    val listener = listen(vm, outline = { patch -> if (Erasing.path == path) Erasing.extra.add(Marked(patch, drawn(patch))) }, doing = "Finding the outline")
+    Erasing.job = "Encontrando o contorno" to -1f
+    val listener = listen(vm, outline = { patch -> if (Erasing.path == path) Erasing.extra.add(Marked(patch, drawn(patch))) }, doing = "Encontrando o contorno")
     vm.viewModelScope.launch(Threads.commands) {
         runCatching { s.outlineAt(clip.id, at.x, at.y, listener) }.onFailure { e ->
             withContext(Dispatchers.Main) { Erasing.job = null; vm.message = e.userMessage }
@@ -193,10 +193,10 @@ private fun remove(vm: EditorViewModel, clip: ClipView) {
     val s = vm.session ?: return
     val patches = Erasing.chosen.map { it.patch }
     if (patches.isEmpty() || Erasing.job != null) return
-    Erasing.job = "Removing" to 0f
+    Erasing.job = "Removendo" to 0f
     val listener = object : SpeechListener {
         override fun onProgress(fraction: Float, stage: String) {
-            vm.viewModelScope.launch(Dispatchers.Main) { Erasing.job = (if (stage == "download") "Downloading the model" else "Removing") to fraction }
+            vm.viewModelScope.launch(Dispatchers.Main) { Erasing.job = (if (stage == "download") "Baixando o modelo" else "Removendo") to fraction }
         }
 
         override fun onDone(result: TimelineView?) {
@@ -253,7 +253,7 @@ fun EraseObjectsPanel(vm: EditorViewModel) {
     val clip = vm.selectedClip ?: run { vm.panel = null; return }
     if (clip.kind != "image") {
         vm.panel = null
-        vm.message = "This works on photos. Freeze a frame of the video first"
+        vm.message = "Isso funciona em fotos. Primeiro congele um quadro do vídeo."
         return
     }
     val toFetch = remember(clip.path) { runCatching { objectsDownload().toLong() }.getOrDefault(0L) }
@@ -277,10 +277,10 @@ fun EraseObjectsPanel(vm: EditorViewModel) {
         }
     }
     val chosen = Erasing.chosen.size
-    PanelFrame("Remove objects", vm, height = 300.dp, left = {
+    PanelFrame("Remover objetos", vm, height = 300.dp, left = {
         if (chosen > 0 && Erasing.job == null) {
             Text(
-                "Clear",
+                "Limpar",
                 style = Type.Small.copy(color = Palette.DockText),
                 modifier = Modifier.clickable { Erasing.picked.clear(); Erasing.extra.clear() }.padding(8.dp),
             )
@@ -323,7 +323,7 @@ fun EraseObjectsPanel(vm: EditorViewModel) {
                 label = { "${it.roundToInt()}" },
                 onChange = { Erasing.brush = it / 100f },
                 onDone = {},
-                title = "Size",
+                title = "Tamanho",
             )
         } else {
             Text(

@@ -57,7 +57,7 @@ fun IsolateVoicePanel(vm: EditorViewModel) {
     val listener = remember {
         object : SpeechListener {
             override fun onProgress(fraction: Float, stage: String) {
-                scope.launch(Dispatchers.Main) { job = (if (stage == "download") "Downloading the voice model" else "Isolating the voice") to fraction }
+                scope.launch(Dispatchers.Main) { job = (if (stage == "download") "Downloading the voice model" else "Isolando a voz") to fraction }
             }
 
             override fun onDone(result: TimelineView?) {
@@ -77,21 +77,21 @@ fun IsolateVoicePanel(vm: EditorViewModel) {
     }
     fun set(want: Boolean) {
         val s = vm.session ?: return
-        if (want) job = "Isolating the voice" to 0f
+        if (want) job = "Isolando a voz" to 0f
         vm.stop()
         scope.launch(Threads.commands) {
             runCatching { s.isolateVoice(clip.id, want, listener) }
                 .onFailure { e -> launch(Dispatchers.Main) { job = null; vm.message = e.userMessage } }
         }
     }
-    PanelFrame("Isolate voice", vm, height = 210.dp, titleOnTop = true) {
+    PanelFrame("Isolar voz", vm, height = 210.dp, titleOnTop = true) {
         Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp)) {
             Row(
                 Modifier.fillMaxWidth().height(52.dp).clip(RoundedCornerShape(10.dp)).background(Color(0xFF2E2E2E))
                     .clickable(enabled = job == null && clip.audible) { set(!on) }.padding(horizontal = 14.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text("Isolate voice", style = Type.Body.copy(fontSize = 16.sp, color = Palette.Text), modifier = Modifier.weight(1f))
+                Text("Isolar voz", style = Type.Body.copy(fontSize = 16.sp, color = Palette.Text), modifier = Modifier.weight(1f))
                 Box(
                     Modifier.size(40.dp, 24.dp).clip(RoundedCornerShape(12.dp)).background(if (on) Palette.Accent else Color(0xFF555555)).padding(3.dp),
                     contentAlignment = if (on) Alignment.CenterEnd else Alignment.CenterStart,
@@ -103,7 +103,7 @@ fun IsolateVoicePanel(vm: EditorViewModel) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text("${running.first} ${(running.second * 100).toInt()}%", style = Type.Small.copy(color = Palette.Text), modifier = Modifier.weight(1f))
                     Text(
-                        "Stop",
+                        "Parar",
                         style = Type.Small.copy(color = Palette.Text),
                         modifier = Modifier.clickable { runCatching { cancelIsolateVoice() }; job = null }.padding(8.dp),
                     )

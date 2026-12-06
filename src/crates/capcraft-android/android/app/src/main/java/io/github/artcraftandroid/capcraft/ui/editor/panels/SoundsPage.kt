@@ -181,9 +181,19 @@ fun SoundsPage(vm: EditorViewModel) {
         if (old != null) vm.replace(old, uri) else vm.addFile(uri, asAudio = true)
         vm.replacingSound = null
     }
-    val fromFiles = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
-        if (uri != null) {
-            take(uri)
+    fun takeMany(uris: List<android.net.Uri>) {
+        if (uris.isEmpty()) return
+        val old = vm.replacingSound?.let { vm.clip(it) }
+        if (old != null && uris.size == 1) {
+            vm.replace(old, uris.first())
+        } else {
+            vm.addFiles(uris.take(15), asAudio = true)
+        }
+        vm.replacingSound = null
+    }
+    val fromFiles = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
+        if (uris.isNotEmpty()) {
+            takeMany(uris)
             vm.panel = null
         }
     }
@@ -256,7 +266,7 @@ fun SoundsPage(vm: EditorViewModel) {
     ) {
         Row(Modifier.fillMaxWidth().height(52.dp).padding(horizontal = 6.dp), verticalAlignment = Alignment.CenterVertically) {
             Box(Modifier.size(44.dp).clickable { vm.panel = null }, contentAlignment = Alignment.Center) {
-                Glyph(LucideIcons.X, Color.White, size = 24.dp, description = "Close")
+                Glyph(LucideIcons.X, Color.White, size = 24.dp, description = "Fechar")
             }
             Text(
                 "Sounds",
@@ -273,7 +283,7 @@ fun SoundsPage(vm: EditorViewModel) {
             Glyph(LucideIcons.Search, Palette.TextSecondary, size = 18.dp)
             Spacer(Modifier.width(8.dp))
             Box(Modifier.weight(1f)) {
-                if (query.isEmpty()) Text("Search your sounds", style = Type.Body.copy(color = Palette.TextSecondary, fontSize = 15.sp))
+                if (query.isEmpty()) Text("Pesquisar seus sons", style = Type.Body.copy(color = Palette.TextSecondary, fontSize = 15.sp))
                 BasicTextField(
                     query,
                     { query = it },
@@ -301,12 +311,12 @@ fun SoundsPage(vm: EditorViewModel) {
                 item {
                     Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp)) {
                         Spacer(Modifier.height(16.dp))
-                        Text("Your audio", style = Type.Body.copy(color = Color.White, fontSize = 17.sp))
+                        Text("Seu áudio", style = Type.Body.copy(color = Color.White, fontSize = 17.sp))
                         Spacer(Modifier.height(14.dp))
                         Row(Modifier.fillMaxWidth()) {
-                            ShelfTile("Extracted", LucideIcons.ImagePlay, !device, Modifier.weight(1f)) { device = false }
+                            ShelfTile("Extraído", LucideIcons.ImagePlay, !device, Modifier.weight(1f)) { device = false }
                             Spacer(Modifier.width(36.dp))
-                            ShelfTile("Device", LucideIcons.Folder, device, Modifier.weight(1f)) {
+                            ShelfTile("Dispositivo", LucideIcons.Folder, device, Modifier.weight(1f)) {
                                 device = true
                                 if (!allowed) ask.launch(audioPermission())
                             }
@@ -331,7 +341,7 @@ fun SoundsPage(vm: EditorViewModel) {
                             Text("Allow access to the music on this phone to list it here.", style = Type.Small.copy(color = Palette.TextSecondary))
                             Spacer(Modifier.height(10.dp))
                             Text(
-                                "Choose a file instead",
+                                "Adicionar faixas de áudio (até 15)",
                                 style = Type.Body.copy(color = Palette.Accent),
                                 modifier = Modifier.clickable { fromFiles.launch(arrayOf("audio/*")) }.padding(vertical = 6.dp),
                             )
@@ -346,7 +356,7 @@ fun SoundsPage(vm: EditorViewModel) {
                     })
                 }
                 if (device && allowed && music != null && music.orEmpty().isEmpty()) {
-                    item { Text("No music on this phone", style = Type.Small.copy(color = Palette.TextSecondary), modifier = Modifier.padding(20.dp)) }
+                    item { Text("Não há música neste celular", style = Type.Small.copy(color = Palette.TextSecondary), modifier = Modifier.padding(20.dp)) }
                 }
             } else {
                 val list = favourites.matching()
@@ -420,13 +430,13 @@ private fun SoundRow(
             }
             if (playing) {
                 Box(Modifier.size(40.dp).clickable(onClick = onKeep), contentAlignment = Alignment.Center) {
-                    Glyph(LucideIcons.Bookmark, if (kept) Palette.Accent else Color.White, size = 20.dp, description = "Bookmark")
+                    Glyph(LucideIcons.Bookmark, if (kept) Palette.Accent else Color.White, size = 20.dp, description = "Favoritar")
                 }
                 Spacer(Modifier.width(6.dp))
                 Box(
                     Modifier.size(30.dp).clip(RoundedCornerShape(6.dp)).background(Palette.Accent).clickable(onClick = onUse),
                     contentAlignment = Alignment.Center,
-                ) { Glyph(LucideIcons.Plus, Color.White, size = 18.dp, description = "Use") }
+                ) { Glyph(LucideIcons.Plus, Color.White, size = 18.dp, description = "Usar") }
             }
         }
         if (playing) {

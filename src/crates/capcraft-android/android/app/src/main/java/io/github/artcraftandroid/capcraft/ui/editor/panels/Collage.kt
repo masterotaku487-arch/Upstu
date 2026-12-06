@@ -287,7 +287,7 @@ fun CollagePanel(vm: EditorViewModel) {
         vm.panel = null
         return
     }
-    PanelFrame("Collage", vm, height = 250.dp, titleOnTop = true) { CollageTools(vm) }
+    PanelFrame("Colagem", vm, height = 250.dp, titleOnTop = true) { CollageTools(vm) }
 }
 
 /** The collage's tabs, for its panel in the editor and for its own screen. */
@@ -303,13 +303,13 @@ fun CollageTools(vm: EditorViewModel) {
     fun lay(next: Collage) = vm.edit { layCollage(view(), next, media, collageGesture()).also { endGesture() } }
     Column(Modifier.fillMaxWidth()) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            listOf("Layout", "Frames", "Borders", "Size").forEachIndexed { i, name -> Pill(name, tab == i) { tab = i } }
+            listOf("Layout", "Molduras", "Bordas", "Tamanho").forEachIndexed { i, name -> Pill(name, tab == i) { tab = i } }
         }
         when (tab) {
             0 -> Column(Modifier.fillMaxWidth().padding(top = 10.dp)) {
                 Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Text("Pictures", style = Type.Small.copy(color = Palette.TextSecondary), modifier = Modifier.width(64.dp))
-                    Pill("", false, LucideIcons.Minus, "Remove the last picture", choice = false) {
+                    Text("Imagens", style = Type.Small.copy(color = Palette.TextSecondary), modifier = Modifier.width(64.dp))
+                    Pill("", false, LucideIcons.Minus, "Remover a última imagem", choice = false) {
                         if (kept.ids.size > 2) {
                             val last = kept.ids.last()
                             vm.edit {
@@ -318,10 +318,10 @@ fun CollageTools(vm: EditorViewModel) {
                                 val gone = apply(JSONObject().put("op", "removeClips").put("clipIds", JSONArray(listOf(last))).put("ripple", false).toString(), g)
                                 layCollage(gone, kept.copy(ids = kept.ids.dropLast(1), layout = 0, adjust = kept.adjust - last), media, g).also { endGesture() }
                             }
-                        } else vm.message = "A collage keeps at least two pictures"
+                        } else vm.message = "A colagem precisa de pelo menos duas imagens"
                     }
                     Text("${kept.ids.size}", style = Type.BodyStrong.copy(color = Palette.Text), modifier = Modifier.padding(horizontal = 12.dp))
-                    Pill("", false, LucideIcons.Plus, "Add a picture", choice = false) {
+                    Pill("", false, LucideIcons.Plus, "Adicionar uma imagem", choice = false) {
                         if (kept.ids.size >= 9) vm.message = "A collage holds up to nine pictures"
                         else MediaPick.open(MediaKinds.BOTH, multiple = false) { uris ->
                             val uri = uris.firstOrNull() ?: return@open
@@ -364,7 +364,7 @@ fun CollageTools(vm: EditorViewModel) {
                                 vm.edit { layCollage(view(), kept.copy(adjust = kept.adjust + (picked to Triple(v, ox, oy))), media, zoomGesture) }
                             }, { vm.endGesture(); zoomGesture = collageGesture() }, title = "Picture ${kept.ids.indexOf(picked) + 1} zoom")
                         }
-                        Pill("Reset", false, choice = false) { lay(kept.copy(adjust = kept.adjust - picked)) }
+                        Pill("Redefinir", false, choice = false) { lay(kept.copy(adjust = kept.adjust - picked)) }
                     }
                 }
                 Text("Tap a picture to zoom it with a slider, or pinch it; drag to move it, double-tap to reset", style = Type.Small.copy(color = Palette.TextSecondary, fontSize = 12.sp), modifier = Modifier.padding(horizontal = 12.dp, vertical = 2.dp))

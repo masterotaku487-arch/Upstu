@@ -18,7 +18,7 @@ object Media {
         val name = safeName(displayName(resolver, uri))
         val out = uniqueFile(dir, name)
         resolver.openInputStream(uri)?.use { input -> FileOutputStream(out).use { input.copyTo(it, 1 shl 16) } }
-            ?: throw IllegalStateException("Could not read the file.")
+            ?: throw IllegalStateException("Não foi possível ler o arquivo.")
         // kept so the picker can mark what is in this project already
         runCatching { File(projectPath, IMPORTED).appendText(uri.toString() + "\n") }
         return out

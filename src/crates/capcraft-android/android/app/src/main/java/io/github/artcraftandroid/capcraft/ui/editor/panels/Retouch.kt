@@ -110,7 +110,7 @@ fun RetouchPanel(vm: EditorViewModel) {
             }.onFailure { e -> withContext(Dispatchers.Main) { finding = null; vm.message = e.userMessage } }
         }
     }
-    PanelFrame("Retouch", vm, height = 240.dp, titleOnTop = true, left = {
+    PanelFrame("Retoque", vm, height = 240.dp, titleOnTop = true, left = {
         Row(
             Modifier.clickable(enabled = params != null) { setRetouch(vm, clip.id, null, 0.0, null) }.padding(vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
@@ -118,7 +118,7 @@ fun RetouchPanel(vm: EditorViewModel) {
             val tint = if (params != null) Palette.DockText else Palette.Disabled
             Glyph(LucideIcons.RotateCcw, tint, size = 16.dp)
             Spacer(Modifier.width(6.dp))
-            Text("Reset", style = Type.Small.copy(color = tint))
+            Text("Redefinir", style = Type.Small.copy(color = tint))
         }
     }) {
         Column(Modifier.fillMaxWidth().padding(top = 18.dp)) {
