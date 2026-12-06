@@ -1,0 +1,181 @@
+# UP DUB+ Studio: compila o APK (celulares ARM de 64 bits) e publica no Release do GitHub.
+#
+# - push na main, tag v* ou "Run workflow": compila e cria/atualiza um Release com o APK.
+# - com a chave de assinatura (secrets CAPCRAFT_KEYSTORE_*), o APK sai assinado com ela;
+#   sem a chave, sai assinado com a chave de debug (instala normal, mas não atualiza por cima
+#   de um APK assinado com outra chave).
+# - o primeiro build é longo (compila o FFmpeg e o motor Rust); os seguintes usam cache.
+#
+# O motor precisa de duas bibliotecas nativas: FFmpeg (src/scripts/ffmpeg-mobile.sh) e o runtime
+# sherpa-onnx (src/scripts/sherpa-mobile.sh); src/scripts/mobile-env.sh aponta as duas ao build.
+name: Build APK UP DUB+ Studio
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-${{ github.ref }}
+  # never cancel a release halfway; a newer push waits its turn
+  cancel-in-progress: false
+
+env:
+  CARGO_TERM_COLOR: always
+  CARGO_INCREMENTAL: 0
+  # ggml (whisper.cpp) compiles to the portable baseline for the architecture, NEON on ARM, rather
+  # than to whatever the build machine has
+  GGML_NATIVE: "OFF"
+  NDK_VERSION: 29.0.14206865
+
+jobs:
+  apk:
+    name: APK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+
+      - id: v
+        name: Resolve version
+        run: |
+          listed="$(sed -n 's/^capcraft\.version=//p' src/crates/capcraft-android/android/gradle.properties)"
+          if [ "$GITHUB_REF_TYPE" = tag ]; then v="${GITHUB_REF_NAME#v}"; else v="$listed"; fi
+          if ! printf '%s' "$v" | grep -Eq '^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(-[0-9A-Za-z-]+(\.[0-9A-Za-z-]+)*)?$'; then
+            echo "::error::'$v' is not a version like 1.2.3 or 1.2.3-beta"
+            exit 1
+          fi
+          # the tag must be the version gradle.properties names (F-Droid builds from that file)
+          if [ "$v" != "$listed" ]; then
+            echo "::error::the tag is v$v but gradle.properties says capcraft.version=$listed: set it (and capcraft.versionCode) before tagging"
+            exit 1
+          fi
+          echo "version=$v" >>"$GITHUB_OUTPUT"
+          echo "### v$v (\`${GITHUB_SHA::9}\`)" >>"$GITHUB_STEP_SUMMARY"
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: System libraries
+        run: sudo apt-get update && sudo apt-get install -y cmake libclang-dev
+
+      # the Rust release src/rust-toolchain.toml names, with the phone's standard library
+      - name: Install Rust
+        working-directory: src
+        run: |
+          rustup toolchain install
+          rustup target add aarch64-linux-android
+
+      - name: Install cargo-ndk and the Android NDK
+        run: |
+          cargo install cargo-ndk --version 4.1.2 --locked
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "ndk;$NDK_VERSION" >/dev/null
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/$NDK_VERSION" >>"$GITHUB_ENV"
+
+      # restored and saved as two steps, so the FFmpeg build is kept the moment it finishes,
+      # whatever happens to the Rust build after it
+      - name: FFmpeg for Android (cached)
+        id: ffmpeg
+        uses: actions/cache/restore@v5
+        with:
+          path: src/vendor/ffmpeg/aarch64-linux-android
+          key: ffmpeg-aarch64-linux-android-${{ env.NDK_VERSION }}-${{ hashFiles('src/scripts/ffmpeg-mobile.sh', 'src/scripts/ffmpeg-patches/**') }}
+      - name: FFmpeg for Android
+        if: steps.ffmpeg.outputs.cache-hit != 'true'
+        run: src/scripts/ffmpeg-mobile.sh aarch64-linux-android
+      - name: FFmpeg for Android (save)
+        if: steps.ffmpeg.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v5
+        with:
+          path: src/vendor/ffmpeg/aarch64-linux-android
+          key: ${{ steps.ffmpeg.outputs.cache-primary-key }}
+
+      - name: sherpa-onnx for Android
+        run: src/scripts/sherpa-mobile.sh aarch64-linux-android
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src
+          key: release-android
+
+      - name: Release key
+        env:
+          KEYSTORE_BASE64: ${{ secrets.CAPCRAFT_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            printf '%s' "$KEYSTORE_BASE64" | base64 -d >"$RUNNER_TEMP/release.p12"
+            echo "CAPCRAFT_KEYSTORE=$RUNNER_TEMP/release.p12" >>"$GITHUB_ENV"
+          else
+            echo "::warning::Sem chave de assinatura: o APK sai assinado com a chave de debug"
+          fi
+
+      - name: Build
+        env:
+          VERSION: ${{ steps.v.outputs.version }}
+          CAPCRAFT_KEYSTORE_PASSWORD: ${{ secrets.CAPCRAFT_KEYSTORE_PASSWORD }}
+          CAPCRAFT_KEY_ALIAS: ${{ secrets.CAPCRAFT_KEY_ALIAS }}
+          CAPCRAFT_KEY_PASSWORD: ${{ secrets.CAPCRAFT_KEY_PASSWORD }}
+        run: |
+          cd src
+          eval "$(scripts/mobile-env.sh aarch64-linux-android)"
+          cd crates/capcraft-android/android
+          ./gradlew assembleRelease "-Pcapcraft.abis=arm64-v8a" "-Pcapcraft.version=$VERSION" --no-daemon
+          mkdir -p "$GITHUB_WORKSPACE/dist"
+          cp app/build/outputs/apk/release/app-release.apk "$GITHUB_WORKSPACE/dist/UpDubStudio-$VERSION.apk"
+
+      - name: APK
+        run: |
+          apksigner="$(ls -d "$ANDROID_HOME"/build-tools/*/ | sort -V | tail -n 1)apksigner"
+          echo >>"$GITHUB_STEP_SUMMARY"
+          for apk in dist/*.apk; do
+            certs="$("$apksigner" verify --print-certs "$apk")"
+            if grep -q "CN=Android Debug" <<<"$certs"; then
+              echo "::warning::$apk está assinado com a chave de debug"
+            fi
+            {
+              echo "    $(basename "$apk")"
+              grep "certificate SHA-256" <<<"$certs" | sed 's/^/      /'
+            } >>"$GITHUB_STEP_SUMMARY"
+          done
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release-apk
+          path: dist/*
+          if-no-files-found: error
+
+      - name: Remove the release key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/release.p12"
+
+  release:
+    name: GitHub Release
+    needs: apk
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: release-apk
+          path: dist
+
+      - name: Publicar o Release
+        run: |
+          v="$(basename "$(ls dist/*.apk | head -n1)" .apk)"; v="${v#UpDubStudio-}"
+          if [ "$GITHUB_REF_TYPE" = tag ]; then tag="$GITHUB_REF_NAME"; else tag="studio-v$v-build${{ github.run_number }}"; fi
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" --clobber -- dist/*
+          else
+            gh release create "$tag" --target "$GITHUB_SHA" --latest --title "UP DUB+ Studio $v (build ${{ github.run_number }})" --notes "Commit ${GITHUB_SHA::9}. Baixe o arquivo UpDubStudio-$v.apk e instale no celular." -- dist/*
+          fi
+          echo "Release **$tag** publicado." >>"$GITHUB_STEP_SUMMARY"
