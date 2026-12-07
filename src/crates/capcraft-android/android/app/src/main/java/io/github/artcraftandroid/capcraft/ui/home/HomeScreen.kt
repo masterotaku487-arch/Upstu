@@ -196,6 +196,7 @@ private val SHORTCUTS = listOf(
     Shortcut("removebg", "Remover fundo", LucideIcons.UserRoundX, videoOnly = false),
     Shortcut("speed", "Ajustar velocidade", LucideIcons.Gauge),
     Shortcut("audiotools", "Ferramentas de áudio", LucideIcons.AudioLines),
+    Shortcut("trailermaker", "Criador de trailers", LucideIcons.Clapperboard),
     Shortcut("highlight", "Destaques automáticos", LucideIcons.Sparkles),
     Shortcut("screen", "Gravar tela", LucideIcons.Film),
     Shortcut("reel", "Vídeo para modelo", LucideIcons.LayoutTemplate),

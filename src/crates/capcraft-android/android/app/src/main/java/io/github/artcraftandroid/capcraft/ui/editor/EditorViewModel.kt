@@ -79,6 +79,7 @@ sealed interface Panel {
     data object EraseObjects : Panel
     data object MyVoice : Panel
     data object AutoHighlight : Panel
+    data object TrailerMaker : Panel
     data object PreviewQuality : Panel
     data object Highlight : Panel
     data object Draw : Panel
@@ -583,6 +584,7 @@ class EditorViewModel(app: Application, val path: String) : AndroidViewModel(app
             "enhance" -> mainClipAtPlayhead()?.let { selected = it.id; panel = Panel.Quality }
             "transcript" -> panel = Panel.Transcript
             "highlight" -> panel = Panel.AutoHighlight
+            "trailermaker" -> panel = Panel.TrailerMaker
             "soundfx" -> panel = Panel.SoundFx
             "retouch" -> mainClipAtPlayhead()?.let { selected = it.id; panel = Panel.Retouch }
             // a photo to edit: the frame its own shape, and the export a picture

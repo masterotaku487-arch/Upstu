@@ -120,6 +120,7 @@ fun PanelHost(vm: EditorViewModel) {
                 Panel.EraseObjects -> EraseObjectsPanel(vm)
                 Panel.MyVoice -> MyVoicePanel(vm)
                 Panel.AutoHighlight -> AutoHighlightPanel(vm)
+                Panel.TrailerMaker -> AutoHighlightPanel(vm, trailerMode = true)
                 Panel.PreviewQuality -> PreviewQualityPanel(vm)
                 Panel.Highlight -> HighlightPanel(vm)
                 Panel.Draw -> DrawPanel(vm)

@@ -28,16 +28,20 @@ import io.github.artcraftandroid.capcraft.ui.Palette
 import io.github.artcraftandroid.capcraft.ui.Type
 import io.github.artcraftandroid.capcraft.ui.editor.EditorViewModel
 
-private val LENGTHS = listOf(15 to "15s", 30 to "30s", 60 to "1 min", 180 to "3 min")
+private val LENGTHS = listOf(30 to "30s", 60 to "1 min", 90 to "90s", 120 to "2 min")
 
 /** Auto highlight: how long a short to make of the main track's liveliest moments. */
 @Composable
-fun AutoHighlightPanel(vm: EditorViewModel) {
+fun AutoHighlightPanel(vm: EditorViewModel, trailerMode: Boolean = false) {
     var length by remember { mutableIntStateOf(30) }
     var working by remember { mutableStateOf(false) }
-    PanelFrame("Destaques automáticos", vm, height = 260.dp) {
+    PanelFrame(if (trailerMode) "Criador de trailers" else "Destaques automáticos", vm, height = 260.dp) {
         Text(
-            "Keeps the liveliest moments, found by their sound, and cuts the rest. Undo brings it all back.",
+            if (trailerMode) {
+                "Escolha a duração e monte um trailer com os momentos mais fortes do vídeo. Você pode desfazer a montagem depois."
+            } else {
+                "Mantém os momentos mais intensos, encontrados pelo áudio, e corta o restante. Desfazer restaura tudo."
+            },
             style = Type.Small,
             modifier = Modifier.padding(horizontal = 18.dp, vertical = 14.dp),
         )
@@ -54,7 +58,7 @@ fun AutoHighlightPanel(vm: EditorViewModel) {
         }
         Spacer(Modifier.height(14.dp))
         Box(Modifier.padding(horizontal = 16.dp)) {
-            WideButton(if (working) "Ouvindo" else "Make highlights", !working) {
+            WideButton(if (working) "Analisando" else if (trailerMode) "Montar trailer" else "Criar destaques", !working) {
                 working = true
                 val before = vm.timeline?.revision
                 vm.edit(settled = {
