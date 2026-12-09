@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -38,7 +37,6 @@ import kotlinx.coroutines.withContext
 import org.json.JSONObject
 
 private val LENGTHS = listOf(30 to "30s", 60 to "1 min", 90 to "90s", 120 to "2 min")
-private val STYLES = listOf("shonen" to "Ação", "suspense" to "Suspense", "epic" to "Épico")
 
 /** Auto highlight: how long a short to make of the main track's liveliest moments. */
 @Composable
@@ -58,11 +56,6 @@ fun AutoHighlightPanel(vm: EditorViewModel, trailerMode: Boolean = false) {
                 modifier = Modifier.padding(horizontal = 18.dp, vertical = 14.dp),
             )
             ChoiceRow("Duração", LENGTHS, length) { length = it }
-            if (trailerMode) {
-                ChoiceRow("Estilo", STYLES.map { it.first to it.second }, style) { style = it }
-                ChoiceRow("Cartelas", listOf(0 to "0", 1 to "1", 2 to "2", 3 to "3"), cards) { cards = it }
-                ToggleRow("Cena final após o título", stinger) { stinger = it }
-            }
             Spacer(Modifier.height(12.dp))
             Box(Modifier.padding(horizontal = 16.dp)) {
                 WideButton(if (working) "Analisando" else if (trailerMode) "Montar trailer" else "Criar destaques", !working) {
@@ -103,18 +96,6 @@ private fun <T> ChoiceRow(title: String, values: List<Pair<T, String>>, selected
                 contentAlignment = Alignment.Center,
             ) { Text(label, style = Type.Body.copy(fontSize = 13.sp, color = if (on) Palette.Accent else Palette.Text)) }
         }
-    }
-}
-
-@Composable
-private fun ToggleRow(title: String, checked: Boolean, onChange: (Boolean) -> Unit) {
-    Row(Modifier.fillMaxWidth().clickable { onChange(!checked) }.padding(horizontal = 18.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-        Box(
-            Modifier.size(22.dp).clip(RoundedCornerShape(6.dp)).background(if (checked) Palette.Accent else Color(0xFF333333))
-                .border(1.dp, if (checked) Palette.Accent else Palette.TextSecondary, RoundedCornerShape(6.dp)),
-            contentAlignment = Alignment.Center,
-        ) { if (checked) Text("✓", style = Type.Body.copy(color = Color.White, fontSize = 14.sp)) }
-        Text(title, style = Type.Body, modifier = Modifier.padding(start = 10.dp))
     }
 }
 
