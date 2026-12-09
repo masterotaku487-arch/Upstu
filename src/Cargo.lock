@@ -494,6 +494,7 @@ version = "0.2.12"
 dependencies = [
  "android_logger",
  "capcraft-reelfx",
+ "capcraft-trailer",
  "concat-core",
  "concat-effects",
  "concat-export",

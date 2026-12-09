@@ -81,6 +81,7 @@ pub mod stabilize;
 pub mod subtitles;
 pub mod templates;
 pub mod text_tools;
+pub mod trailer;
 pub mod tracking;
 pub mod voice;
 
