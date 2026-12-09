@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UP DUB+ — Trailer Maker</title>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070709;--pn:#18181f;--s2:#20202a;--in:#0d0d11;--ln:rgba(255,255,255,.09);--tx:#f2f2f5;--mu:#9a9aa6;--ac:#e8001c;--ac2:#ff3347;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(120% 40% at 50% 0,rgba(232,0,28,.22),transparent 60%),var(--bg);color:var(--tx);font:15px/1.5 Outfit,system-ui,sans-serif}
+main{max-width:860px;margin:auto;padding:18px 16px 60px}
+h1{font:400 2rem 'Bebas Neue',sans-serif;letter-spacing:2px;margin:6px 0 2px}h1 span{color:var(--ac)}
+h2{font:400 1.15rem Anton,sans-serif;letter-spacing:.5px;margin:0 0 12px;display:flex;gap:10px;align-items:center}
+h2::before{content:"";width:4px;height:17px;background:var(--ac);border-radius:2px}
+.sub{color:var(--mu);margin:0 0 18px;font-size:.88rem}
+.card{background:linear-gradient(180deg,var(--s2),var(--pn));border:1px solid var(--ln);border-radius:20px;padding:16px;margin-bottom:14px}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+label{display:grid;gap:4px;color:var(--mu);font-size:.74rem;font-weight:600}
+input,select{font:inherit;font-size:.9rem;color:var(--tx);background:var(--in);border:1px solid var(--ln);border-radius:12px;padding:10px 12px;width:100%;min-width:0}
+input[type=file]{padding:8px}input[type=checkbox]{width:auto;accent-color:var(--ac)}
+input:focus,select:focus{outline:none;border-color:rgba(232,0,28,.6)}
+button{font:inherit;font-weight:700;color:var(--tx);background:var(--s2);border:1px solid var(--ln);border-radius:12px;padding:10px 16px;cursor:pointer}
+button.p{background:linear-gradient(180deg,#f0102a,#c40018);border-color:transparent;box-shadow:0 8px 22px rgba(232,0,28,.3)}
+button:disabled{opacity:.45;cursor:default}
+.bar{height:8px;background:var(--in);border-radius:9px;overflow:hidden;margin-top:12px;display:none}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ac2));transition:width .3s}
+#msg{color:var(--mu);font-size:.82rem;margin-top:6px;min-height:1.2em}
+.tabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}.tabs button.on{background:var(--ac);border-color:var(--ac)}
+.row{display:grid;grid-template-columns:120px 1fr auto;gap:8px 12px;align-items:center;border:1px solid var(--ln);border-radius:14px;padding:8px;margin-bottom:8px;background:var(--in)}
+.row.off{opacity:.4}.row img{width:120px;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:#000}
+.pill{display:inline-block;padding:1px 9px;border-radius:20px;font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:rgba(232,0,28,.14);border:1px solid rgba(232,0,28,.35);color:#ff8a98}
+.row small{color:var(--mu);display:block;font-size:.72rem}
+.t{display:flex;gap:6px;margin-top:4px}.t input{width:78px;padding:5px 8px}
+.ctl{display:flex;flex-direction:column;gap:4px;align-items:center}.ctl button{padding:2px 9px}
+video{width:100%;border-radius:14px;background:#000;margin-top:10px}a{color:#ff8a98}
+@media(max-width:520px){.row{grid-template-columns:90px 1fr}.row img{width:90px}.ctl{flex-direction:row;grid-column:1/3}}
+</style>
+</head>
+<body><main>
+<h1>UP DUB<span>+</span> TRAILER MAKER</h1>
+<p class="sub">Envie um vídeo que você tem autorização para editar. O programa analisa as cenas e as falas, monta o trailer e deixa você revisar antes de renderizar.</p>
+
+<section class="card"><h2>1. Vídeo</h2>
+ <div class="g">
+  <label>Vídeo (MP4, MKV, MOV)<input type="file" id="vf" accept="video/*,.mkv"></label>
+  <label>Legenda pronta (.srt), opcional<input type="file" id="sf" accept=".srt"></label>
+  <label>Idioma falado<select id="lang"><option value="">Detectar</option><option value="ja">Japonês</option><option value="en">Inglês</option><option value="pt">Português</option><option value="ko">Coreano</option><option value="es">Espanhol</option></select></label>
+  <label>Modelo Whisper<select id="model"><option>tiny</option><option>base</option><option selected>small</option><option>medium</option></select></label>
+  <label><span><input type="checkbox" id="tr"> Traduzir as falas para português</span></label>
+ </div></section>
+
+<section class="card"><h2>2. Trailer</h2>
+ <div class="g">
+  <label>Duração<select id="dur"><option value="30">30 segundos</option><option value="60" selected>60 segundos</option><option value="90">90 segundos</option><option value="120">2 minutos</option></select></label>
+  <label>Versões<select id="ver"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+  <label>Estilo / ritmo<select id="style">
+    <optgroup label="Cinematográfico (3 atos)"><option value="auto">Automático (varia por versão)</option><option value="shonen">Ação frenética (Shonen)</option><option value="suspense">Suspense / mistério</option><option value="epic">Épico / dramático</option></optgroup>
+    <optgroup label="Clássico"><option value="balanced">Equilibrado</option><option value="action">Ação</option><option value="drama">Drama</option><option value="mystery">Mistério</option></optgroup></select></label>
+  <label>Título do cartão final<input id="title" placeholder="Nome do anime ou filme"></label>
+  <label>Qualidade<select id="res"><option value="720">720p</option><option value="1080" selected>1080p</option><option value="4k">4K (precisa de PC forte)</option></select></label>
+  <label>Legendas<select id="subs"><option value="pt">Português</option><option value="orig">Idioma original</option><option value="both">Os dois</option><option value="none">Sem legenda</option></select></label>
+  <label>Música (opcional)<input type="file" id="mf" accept="audio/*"></label>
+  <label>Volume da trilha<input type="number" id="mv" value="0.5" step="0.1" min="0" max="2"></label>
+  <label>Efeitos sonoros<select id="sfx"><option value="0">Desligados</option><option value="0.6">Suaves</option><option value="1" selected>Normais</option><option value="1.5">Fortes</option></select></label>
+  <label><span><input type="checkbox" id="lb"> Barras cinematográficas (2.39:1)</span></label>
+  <label><span><input type="checkbox" id="st" checked> Cena final depois do título</span></label>
+ </div>
+ <div id="cardsBox" style="margin-top:12px"><h2 style="font-size:.95rem">Cartelas (telas pretas com texto, só no estilo cinematográfico)</h2>
+  <div class="g"><label>Cartela 1 · abertura<input id="c1" placeholder="EM UM MUNDO..."></label>
+   <label>Cartela 2 · virada<input id="c2" placeholder="ONDE NADA É O QUE PARECE"></label>
+   <label>Cartela 3 · antes do clímax<input id="c3" placeholder="UMA ESCOLHA MUDARÁ TUDO"></label></div>
+  <label style="margin-top:8px"><span><input type="checkbox" id="cu" checked> Usar cartelas (vazio = frases prontas)</span></label></div>
+ <p style="margin:14px 0 0"><button class="p" id="go">Analisar e planejar</button></p>
+ <div class="bar" id="bar"><i></i></div><div id="msg"></div><div id="eng" class="sub" style="margin:6px 0 0"></div></section>
+
+<section class="card" id="rev" hidden><h2>3. Revisão</h2><div class="tabs" id="tabs"></div><p class="sub" id="info"></p><div id="rows"></div>
+ <p style="margin:14px 0 0"><button class="p" id="rd">Renderizar esta versão</button></p>
+ <div class="bar" id="bar2"><i></i></div><div id="msg2"></div><div id="out"></div></section>
+</main>
+<script>
+const $=s=>document.querySelector(s);let file,srt,music,plans=[],cur=0;
+const J=(u,b)=>fetch(u,{method:'POST',body:JSON.stringify(b)}).then(r=>r.json().then(j=>{if(!r.ok)throw new Error(j.erro);return j}));
+const up=f=>f?fetch('/api/upload?name='+encodeURIComponent(f.name),{method:'POST',body:f}).then(r=>r.json()).then(j=>j.file):Promise.resolve(null);
+function poll(id,bar,msg){return new Promise((ok,no)=>{const t=setInterval(async()=>{const j=await fetch('/api/jobs/'+id).then(r=>r.json());
+  bar.style.width=Math.round((j.progress||0)*100)+'%';msg.textContent=j.msg||'';
+  if(j.state==='done'){clearInterval(t);ok(j.result)}if(j.state==='error'){clearInterval(t);no(new Error(j.msg))}},800)})}
+const show=(b,m)=>{b.parentElement.style.display='block'};
+$('#go').onclick=async()=>{const f=$('#vf').files[0];if(!f){$('#msg').textContent='Escolha o vídeo.';return}
+  $('#go').disabled=true;$('#bar').style.display='block';const bar=$('#bar i'),msg=$('#msg');
+  try{msg.textContent='Enviando o vídeo…';file=await up(f);srt=await up($('#sf').files[0]);music=await up($('#mf').files[0]);
+    const job=await J('/api/analyze',{file,srt,lang:$('#lang').value,model:$('#model').value,translate:$('#tr').checked});
+    const r=await poll(job.job,bar,msg);msg.textContent=`${r.scenes} cenas e ${r.falas} falas encontradas. Montando planos…`;
+    const pr=await J('/api/plans',{file,music,target:+$('#dur').value,versions:+$('#ver').value,style:$('#style').value,title:$('#title').value,cards:cardList(),stinger:$('#st').checked});
+    plans=pr.plans;$('#eng').textContent='Motor: '+(pr.engine==='rust'?'Rust (trailer-engine)':'Python (compile o motor Rust para ficar mais rápido)');
+    plans.forEach(p=>p.clips.forEach(c=>c.on=true));cur=0;draw();$('#rev').hidden=false;$('#rev').scrollIntoView({behavior:'smooth'});msg.textContent='Planos prontos. Revise abaixo.'}
+  catch(e){msg.textContent='Erro: '+e.message}$('#go').disabled=false};
+const cardList=()=>{if(!$('#cu').checked)return [];const v=['c1','c2','c3'].map(i=>$('#'+i).value.trim()).filter(Boolean);return v.length?v:null};
+const names={balanced:'equilibrado',action:'ação',drama:'drama',mystery:'mistério',shonen:'ação frenética',suspense:'suspense',epic:'épico'};
+function draw(){$('#tabs').innerHTML=plans.map((p,i)=>`<button class="${i===cur?'on':''}" data-i="${i}">Versão ${p.version} · ${names[p.style]}</button>`).join('');
+  const p=plans[cur],cine=p.mode==='cinematic',sec={mystery:'mistério',hook:'fala-gancho',build:'construção',action:'ação',drama:'drama',atmos:'atmosfera',reaction:'reação',climax:'clímax',stinger:'stinger'};
+  $('#info').textContent=cine?`Roteiro em 3 atos · ${p.bpm} BPM · cortes alinhados às batidas. A duração de cada trecho segue a batida: mude só o início. Desmarcar um trecho desalinha os cortes seguintes.`:'';
+  $('#rows').innerHTML=p.clips.map((c,i)=>`<div class="row ${c.on?'':'off'}" data-i="${i}"><img loading="lazy" src="/thumb?file=${encodeURIComponent(file)}&t=${(c.start+c.end)/2}">
+   <div><span class="pill">${sec[c.section]}</span> <small>${c.reason}</small>${c.lines.length?`<small>“${c.lines[0].text_pt||c.lines[0].text}”</small>`:''}
+   <div class="t"><input type="number" step="0.1" data-k="start" value="${c.start}">${cine?`<small>${(c.end-c.start).toFixed(2)} s · ato ${c.act}</small>`:`<input type="number" step="0.1" data-k="end" value="${c.end}">`}</div></div>
+   <div class="ctl"><label style="display:flex;gap:4px;align-items:center"><input type="checkbox" data-k="on" ${c.on?'checked':''}>usar</label>${cine?'':'<button data-m="-1">↑</button><button data-m="1">↓</button>'}</div></div>`).join('')}
+$('#tabs').onclick=e=>{if(e.target.dataset.i){cur=+e.target.dataset.i;draw()}};
+$('#rows').addEventListener('change',e=>{const r=e.target.closest('.row'),c=plans[cur].clips[+r.dataset.i],k=e.target.dataset.k;
+  if(k==='start'&&plans[cur].mode==='cinematic'){const d=c.end-c.start;c.start=+e.target.value;c.end=+(c.start+d).toFixed(3);draw();return}
+  c[k]=k==='on'?e.target.checked:+e.target.value;if(k==='on')r.classList.toggle('off',!c.on)});
+$('#rows').addEventListener('click',e=>{const m=+e.target.dataset.m,r=e.target.closest('.row');if(!m||!r)return;const a=plans[cur].clips,i=+r.dataset.i,j=i+m;if(j<0||j>=a.length)return;[a[i],a[j]]=[a[j],a[i]];draw()});
+$('#rd').onclick=async()=>{const p=JSON.parse(JSON.stringify(plans[cur]));p.clips=p.clips.filter(c=>c.on);p.clips.forEach((c,i)=>c.id=i);
+  if(!p.clips.length){$('#msg2').textContent='Marque ao menos um trecho.';return}
+  p.title.text=$('#title').value||p.title.text;if(p.mode==='cinematic'&&$('#cu').checked){const cl=cardList();if(cl&&cl.length)p.cards=cl}
+  $('#rd').disabled=true;$('#bar2').style.display='block';$('#out').innerHTML='';
+  try{const j=await J('/api/render',{plan:p,res:$('#res').value,subs:$('#subs').value,music,music_vol:+$('#mv').value,letterbox:$('#lb').checked,sfx:+$('#sfx').value});
+    const r=await poll(j.job,$('#bar2 i'),$('#msg2'));$('#msg2').textContent=`Pronto: ${r.duration.toFixed(1)} s.`;
+    $('#out').innerHTML=`<video controls src="${r.video}"></video><p><a href="${r.video}" download>Baixar o trailer (.mp4)</a>${r.srt?` · <a href="${r.srt}" download>Baixar a legenda (.srt)</a>`:''}</p>`}
+  catch(e){$('#msg2').textContent='Erro: '+e.message}$('#rd').disabled=false};
+</script></body></html>

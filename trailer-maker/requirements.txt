@@ -1,0 +1,8 @@
+numpy>=1.24
+opencv-python-headless>=4.8
+Pillow>=10.0
+# opcional: reconhecimento de falas (sem isso, use --srt com uma legenda pronta)
+# faster-whisper>=1.0
+#
+# Não precisa de librosa, scipy nem pydub: as batidas, o drop, os efeitos sonoros e a mixagem com ducking vêm do
+# motor Rust (trailer-engine). Sem o binário, o fallback em numpy faz o mesmo trabalho, só mais devagar.
